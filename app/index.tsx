@@ -1,20 +1,26 @@
-import {StyleSheet, Text, View} from "react-native";
+import {StyleSheet, Text, useColorScheme, View} from "react-native";
 import {Link} from "expo-router";
+import { Colors } from "../constants/Colors"
 
 const Home = () => {
+    const colorScheme = useColorScheme();
+    const theme = Colors[colorScheme ?? "light"];
+
     return (
-        <View style={styles.container}>
-            <View style={{position: "relative"}}>
-                <Text style={[styles.subtitle, {top: -10}]}>Join The</Text>
-                <Text style={styles.title}>HowTo</Text>
-                <Text style={[styles.subtitle, {bottom: -10, right: 1}]}>Community</Text>
+        <View style={[styles.container, {backgroundColor: theme.background}]}>
+            <View style={{position: "relative", marginTop: 100}}>
+                <Text style={[styles.subtitle, {top: -10, color: theme.foreground}]}>Join the</Text>
+                <Text style={[styles.title, {color: theme.foregroundSecondary}]}>HowTo</Text>
+                <Text style={[styles.subtitle, {bottom: -10, right: 1, color: theme.foreground}]}>Community</Text>
             </View>
 
             <Link href={"/register"} style={{
                 marginTop: 15,
-            }}>Register Now</Link>
+                color: theme.foreground,
+                fontSize: 25
+            }}>Registreren</Link>
 
-            <Link href={""} style={styles.link}>already have an account?</Link>
+            <Link href={""} style={[styles.link, {color: theme.foregroundSecondary}]}>Heb je al een account? Log In</Link>
         </View>
     )
 }
@@ -26,7 +32,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         alignItems: "center",
-        justifyContent: "space-around",
+        justifyContent: "space-around"
     },
     title: {
         fontWeight: "bold",

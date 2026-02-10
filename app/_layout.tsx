@@ -1,12 +1,16 @@
-import {StyleSheet, View, Text} from "react-native";
-import {Slot, Stack} from "expo-router";
+import {StyleSheet, useColorScheme} from "react-native";
+import {Stack} from "expo-router";
+import {Colors} from "../constants/Colors";
 
 const RootLayout = () => {
+    const colorScheme = useColorScheme();
+    const theme = Colors[colorScheme ?? "light"];
+
     return (
         <Stack screenOptions={{
-            headerTitle: "",
-            headerStyle: { backgroundColor: "#ddd" }, //bar color
-            headerTintColor: "#333", // back arrow color
+            headerTitle: "", // no title
+            headerStyle: { backgroundColor: theme.backgroundMuted }, //bar color
+            headerTintColor: theme.foreground, // back arrow color
         }}
         >
             <Stack.Screen name="index" options={{headerShown: false}} />
