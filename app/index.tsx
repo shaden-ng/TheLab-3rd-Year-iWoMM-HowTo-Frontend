@@ -1,27 +1,29 @@
-import {StyleSheet, Text, useColorScheme, View} from "react-native";
+import {StyleSheet, useColorScheme, View} from "react-native";
 import {Link} from "expo-router";
-import { Colors } from "../constants/Colors"
+import ThemedView from "../components/ThemedView";
+import {Text, useTheme} from "react-native-paper"
+import type { CustomTheme } from "../constants/Colors";
 
-const Home = () => {
-    const colorScheme = useColorScheme();
-    const theme = Colors[colorScheme ?? "light"];
+function Home() {
+    const theme = useTheme<CustomTheme>();
 
     return (
-        <View style={[styles.container, {backgroundColor: theme.background}]}>
+        <ThemedView style={styles.container}>
             <View style={{position: "relative", marginTop: 100}}>
-                <Text style={[styles.subtitle, {top: -10, color: theme.foreground}]}>Join the</Text>
-                <Text style={[styles.title, {color: theme.foregroundSecondary}]}>HowTo</Text>
-                <Text style={[styles.subtitle, {bottom: -10, right: 1, color: theme.foreground}]}>Community</Text>
+                <Text style={[styles.subtitle, {top: -10, color: theme.colors.foreground}]}>Join the</Text>
+                <Text style={[styles.title, {color: theme.colors.foregroundSecondary}]}>HowTo</Text>
+                <Text style={[styles.subtitle, {bottom: -10, right: 1, color: theme.colors.foreground}]}>Community</Text>
             </View>
 
             <Link href={"/register"} style={{
                 marginTop: 15,
-                color: theme.foreground,
+                color: theme.colors.foreground,
                 fontSize: 25
             }}>Registreren</Link>
 
-            <Link href={""} style={[styles.link, {color: theme.foregroundSecondary}]}>Heb je al een account? Log In</Link>
-        </View>
+            <Link href={""} style={[styles.link, {color: theme.colors.foregroundSecondary}]}>Heb je al een account? Log
+                In</Link>
+        </ThemedView>
     )
 }
 

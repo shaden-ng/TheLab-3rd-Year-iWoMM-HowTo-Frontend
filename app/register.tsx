@@ -1,6 +1,6 @@
-import {View, Text, StyleSheet} from "react-native"
+import {View, Text, StyleSheet, ViewProps, StyleProp, ViewStyle} from "react-native"
 
-const Register = () => {
+function Register() {
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Register New Account</Text>

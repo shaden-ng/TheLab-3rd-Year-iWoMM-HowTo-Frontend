@@ -1,23 +1,21 @@
-import {StyleSheet, useColorScheme} from "react-native";
 import {Stack} from "expo-router";
-import {Colors} from "../constants/Colors";
+import { theme} from "../constants/Colors";
+import {PaperProvider} from "react-native-paper";
 
-const RootLayout = () => {
-    const colorScheme = useColorScheme();
-    const theme = Colors[colorScheme ?? "light"];
+function RootLayout() {
 
     return (
-        <Stack screenOptions={{
-            headerTitle: "", // no title
-            headerStyle: { backgroundColor: theme.backgroundMuted }, //bar color
-            headerTintColor: theme.foreground, // back arrow color
-        }}
-        >
-            <Stack.Screen name="index" options={{headerShown: false}} />
-        </Stack>
+        <PaperProvider theme={theme}>
+            <Stack screenOptions={{
+                headerTitle: "", // no title
+                headerStyle: {backgroundColor: theme.colors.backgroundMuted}, //bar color (muted)
+                headerTintColor: theme.colors.foreground, // back arrow color
+            }}
+            >
+                <Stack.Screen name="index" options={{headerShown: false}}/>
+            </Stack>
+        </PaperProvider>
     )
 }
 
 export default RootLayout
-
-const styles = StyleSheet.create({})
