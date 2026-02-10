@@ -1,5 +1,6 @@
 {
   "expo": {
+    "scheme": "howto-app",
     "name": "HowToFrontend",
     "slug": "HowToFrontend",
     "version": "1.0.0",
@@ -31,6 +32,9 @@
       "eas": {
         "projectId": "7a22adf7-1244-4ee1-8275-ca4add620f9e"
       }
-    }
+    },
+    "plugins": [
+      "expo-router"
+    ]
   }
 }
