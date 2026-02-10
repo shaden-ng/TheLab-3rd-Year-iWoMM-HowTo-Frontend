@@ -1,11 +1,30 @@
 import {Stack} from "expo-router";
-import { theme} from "../constants/Colors";
-import {PaperProvider} from "react-native-paper";
+import {MD3DarkTheme, MD3LightTheme, PaperProvider} from "react-native-paper";
+import {useColorScheme} from "react-native";
+import {Colors} from "../constants/Colors";
+
+const LightTheme = {
+    ...MD3LightTheme,
+    colors: Colors.light,
+}
+
+const DarkTheme = {
+    ...MD3DarkTheme,
+    colors: Colors.dark,
+}
+
 
 function RootLayout() {
+        const colorScheme = useColorScheme();
+    const theme = colorScheme === "dark" ? DarkTheme : LightTheme;
+
+    const paperTheme =
+        colorScheme === 'dark'
+            ? { ...MD3DarkTheme, colors: Colors.dark}
+            : { ...MD3LightTheme, colors: Colors.light };
 
     return (
-        <PaperProvider theme={theme}>
+        <PaperProvider theme={paperTheme}>
             <Stack screenOptions={{
                 headerTitle: "", // no title
                 headerStyle: {backgroundColor: theme.colors.backgroundMuted}, //bar color (muted)

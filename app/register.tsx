@@ -1,4 +1,4 @@
-import {View, Text, StyleSheet, ViewProps, StyleProp, ViewStyle} from "react-native"
+import {View, Text, StyleSheet} from "react-native"
 
 function Register() {
     return (

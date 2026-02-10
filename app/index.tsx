@@ -1,8 +1,8 @@
-import {StyleSheet, useColorScheme, View} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {Link} from "expo-router";
 import ThemedView from "../components/ThemedView";
 import {Text, useTheme} from "react-native-paper"
-import type { CustomTheme } from "../constants/Colors";
+import type {CustomTheme} from "../constants/Colors";
 
 function Home() {
     const theme = useTheme<CustomTheme>();
@@ -10,19 +10,36 @@ function Home() {
     return (
         <ThemedView style={styles.container}>
             <View style={{position: "relative", marginTop: 100}}>
-                <Text style={[styles.subtitle, {top: -10, color: theme.colors.foreground}]}>Join the</Text>
+                <Text style={[styles.subtitle, {top: -10, color: theme.colors.primaryForeground}]}>Join the</Text>
                 <Text style={[styles.title, {color: theme.colors.foregroundSecondary}]}>HowTo</Text>
-                <Text style={[styles.subtitle, {bottom: -10, right: 1, color: theme.colors.foreground}]}>Community</Text>
+                <Text style={[styles.subtitle, {
+                    bottom: -10,
+                    right: 1,
+                    color: theme.colors.primaryForeground
+                }]}>Community</Text>
             </View>
 
-            <Link href={"/register"} style={{
-                marginTop: 15,
-                color: theme.colors.foreground,
-                fontSize: 25
-            }}>Registreren</Link>
+            <Link href={"/register"}
+                  style={{
+                      marginTop: 15,
+                      color: theme.colors.foreground,
+                      fontSize: 25
+                  }}
+            >
+                Registreren
+            </Link>
 
-            <Link href={""} style={[styles.link, {color: theme.colors.foregroundSecondary}]}>Heb je al een account? Log
-                In</Link>
+            <Link href={""}
+                  style={[
+                      styles.link,
+                      {
+                          color: theme.colors.foregroundSecondary,
+                          borderColor: theme.colors.foregroundSecondary
+                      }]
+                  }
+            >
+                Heb je al een account? Log In
+            </Link>
         </ThemedView>
     )
 }

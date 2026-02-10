@@ -1,4 +1,4 @@
-import {DefaultTheme, MD3Theme} from "react-native-paper";
+import {MD3Theme} from "react-native-paper";
 
 export const Colors = {
     light: {
@@ -14,7 +14,7 @@ export const Colors = {
         input: '#ebebeb',
         ring: '#003a70',
         primary: '#003267',
-        primaryForeground: '#e2e2e2',
+        primaryForeground: '#ffffff',
         secondary: '#edebeb',
         secondaryForeground: '#0955bd',
         success: '#55c89d',
@@ -23,97 +23,50 @@ export const Colors = {
         info: '#83b6ff',
     },
     dark: {
-        background: '#0F172A',
-        backgroundSecondary: '#1E293B',
-        backgroundMuted: '#334155',
-        foreground: '#F1F5F9',
-        foregroundSecondary: '#E2E8F0',
-        foregroundMuted: '#94A3B8',
-        card: '#1E293B',
-        cardForeground: '#F1F5F9',
-        border: '#334155',
-        input: '#334155',
+        background: '#2b4069',
+        backgroundSecondary: '#233d61',
+        backgroundMuted: '#1b2d46',
+        foreground: '#ffffff',
+        foregroundSecondary: '#cecedf',
+        foregroundMuted: '#a6a6b2',
+        card: '#a6a6b2',
+        cardForeground: '#cecedf',
+        border: '#265db7',
+        input: '#5077a9',
         ring: '#60A5FA',
-        primary: '#60A5FA',
-        primaryForeground: '#1E293B',
-        secondary: '#334155',
-        secondaryForeground: '#F1F5F9',
-        success: '#34D399',
-        warning: '#FBBF24',
-        error: '#F87171',
-        info: '#60A5FA',
+        primary: '#479e9f',
+        primaryForeground: '#000000',
+        secondary: '#81bbf8',
+        secondaryForeground: '#0d1a25',
+        success: '#387961',
+        warning: '#ab5524',
+        error: '#a93939',
+        info: '#316cb1',
     }
 };
 
 export interface CustomTheme extends MD3Theme {
     colors: MD3Theme['colors'] & {
-        // backgroundContainer: string;
-        // onBackgroundContainer: string;
         backgroundSecondary: string;
-        // onBackgroundSecondary: string;
-        // backgroundSecondaryContainer: string;
-        // onBackgroundSecondaryContainer: string;
         backgroundMuted: string;
-        // onBackgroundMuted: string;
-        // backgroundMutedContainer: string;
-        // onBackgroundMutedContainer: string;
         foreground: string;
-        // onForeground: string;
-        // foregroundContainer: string;
-        // onForegroundContainer: string;
         foregroundSecondary: string;
-        // onForegroundSecondary: string;
-        // foregroundSecondaryContainer: string;
-        // onForegroundSecondaryContainer: string;
         foregroundMuted: string;
-        // onForegroundMuted: string;
-        // foregroundMutedContainer: string;
-        // onForegroundMutedContainer: string;
         card: string;
-        // onCard: string;
-        // cardContainer: string;
-        // onCardContainer: string;
         cardForeground: string;
-        // onCardForeground: string;
-        // cardForegroundContainer: string;
-        // onCardForegroundContainer: string;
         border: string;
-        // onBorder: string;
-        // borderContainer: string;
-        // onBorderContainer: string;
         input: string;
-        // onInput: string;
-        // inputContainer: string;
-        // onInputContainer: string;
         ring: string;
-        // onRing: string;
-        // ringContainer: string;
-        // onRingContainer: string;
         primaryForeground: string;
-        // onPrimaryForeground: string;
-        // primaryForegroundContainer: string;
-        // onPrimaryForegroundContainer: string;
         secondaryForeground: string;
-        // onSecondaryForeground: string;
-        // secondaryForegroundContainer: string;
-        // onSecondaryForegroundContainer: string;
         success: string;
-        // onSuccess: string;
-        // successContainer: string;
-        // onSuccessContainer: string;
         warning: string;
-        // onWarning: string;
-        // warningContainer: string;
-        // onWarningContainer: string;
         info: string;
-        // onInfo: string;
-        // infoContainer: string;
-        // onInfoContainer: string;
     };
 }
 
-
-export const theme: CustomTheme = {
+/*
+export const LightScheme: CustomTheme = {
     ...DefaultTheme,
     "colors": {
         ...DefaultTheme.colors,
@@ -157,67 +110,84 @@ export const theme: CustomTheme = {
         "surfaceDisabled": "rgba(26, 27, 30, 0.12)",
         "onSurfaceDisabled": "rgba(26, 27, 30, 0.38)",
         "backdrop": "rgba(45, 48, 56, 0.4)",
-        // "backgroundContainer": "rgb(111, 246, 248)",
-        // "onBackgroundContainer": "rgb(0, 32, 32)",
         "backgroundSecondary": '#4f999a',
-        // "onBackgroundSecondary": "rgb(255, 255, 255)",
-        // "backgroundSecondaryContainer": "rgb(111, 246, 248)",
-        // "onBackgroundSecondaryContainer": "rgb(0, 32, 32)",
         "backgroundMuted": '#479e9f',
-        // "onBackgroundMuted": "rgb(255, 255, 255)",
-        // "backgroundMutedContainer": "rgb(111, 246, 248)",
-        // "onBackgroundMutedContainer": "rgb(0, 32, 32)",
         "foreground": '#ffffff',
-        // "onForeground": "rgb(255, 255, 255)",
-        // "foregroundContainer": "rgb(151, 240, 255)",
-        // "onForegroundContainer": "rgb(0, 31, 36)",
         "foregroundSecondary": '#000000',
-        // "onForegroundSecondary": "rgb(255, 255, 255)",
-        // "foregroundSecondaryContainer": "rgb(255, 217, 226)",
-        // "onForegroundSecondaryContainer": "rgb(62, 0, 29)",
         "foregroundMuted": '#e2e2e2',
-        // "onForegroundMuted": "rgb(255, 255, 255)",
-        // "foregroundMutedContainer": "rgb(151, 240, 255)",
-        // "onForegroundMutedContainer": "rgb(0, 31, 36)",
         "card": '#b2d8d8',
-        // "onCard": "rgb(255, 255, 255)",
-        // "cardContainer": "rgb(111, 246, 248)",
-        // "onCardContainer": "rgb(0, 32, 32)",
         "cardForeground": '#e2e2e2',
-        // "onCardForeground": '#e2e2e2',
-        // "cardForegroundContainer": "rgb(151, 240, 255)",
-        // "onCardForegroundContainer": "rgb(0, 31, 36)",
         "border": '#002f8a',
-        // "onBorder": "rgb(255, 255, 255)",
-        // "borderContainer": "rgb(219, 225, 255)",
-        // "onBorderContainer": "rgb(0, 23, 77)",
         "input": '#ebebeb',
-        // "onInput": "rgb(255, 255, 255)",
-        // "inputContainer": "rgb(151, 240, 255)",
-        // "onInputContainer": "rgb(0, 31, 36)",
         "ring": '#003a70',
-        // "onRing": "rgb(255, 255, 255)",
-        // "ringContainer": "rgb(213, 227, 255)",
-        // "onRingContainer": "rgb(0, 28, 59)",
         "primaryForeground": '#1E293B',
-        // "onPrimaryForeground": "rgb(255, 255, 255)",
-        // "primaryForegroundContainer": "rgb(151, 240, 255)",
-        // "onPrimaryForegroundContainer": "rgb(0, 31, 36)",
         "secondaryForeground": '#0955bd',
-        // "onSecondaryForeground": "rgb(255, 255, 255)",
-        // "secondaryForegroundContainer": "rgb(217, 226, 255)",
-        // "onSecondaryForegroundContainer": "rgb(0, 25, 68)",
         "success": '#55c89d',
-        // "onSuccess": "rgb(255, 255, 255)",
-        // "successContainer": "rgb(134, 248, 202)",
-        // "onSuccessContainer": "rgb(0, 33, 21)",
         "warning": '#f57d36',
-        // "onWarning": "rgb(255, 255, 255)",
-        // "warningContainer": "rgb(255, 219, 203)",
-        // "onWarningContainer": "rgb(52, 17, 0)",
         "info": '#83b6ff',
-        // "onInfo": "rgb(255, 255, 255)",
-        // "infoContainer": "rgb(212, 227, 255)",
-        // "onInfoContainer": "rgb(0, 28, 58)"
     }
 };
+
+export const DarkScheme: CustomTheme = {
+    ...MD3DarkTheme,
+    "colors": {
+        ...MD3DarkTheme.colors,
+        "primary": '#479e9f',
+        "onPrimary": "rgb(0, 55, 55)",
+        "primaryContainer": "rgb(0, 79, 80)",
+        "onPrimaryContainer": "rgb(111, 246, 248)",
+        "secondary": '#81bbf8',
+        "onSecondary": "rgb(0, 50, 86)",
+        "secondaryContainer": "rgb(0, 74, 122)",
+        "onSecondaryContainer": "rgb(208, 228, 255)",
+        "tertiary": "rgb(79, 216, 235)",
+        "onTertiary": "rgb(0, 54, 61)",
+        "tertiaryContainer": "rgb(0, 79, 88)",
+        "onTertiaryContainer": "rgb(151, 240, 255)",
+        "error": '#a93939',
+        "onError": "rgb(102, 5, 15)",
+        "errorContainer": "rgb(135, 32, 35)",
+        "onErrorContainer": "rgb(255, 218, 215)",
+        "background": '#2b4069',
+        "onBackground": "rgb(0, 46, 106)",
+        "surface": "rgb(25, 28, 28)",
+        "onSurface": "rgb(224, 227, 226)",
+        "surfaceVariant": "rgb(63, 73, 72)",
+        "onSurfaceVariant": "rgb(190, 200, 200)",
+        "outline": "rgb(137, 147, 146)",
+        "outlineVariant": "rgb(63, 73, 72)",
+        "shadow": "rgb(0, 0, 0)",
+        "scrim": "rgb(0, 0, 0)",
+        "inverseSurface": "rgb(224, 227, 226)",
+        "inverseOnSurface": "rgb(45, 49, 49)",
+        "inversePrimary": "rgb(0, 105, 107)",
+        "elevation": {
+            "level0": "transparent",
+            "level1": "rgb(28, 38, 38)",
+            "level2": "rgb(29, 43, 43)",
+            "level3": "rgb(31, 49, 49)",
+            "level4": "rgb(31, 51, 51)",
+            "level5": "rgb(32, 55, 55)"
+        },
+        "surfaceDisabled": "rgba(224, 227, 226, 0.12)",
+        "onSurfaceDisabled": "rgba(224, 227, 226, 0.38)",
+        "backdrop": "rgba(41, 50, 50, 0.4)",
+        "backgroundSecondary": '#233d61',
+        "backgroundMuted": '#a6a6b2',
+        "foreground": '#ffffff',
+        "foregroundSecondary": '#cecedf',
+        "foregroundMuted": '#e2e2e2',
+        "card": '#a6a6b2',
+        "cardForeground": '#cecedf',
+        "border": '#265db7',
+        "input": '#5077a9',
+        "ring": '#60A5FA',
+        "primaryForeground": '#000000',
+        "secondaryForeground": '#0d1a25',
+        "success": '#387961',
+        "warning": '#ab5524',
+        "info": '#316cb1',
+    }
+
+};
+*/
