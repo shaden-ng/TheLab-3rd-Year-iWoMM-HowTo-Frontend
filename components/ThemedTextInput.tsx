@@ -1,5 +1,4 @@
 import {TextInput, useTheme} from "react-native-paper";
-import {useState} from "react";
 import {CustomTheme} from "../constants/Colors";
 
 interface ThemedTextInputProps {
