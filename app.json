@@ -1,6 +1,7 @@
 {
   "expo": {
     "scheme": "howto-app",
+    "owner": "howto-app",
     "name": "HowToFrontend",
     "slug": "HowToFrontend",
     "version": "1.0.0",
@@ -34,7 +35,13 @@
       }
     },
     "plugins": [
-      "expo-router"
+      [
+        "expo-router",
+        {
+          "origin": "howto-app://"
+        }
+      ],
+      "expo-web-browser"
     ]
   }
 }
