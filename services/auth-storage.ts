@@ -1,4 +1,4 @@
-import { KeycloakTokens } from './keycloak';
+import {KeycloakTokens} from './keycloak';
 
 // Simple in-memory storage for development
 class MemoryStorage {
@@ -26,7 +26,7 @@ let AsyncStorage: any = null;
 try {
     AsyncStorage = require('@react-native-async-storage/async-storage').default;
 } catch (error) {
-    console.log('🔄 AsyncStorage not available, using memory storage fallback');
+    console.log('AsyncStorage not available, using memory storage fallback');
     AsyncStorage = new MemoryStorage();
 }
 
@@ -35,7 +35,7 @@ let SecureStore: any = null;
 try {
     SecureStore = require('expo-secure-store');
 } catch (error) {
-    console.log('🔄 ExpoSecureStore not available, will use AsyncStorage fallback');
+    console.log('ExpoSecureStore not available, will use AsyncStorage fallback');
 }
 
 const ACCESS_TOKEN_KEY = 'howto_access_token';
@@ -50,7 +50,7 @@ export class AuthStorage {
                 await SecureStore.setItemAsync(key, value);
                 return;
             } catch (error) {
-                console.log('🔄 SecureStore not available, falling back to AsyncStorage');
+                console.log('SecureStore not available, falling back to AsyncStorage');
             }
         }
         // Fallback to AsyncStorage (for development mode)
@@ -63,7 +63,7 @@ export class AuthStorage {
                 // Try SecureStore first
                 return await SecureStore.getItemAsync(key);
             } catch (error) {
-                console.log('🔄 SecureStore not available, falling back to AsyncStorage');
+                console.log('SecureStore not available, falling back to AsyncStorage');
             }
         }
         // Fallback to AsyncStorage
@@ -77,7 +77,7 @@ export class AuthStorage {
                 await SecureStore.deleteItemAsync(key);
                 return;
             } catch (error) {
-                console.log('🔄 SecureStore not available, falling back to AsyncStorage');
+                console.log('SecureStore not available, falling back to AsyncStorage');
             }
         }
         // Fallback to AsyncStorage
@@ -86,48 +86,29 @@ export class AuthStorage {
 
     static async storeTokens(tokens: KeycloakTokens): Promise<void> {
         try {
-            console.log('💾 AuthStorage: Starting token storage...');
-            console.log('📋 AuthStorage: Storing tokens with userInfo:', {
-                hasAccessToken: !!tokens.accessToken,
-                accessTokenLength: tokens.accessToken.length,
-                hasRefreshToken: !!tokens.refreshToken,
-                hasIdToken: !!tokens.idToken,
-                idTokenLength: tokens.idToken?.length || 0,
-                hasUserInfo: !!tokens.userInfo,
-                userName: tokens.userInfo?.name || 'N/A',
-                userEmail: tokens.userInfo?.email || 'N/A'
-            });
-
             await this.storeItem(ACCESS_TOKEN_KEY, tokens.accessToken);
-            console.log('✅ AuthStorage: Access token stored');
+            console.log('AuthStorage: Access token stored');
 
             if (tokens.refreshToken) {
                 await this.storeItem(REFRESH_TOKEN_KEY, tokens.refreshToken);
-                console.log('✅ AuthStorage: Refresh token stored');
+                console.log('AuthStorage: Refresh token stored');
             }
 
             if (tokens.idToken) {
                 await this.storeItem(ID_TOKEN_KEY, tokens.idToken);
-                console.log('✅ AuthStorage: ID token stored');
+                console.log('AuthStorage: ID token stored');
             }
 
-            console.log('✅ AuthStorage: All tokens stored successfully');
         } catch (error) {
-            console.error('❌ AuthStorage: Error storing tokens:', error);
+            console.error('AuthStorage: Error storing tokens:', error);
         }
     }
 
     static async getAccessToken(): Promise<string | null> {
         try {
-            const token = await this.getItem(ACCESS_TOKEN_KEY);
-            console.log('🔑 AuthStorage: Retrieved access token:', {
-                found: !!token,
-                length: token?.length || 0,
-                preview: token ? token.substring(0, 50) + '...' : 'N/A'
-            });
-            return token;
+            return await this.getItem(ACCESS_TOKEN_KEY);
         } catch (error) {
-            console.error('❌ AuthStorage: Error retrieving access token:', error);
+            console.error('AuthStorage: Error retrieving access token:', error);
             return null;
         }
     }
@@ -136,22 +117,16 @@ export class AuthStorage {
         try {
             return await this.getItem(REFRESH_TOKEN_KEY);
         } catch (error) {
-            console.error('❌ Error retrieving refresh token:', error);
+            console.error('Error retrieving refresh token:', error);
             return null;
         }
     }
 
     static async getIdToken(): Promise<string | null> {
         try {
-            const token = await this.getItem(ID_TOKEN_KEY);
-            console.log('🔑 AuthStorage: Retrieved ID token:', {
-                found: !!token,
-                length: token?.length || 0,
-                preview: token ? token.substring(0, 50) + '...' : 'N/A'
-            });
-            return token;
+            return await this.getItem(ID_TOKEN_KEY);
         } catch (error) {
-            console.error('❌ AuthStorage: Error retrieving ID token:', error);
+            console.error('AuthStorage: Error retrieving ID token:', error);
             return null;
         }
     }
@@ -159,11 +134,9 @@ export class AuthStorage {
     static async isAuthenticated(): Promise<boolean> {
         try {
             const token = await this.getAccessToken();
-            const isAuthenticated = !!token;
-            console.log('🔐 Authentication check:', isAuthenticated ? 'authenticated' : 'not authenticated');
-            return isAuthenticated;
+            return !!token;
         } catch (error) {
-            console.error('❌ Error checking authentication status:', error);
+            console.error('Error checking authentication status:', error);
             return false;
         }
     }
@@ -173,9 +146,8 @@ export class AuthStorage {
             await this.deleteItem(ACCESS_TOKEN_KEY);
             await this.deleteItem(REFRESH_TOKEN_KEY);
             await this.deleteItem(ID_TOKEN_KEY);
-            console.log('✅ Tokens cleared successfully');
         } catch (error) {
-            console.error('❌ Error clearing tokens:', error);
+            console.error('Error clearing tokens:', error);
         }
     }
 }

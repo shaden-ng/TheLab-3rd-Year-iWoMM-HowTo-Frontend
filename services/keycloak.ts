@@ -113,6 +113,7 @@ export class KeycloakService {
         }
     }
 
+
     private async getDiscoveryDocument() {
         const discoveryUrl = `${this.config.url}/realms/${this.config.realm}/.well-known/openid-configuration`;
 

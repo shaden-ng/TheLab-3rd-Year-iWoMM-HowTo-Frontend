@@ -1,4 +1,4 @@
-import {createContext, PropsWithChildren, useCallback, useState} from "react";
+import {createContext, PropsWithChildren, useState} from "react";
 import {useRouter} from "expo-router";
 
 type AuthState = {

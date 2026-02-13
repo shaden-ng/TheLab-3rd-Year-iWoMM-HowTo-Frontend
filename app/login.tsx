@@ -76,21 +76,22 @@ export default function Login() {
                     color: theme.colors.foreground,
                     fontSize: 25
                 }}
-                > Inloggen <Icon size={20} source={"arrow-right"} color={theme.colors.foreground}
-                                    allowFontScaling={true}/> </Text>
+                > Log In <Icon size={20} source={"arrow-right"} color={theme.colors.foreground}
+                                 allowFontScaling={true}/> </Text>
             </Button>
 
-            <Link href={""}
-                  style={[
-                      styles.link,
-                      {
-                          color: theme.colors.foregroundSecondary,
-                          borderColor: theme.colors.foregroundSecondary
-                      }]
-                  }
+            <Button onPress={handleLogin}
             >
-                Nog geen account? Hier Aanmelden.
-            </Link>
+                <Text style={[
+                    styles.link,
+                    {
+                        color: theme.colors.foregroundSecondary,
+                        borderColor: theme.colors.foregroundSecondary
+                    }]
+                }>
+                    Nog geen account? Hier Aanmelden.
+                </Text>
+            </Button>
         </ThemedView>
     )
 }
