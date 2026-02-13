@@ -1,8 +1,8 @@
-import {Alert, StyleSheet, View} from "react-native";
+import {ActivityIndicator, Alert, StyleSheet, useColorScheme, View} from "react-native";
 import {router} from "expo-router";
 import ThemedView from "../components/ThemedView";
-import {Text, useTheme, Icon, Button} from "react-native-paper"
-import type {CustomTheme} from "../constants/Colors";
+import {Text, useTheme, Icon, Button, PaperProvider, MD3DarkTheme, MD3LightTheme} from "react-native-paper"
+import {Colors, CustomTheme} from "../constants/Colors";
 import {useContext, useEffect, useState} from "react";
 import {keycloakService, testKeycloakConnection} from "../services/keycloak";
 import {AuthContext} from "../utils/authContext";
@@ -11,6 +11,12 @@ export default function Login() {
     const theme = useTheme<CustomTheme>();
     const [isLoading, setIsLoading] = useState(false);
     const authContext = useContext(AuthContext);
+    const colorScheme = useColorScheme();
+
+    const paperTheme =
+        colorScheme === 'dark'
+            ? {...MD3DarkTheme, colors: {...MD3DarkTheme.colors, ...Colors.dark}}
+            : {...MD3LightTheme, colors: {...MD3LightTheme.colors, ...Colors.light}};
 
     useEffect(() => {
         testKeycloakConnection();
@@ -43,6 +49,16 @@ export default function Login() {
             setIsLoading(false);
         }
     };
+
+    if (isLoading) {
+        return (
+            <PaperProvider theme={paperTheme}>
+                <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+                    <ActivityIndicator size="large" color={paperTheme.colors.primary}/>
+                </View>
+            </PaperProvider>
+        );
+    }
 
     return (
         <ThemedView style={styles.container}>
