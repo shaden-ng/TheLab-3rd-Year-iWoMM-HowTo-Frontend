@@ -10,14 +10,14 @@ function Home() {
     const theme = useTheme<CustomTheme>();
     const [search, setSearch] = useState("")
     return (
-        <MeshBackground>
+        <ThemedView>
             <View style={{ flex: 1, marginVertical: 175, justifyContent: "flex-start", alignItems: "center", paddingHorizontal: 16, paddingVertical: 1 }}>
                 <GlassCard>
                     <Text style={{fontSize: 20, fontWeight: "800", color: "rgba(0,0,0,0.65)", marginBottom: 35}}> What Problem do you want to Solve?</Text>
                     <ThemedSearchBar style= {{flex: 1, marginVertical:150, justifyContent: "flex-end", alignItems: "center"}} placeholder={"Search problem..."} onChangeText={setSearch} value={search}></ThemedSearchBar>
                 </GlassCard>
             </View>
-        </MeshBackground>
+        </ThemedView>
     )
 }
 

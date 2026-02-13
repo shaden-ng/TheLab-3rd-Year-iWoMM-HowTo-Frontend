@@ -29,8 +29,8 @@ export default function MeshBackground({ children, style }: Props) {
       {/* Floating bubbles */}
       <Bubble size={160} color= {theme.colors.foreground} opacity={0.10} style={{ top: 90, left: -40 }} />
       <Bubble size={120} color={theme.colors.foreground} opacity={0.10} style={{ bottom: 140, right: -30 }} />
-      <Bubble size={90}  color={theme.colors.foreground} opacity={0.7} style={{ top: 200, right: 30 }} />
-      <Bubble size={70}  color={theme.colors.foreground} opacity={0.5} style={{ bottom: 300, left: 35 }} />
+      <Bubble size={90}  color={theme.colors.foreground} opacity={0.10} style={{ top: 200, right: 30 }} />
+      <Bubble size={70}  color={theme.colors.foreground} opacity={0.10} style={{ bottom: 300, left: 35 }} />
 
       {/* Content */}
       <View style={styles.content}>{children}</View>
