@@ -1,7 +1,7 @@
 import * as WebBrowser from 'expo-web-browser';
-import { KC_URL, KC_REALM, CLIENT_ID } from '@env';
-import { AuthStorage } from './auth-storage';
-import { JWTUtils } from './jwt-utils';
+import {CLIENT_ID, KC_REALM, KC_URL} from '@env';
+import {AuthStorage} from './auth-storage';
+import {JWTUtils} from './jwt-utils';
 import * as AuthSession from 'expo-auth-session';
 import {Platform} from "react-native";
 
@@ -92,13 +92,11 @@ export class KeycloakService {
 
                 if (code) {
                     console.log('🎫 Authorization code received');
-                    const tokens = await this.exchangeCodeForTokens(
+                    return await this.exchangeCodeForTokens(
                         code,
                         redirectUri,
                         codeVerifier
                     );
-
-                    return tokens;
                 }
             } else {
                 console.log('❌ Authentication failed or cancelled');

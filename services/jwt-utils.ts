@@ -19,7 +19,7 @@ export class JWTUtils {
                 return null;
             }
 
-            const [header, payload, signature] = parts;
+            const [payload] = parts;
 
             const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
 

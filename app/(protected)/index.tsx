@@ -19,7 +19,7 @@ export default function Index() {
             await keycloakService.logout(storedTokens?.refreshToken, storedTokens?.idToken);
             authContext.logOut();
         } catch (error) {
-            console.error("❌ Logout failed:", error);
+            console.error("Logout failed:", error);
             Alert.alert("Error", "Logout failed. Please try again.");
         }
     };

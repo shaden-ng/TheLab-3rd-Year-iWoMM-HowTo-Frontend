@@ -1,5 +1,5 @@
 import {Alert, StyleSheet, View} from "react-native";
-import {Link, router} from "expo-router";
+import {router} from "expo-router";
 import ThemedView from "../components/ThemedView";
 import {Text, useTheme, Icon, Button} from "react-native-paper"
 import type {CustomTheme} from "../constants/Colors";
@@ -27,32 +27,19 @@ export default function Login() {
     }, [router]);
 
     const handleLogin = async () => {
-        console.log('🎯 Login button pressed');
         setIsLoading(true);
         try {
-            console.log('🔄 Starting Keycloak authentication...');
             const tokens = await keycloakService.login();
-
-            console.log('🎪 Authentication result received:', tokens ? 'Success' : 'Failed');
-
             if (tokens) {
-                console.log('✅ Login successful, tokens received');
-                console.log('🔑 Access token length:', tokens.accessToken.length);
-                console.log('🔄 Refresh token available:', !!tokens.refreshToken);
-                console.log('🎫 Token type:', tokens.tokenType);
-                console.log('⏱️ Expires in:', tokens.expiresIn);
-
                 authContext.logIn()
             } else {
-                console.log('❌ Login failed - no tokens received');
-                Alert.alert('Error', 'Login failed. Please check console for details.');
+                console.log('Login failed - no tokens received');
             }
         } catch (error) {
-            console.error('❌ Login error:', error);
-            console.error('📋 Full error:', JSON.stringify(error, null, 2));
+            console.error('Login error:', error);
+            console.error('Full error:', JSON.stringify(error, null, 2));
             Alert.alert('Error', 'An unexpected error occurred during login.');
         } finally {
-            console.log('🔄 Loading state reset');
             setIsLoading(false);
         }
     };
@@ -77,7 +64,7 @@ export default function Login() {
                     fontSize: 25
                 }}
                 > Log In <Icon size={20} source={"arrow-right"} color={theme.colors.foreground}
-                                 allowFontScaling={true}/> </Text>
+                               allowFontScaling={true}/> </Text>
             </Button>
 
             <Button onPress={handleLogin}

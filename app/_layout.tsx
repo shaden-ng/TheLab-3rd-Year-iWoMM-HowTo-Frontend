@@ -8,7 +8,7 @@ import {AuthProvider} from "../utils/authContext";
 
 export default function RootLayout() {
     const colorScheme = useColorScheme();
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [, setIsAuthenticated] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
 
     const paperTheme =
@@ -22,12 +22,10 @@ export default function RootLayout() {
 
     const checkAuthStatus = async () => {
         try {
-            console.log('🔍 Checking authentication status...');
             const authenticated = await keycloakService.isAuthenticated();
-            console.log('📋 Auth status check result:', authenticated);
             setIsAuthenticated(authenticated);
         } catch (error) {
-            console.error('❌ Error checking auth status:', error);
+            console.error('Error checking auth status:', error);
             setIsAuthenticated(false);
         } finally {
             setIsLoading(false);

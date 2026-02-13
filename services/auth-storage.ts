@@ -22,7 +22,7 @@ class MemoryStorage {
 }
 
 // Try to import AsyncStorage, fall back to memory storage
-let AsyncStorage: any = null;
+let AsyncStorage: any;
 try {
     AsyncStorage = require('@react-native-async-storage/async-storage').default;
 } catch (error) {
