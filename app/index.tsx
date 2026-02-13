@@ -4,7 +4,7 @@ import ThemedView from "../components/ThemedView";
 import {Text, useTheme, Icon} from "react-native-paper"
 import type {CustomTheme} from "../constants/Colors";
 
-function Home() {
+function Index() {
     const theme = useTheme<CustomTheme>();
 
     return (
@@ -46,7 +46,7 @@ function Home() {
 }
 
 
-export default Home
+export default Index
 
 const styles = StyleSheet.create({
     container: {

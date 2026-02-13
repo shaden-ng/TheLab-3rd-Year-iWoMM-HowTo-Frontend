@@ -5,6 +5,7 @@ import {CustomTheme} from "../constants/Colors";
 import ThemedView from "../components/ThemedView";
 import {useState} from "react";
 import {Link} from "expo-router";
+import {router} from "expo-router";
 
 function Register() {
     const theme = useTheme<CustomTheme>();
@@ -14,11 +15,13 @@ function Register() {
     const handleSubmit = () => {
         console.log("Email:", email);
         console.log("Password:", password);
+
+        router.replace("/home")
     }
 
     return (
         <ThemedView style={styles.container}>
-            <Text style={[styles.title, {color: theme.colors.foreground}]}>Registreer Nieuwe Account</Text>
+            <Text style={[styles.title, {color: theme.colors.foreground}]}>Registreer Nieuw Account</Text>
             <ThemedTextInput label="E-mail" value={email} onChangeText={setEmail}/>
             <ThemedTextInput label="Wachtwoord" value={password} onChangeText={setPassword}/>
 

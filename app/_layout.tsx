@@ -26,7 +26,8 @@ function RootLayout() {
     return (
         <PaperProvider theme={paperTheme}>
             <Stack screenOptions={{
-                headerTitle: "Terug",
+                headerBackTitle: "Terug",
+                headerTitle: "",
                 headerStyle: {backgroundColor: theme.colors.backgroundMuted}, // bar color (muted)
                 headerTintColor: theme.colors.foreground, // back arrow color
             }}
