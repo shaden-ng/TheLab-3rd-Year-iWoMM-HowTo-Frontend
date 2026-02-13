@@ -1,53 +1,38 @@
-import {Alert, StyleSheet, View} from "react-native";
-import {Text, Button} from "react-native-paper"
-import {AuthContext} from "../../utils/authContext";
-import {useContext} from "react";
-import {keycloakService} from "../../services/keycloak";
-
-export default function Index() {
-    const authContext = useContext(AuthContext);
-
-    const handleLogout = async () => {
-        try {
-            console.log("🚪 Logging out user...");
-
-            // Get refresh token (if available) to revoke it
-            const storedTokens = await keycloakService.getStoredTokens();
-            const refreshToken = storedTokens?.refreshToken;
-
-            // Call KeycloakService logout
-            await keycloakService.logout(storedTokens?.refreshToken, storedTokens?.idToken);
-            authContext.logOut();
-        } catch (error) {
-            console.error("Logout failed:", error);
-            Alert.alert("Error", "Logout failed. Please try again.");
-        }
-    };
-
+import {CustomTheme} from "../../constants/Colors";
+import {useTheme, Text} from "react-native-paper";
+import {StyleSheet, View} from "react-native";
+import ThemedView from "../../components/ThemedView";
+import {useState} from "react";
+import ThemedSearchBar from "../../components/ThemedSearchBar";
+import MeshBackground from "../../components/glass/MeshBackGround";
+import GlassCard from "../../components/glass/GlassCard";
+function Index() {
+    const theme = useTheme<CustomTheme>();
+    const [search, setSearch] = useState("")
     return (
-        <View style={styles.container}>
-            <Text style={styles.subtitle}>Home</Text>
-            <Button mode={"outlined"} onPress={handleLogout}>
-                LogOut
-            </Button>
-        </View>
+        <ThemedView>
+            <View style={{ flex: 1, marginVertical: 175, justifyContent: "flex-start", alignItems: "center", paddingHorizontal: 16, paddingVertical: 1 }}>
+                <GlassCard>
+                    <Text style={{fontSize: 20, fontWeight: "800", color: "rgba(0,0,0,0.65)", marginBottom: 35}}> What Problem do you want to Solve?</Text>
+                    <ThemedSearchBar style= {{flex: 1, marginVertical:150, justifyContent: "flex-end", alignItems: "center"}} placeholder={"Search problem..."} onChangeText={setSearch} value={search}></ThemedSearchBar>
+                </GlassCard>
+            </View>
+        </ThemedView>
     )
 }
+
+export default Index
+
 const styles = StyleSheet.create({
     container: {
         flex: 1,
         alignItems: "center",
-        justifyContent: "space-evenly"
+        justifyContent:"flex-start"
     },
-    title: {
+
+    text: {
         fontWeight: "bold",
-        fontSize: 70,
-    },
-    subtitle: {
-        fontSize: 20
-    },
-    link: {
-        marginVertical: 10,
-        borderBottomWidth: 1,
+        fontSize: 18,
+        marginVertical: 80
     }
 })
