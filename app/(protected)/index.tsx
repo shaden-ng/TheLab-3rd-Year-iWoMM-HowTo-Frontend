@@ -32,11 +32,11 @@ function Index() {
         <ThemedView>
             <View style={{ flex: 1, marginVertical: 175, justifyContent: "flex-start", alignItems: "center", paddingHorizontal: 16, paddingVertical: 1 }}>
                 <GlassCard>
-                    <Text style={{fontSize: 20, fontWeight: "800", color: "rgba(0,0,0,0.65)", marginBottom: 35}}> What Problem do you want to Solve?</Text>
-                    <ThemedSearchBar style={{flex: 1, marginVertical:150, justifyContent: "flex-end", alignItems: "center"}} placeholder={"Search problem..."} onChangeText={setSearch} value={search}></ThemedSearchBar>
+                    <Text style={{fontSize: 19, fontWeight: "800", color: "rgba(0,0,0,0.65)", marginBottom: 35}}>Welk probleem wil je oplossen?</Text>
+                    <ThemedSearchBar style={{flex: 1, marginVertical:150, justifyContent: "flex-end", alignItems: "center"}} placeholder={"Zoekopdracht..."} onChangeText={setSearch} value={search}></ThemedSearchBar>
                 </GlassCard>
                 <Button mode={"outlined"} onPress={handleLogout} style={styles.logoutButton}>
-                    LogOut
+                    Log Out
                 </Button>
             </View>
         </ThemedView>
