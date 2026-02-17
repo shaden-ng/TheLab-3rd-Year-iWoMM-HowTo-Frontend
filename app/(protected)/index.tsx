@@ -1,0 +1,59 @@
+import {Button, Text} from "react-native-paper";
+import {Alert, StyleSheet, View} from "react-native";
+import ThemedView from "../../components/ThemedView";
+import {useContext, useState} from "react";
+import ThemedSearchBar from "../../components/ThemedSearchBar";
+import GlassCard from "../../components/glass/GlassCard";
+import {keycloakService} from "../../services/keycloak";
+import {AuthContext} from "../../utils/authContext";
+
+function Index() {
+    const authContext = useContext(AuthContext);
+    const [search, setSearch] = useState("")
+
+    const handleLogout = async () => {
+        try {
+            console.log("🚪 Logging out user...");
+
+            // Get refresh token (if available) to revoke it
+            const storedTokens = await keycloakService.getStoredTokens();
+            const refreshToken = storedTokens?.refreshToken;
+
+            // Call KeycloakService logout
+            await keycloakService.logout(storedTokens?.refreshToken, storedTokens?.idToken);
+            authContext.logOut();
+        } catch (error) {
+            console.error("Logout failed:", error);
+            Alert.alert("Error", "Logout failed. Please try again.");
+        }
+    };
+
+    return (
+        <ThemedView>
+            <View style={{ flex: 1, marginVertical: 175, justifyContent: "flex-start", alignItems: "center", paddingHorizontal: 16, paddingVertical: 1 }}>
+                <GlassCard>
+                    <Text style={{fontSize: 19, fontWeight: "800", color: "rgba(0,0,0,0.65)", marginBottom: 35}}>Welk probleem wil je oplossen?</Text>
+                    <ThemedSearchBar style={{flex: 1, marginVertical:150, justifyContent: "flex-end", alignItems: "center"}} placeholder={"Zoekopdracht..."} onChangeText={setSearch} value={search}></ThemedSearchBar>
+                </GlassCard>
+                <Button mode={"outlined"} onPress={handleLogout} style={styles.logoutButton}>
+                    Log Out
+                </Button>
+            </View>
+        </ThemedView>
+    )
+}
+
+export default Index
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "space-between",
+    },
+    logoutButton: {
+        position: "absolute",
+        top: 600,
+        left: 250
+    }
+})

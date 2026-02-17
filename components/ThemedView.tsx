@@ -1,6 +1,4 @@
 import {View, ViewStyle, ViewProps, StyleProp} from "react-native";
-import {CustomTheme} from "../constants/Colors"
-import {useTheme} from "react-native-paper";
 import MeshBackground from "./glass/MeshBackGround";
 
 interface ThemedViewProps extends ViewProps {
@@ -8,7 +6,6 @@ interface ThemedViewProps extends ViewProps {
 }
 
 function ThemedView({style, ...props}: ThemedViewProps)  {
-    const theme = useTheme<CustomTheme>();
 
     return (
         <MeshBackground>

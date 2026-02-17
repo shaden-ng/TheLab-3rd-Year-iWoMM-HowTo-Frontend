@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     },
     neutralize: {
         ...StyleSheet.absoluteFillObject,
-        backgroundColor: "rgba(255,255,255,0.1)", // <- strong neutralizer
+        backgroundColor: "rgba(255,255,255,0.1)", // strong neutralizer
     },
     bottomShade: {
         position: "absolute",
