@@ -2,6 +2,7 @@ import React, {useState, useCallback, useRef} from "react";
 import {Button, View, Alert} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
+import ThemedView from "../../components/ThemedView";
 
 export default function Tutorial() {
     const {videoId} = useLocalSearchParams<{videoId: string}>();
@@ -17,15 +18,19 @@ export default function Tutorial() {
         setPlaying((prev) => !prev);
     }, []);
 
+    console.log("videoId =", videoId)
+
     return (
+        <ThemedView>
         <View>
             <YoutubePlayer
                 height={300}
-                play={playing}
-                videoId={"wUi4E4IACfQ"}
+                play
+                videoId={String(videoId)}
                 onChangeState={onStateChange}
             />
             <Button title={playing ? "pause" : "play"} onPress={togglePlaying} />
         </View>
+        </ThemedView>
     );
 }
