@@ -34,6 +34,13 @@ export default function ProtectedLayout() {
                     title: "Tutorial",
                 }}
             />
+
+            <Stack.Screen
+                name="tutorials"
+                options={{
+                    title: "Search results",
+                }}
+            />
         </Stack>
     );
 }

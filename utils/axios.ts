@@ -6,7 +6,6 @@ export const api = axios.create({
     baseURL: `${getBackendUrl(BACKEND_URL) }`,
 });
 
-console.log('Includes localhost:', BACKEND_URL.includes('localhost'));
 console.log('Backend URL:', getBackendUrl(BACKEND_URL));
 
 // Attach bearer token to every request
