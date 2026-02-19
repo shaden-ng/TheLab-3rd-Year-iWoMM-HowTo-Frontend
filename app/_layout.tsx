@@ -3,7 +3,7 @@ import {MD3DarkTheme, MD3LightTheme, PaperProvider} from "react-native-paper";
 import {Colors} from "../constants/Colors";
 import {ActivityIndicator, useColorScheme, View} from "react-native";
 import {useEffect, useState} from "react";
-import {keycloakService} from "../services/keycloak";
+import {keycloakService} from "../services/keycloak/keycloak";
 import {AuthProvider} from "../utils/authContext";
 
 export default function RootLayout() {

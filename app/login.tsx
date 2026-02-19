@@ -4,7 +4,7 @@ import ThemedView from "../components/ThemedView";
 import {Text, useTheme, Icon, Button, PaperProvider, MD3DarkTheme, MD3LightTheme} from "react-native-paper"
 import {Colors, CustomTheme} from "../constants/Colors";
 import {useContext, useEffect, useState} from "react";
-import {keycloakService, testKeycloakConnection} from "../services/keycloak";
+import {keycloakService, testKeycloakConnection} from "../services/keycloak/keycloak";
 import {AuthContext} from "../utils/authContext";
 
 export default function Login() {

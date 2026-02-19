@@ -4,10 +4,10 @@ import ThemedView from "../../components/ThemedView";
 import {useContext, useState} from "react";
 import ThemedSearchBar from "../../components/ThemedSearchBar";
 import GlassCard from "../../components/glass/GlassCard";
-import {keycloakService} from "../../services/keycloak";
+import {keycloakService} from "../../services/keycloak/keycloak";
 import {AuthContext} from "../../utils/authContext";
 
-function Index() {
+export default function Index() {
     const authContext = useContext(AuthContext);
     const [search, setSearch] = useState("")
 
@@ -28,6 +28,10 @@ function Index() {
         }
     };
 
+    const handleSearch= () => {
+
+    }
+
     return (
         <ThemedView>
             <View style={{ flex: 1, marginVertical: 175, justifyContent: "flex-start", alignItems: "center", paddingHorizontal: 16, paddingVertical: 1 }}>
@@ -42,8 +46,6 @@ function Index() {
         </ThemedView>
     )
 }
-
-export default Index
 
 const styles = StyleSheet.create({
     container: {
