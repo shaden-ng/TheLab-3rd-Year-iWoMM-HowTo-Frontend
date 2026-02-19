@@ -13,8 +13,8 @@ export default function Index() {
     const [search, setSearch] = useState("")
     const handleSubmit = () => {
         router.push({
-            pathname: "/tutorial",
-            params: { videoId: "wUi4E4IACfQ"},
+            pathname: "/tutorials",
+            params: { title: search},
         });
     };
 

@@ -2,35 +2,38 @@ import {Redirect, Stack} from "expo-router";
 import {useContext} from "react";
 import {AuthContext} from "../../utils/authContext";
 import {useTheme} from "react-native-paper";
+import {CustomTheme} from "../../constants/Colors";
 
 export default function ProtectedLayout() {
     const authState = useContext(AuthContext);
-    const theme = useTheme();
-    if(!authState.isLoggedIn) {
+    const theme = useTheme<CustomTheme>();
+
+    if (!authState.isLoggedIn) {
         return (
-            <Redirect href={"/login"} />
+            <Redirect href={"/login"}/>
         )
     }
 
     return (
-            <Stack screenOptions={{
-                headerBackTitle:"Terug",
-                headerBackVisible: true,
-                headerStyle: {backgroundColor: theme.colors.background}
-            }}>
-                <Stack.Screen
-                    name="index"
-                    options={{
-                        headerShown: false,
-                    }}
-                />
+        <Stack screenOptions={{
+            headerBackTitle: "Terug",
+            headerBackVisible: true,
+            headerStyle: {backgroundColor: theme.colors.backgroundMuted}, // bar color (muted)!!
+            headerTintColor: theme.colors.foreground, // back arrow color
+        }}>
+            <Stack.Screen
+                name="index"
+                options={{
+                    headerShown: false,
+                }}
+            />
 
-                <Stack.Screen
-                    name="tutorial"
-                    options={{
-                        title: "Tutorial",
-                    }}
-                    />
-                </Stack>
+            <Stack.Screen
+                name="tutorial"
+                options={{
+                    title: "Tutorial",
+                }}
+            />
+        </Stack>
     );
 }
