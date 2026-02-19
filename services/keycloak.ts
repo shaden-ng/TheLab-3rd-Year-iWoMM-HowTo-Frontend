@@ -361,7 +361,7 @@ export async function testKeycloakConnection(): Promise<boolean> {
         const response = await fetch(testUrl);
 
         if (response.ok) {
-            const config = await response.json();
+            await response.json();
             return true;
         } else {
             console.error('Keycloak connection failed:', response.status);
