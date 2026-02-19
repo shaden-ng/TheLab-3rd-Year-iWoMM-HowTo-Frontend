@@ -51,7 +51,7 @@ export default function RootLayout() {
                     headerStyle: {backgroundColor: paperTheme.colors.backgroundMuted}, // bar color (muted)
                     headerTintColor: paperTheme.colors.foreground, // back arrow color
                 }}>
-                   <Stack.Screen name="login" options={{headerShown: false, animation: "none"}}/>
+                   <Stack.Screen name="login" options={{headerShown: false, animation: "none"}}/>’
                 </Stack>
             </AuthProvider>
         </PaperProvider>

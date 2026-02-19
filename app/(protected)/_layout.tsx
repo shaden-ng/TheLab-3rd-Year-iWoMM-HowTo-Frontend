@@ -13,21 +13,6 @@ export default function ProtectedLayout() {
     }
 
     return (
-            // <Stack screenOptions={{
-            //     headerShown: false,
-            // }}
-            // >
-            //     {/*{!isAuthenticated ? (*/}
-            //     {/*    <>*/}
-            //     {/*        <Stack.Screen name="index" options={{ headerShown: false }} />*/}
-            //     {/*        <Stack.Screen name="register" options={{ headerShown: false }} />*/}
-            //     {/*    </>*/}
-            //     {/*) : (*/}
-            //     {/*    <Stack.Screen name="home" options={{ headerShown: false }} />*/}
-            //     {/*)}*/}
-            //     {/*<Stack.Screen name="register" options={{headerShown: false}}/>*/}
-            // </Stack>
-
             <Stack screenOptions={{
                 headerBackTitle:"Terug",
                 headerBackVisible: true,

@@ -18,7 +18,19 @@ function ThemedSearchBar({placeholder, onChangeText, value}: ThemedSearchBarProp
                    style={{
                        backgroundColor: theme.colors.glassBackground,
                         borderWidth: 1,
-                       borderColor: theme.colors.glassBorder}}
+                       borderColor: theme.colors.glassBorder,
+                        marginBottom: 20,
+                       // 🔹 Border
+                       borderRadius: 16,
+
+                       // 🔹 Shadow (iOS)
+                       shadowColor: "#000",
+                       shadowOpacity: 1,
+                       shadowRadius: 8,
+                       shadowOffset: { width: 0, height: 4 },
+
+                       // 🔹 Shadow (Android)
+                       elevation: 4,}}
                    inputStyle={{ color: theme.colors.textColour }}
                    placeholderTextColor= {theme.colors.textColour}
                    iconColor={theme.colors.textColour}/>

@@ -40,15 +40,17 @@ function Index() {
             <View style={{ flex: 1, marginVertical: 175, justifyContent: "flex-start", alignItems: "center", paddingHorizontal: 16, paddingVertical: 1 }}>
                 <GlassCard>
                     <Text style={{fontSize: 19, fontWeight: "800", color: "rgba(0,0,0,0.65)", marginBottom: 35}}>Welk probleem wil je oplossen?</Text>
-                    <ThemedSearchBar style={{flex: 1, marginVertical:150, justifyContent: "flex-end", alignItems: "center"}} placeholder={"Zoekopdracht..."} onChangeText={setSearch} value={search}></ThemedSearchBar>
+                    <ThemedSearchBar style={{flex: 1, marginVertical:150, marginBottom:16, justifyContent: "flex-end", alignItems: "center"}} placeholder={"Zoekopdracht..."} onChangeText={setSearch} value={search}></ThemedSearchBar>
                     <Button style={{
-                        alignSelf: "flex-end",
+                        alignSelf: "center",
+
+
                     }}
                             mode={"outlined"}
                             icon={"arrow-right"}
                             onPress={handleSubmit}
                     >
-                        Search
+                        Zoek
                     </Button>
                 </GlassCard>
                 <Button mode={"outlined"} onPress={handleLogout} style={styles.logoutButton}>
