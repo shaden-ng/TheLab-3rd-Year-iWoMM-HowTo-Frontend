@@ -184,24 +184,7 @@ export class KeycloakService {
             console.log('🎫 Access token type:', data.token_type);
             console.log('⏱️ Expires in:', data.expires_in);
 
-            // LOG COMPLETE TOKEN RESPONSE FOR DEBUGGING
-            console.log('🔍 KEYCLOAK TOKEN RESPONSE (COMPLETE):');
-            console.log('=====================================');
-            console.log('all data: ', data);
-            console.log('📋 Response keys:', Object.keys(data));
-            console.log('📋 Access token:', data.access_token ? 'PRESENT' : 'MISSING');
-            console.log('📋 Access token length:', data.access_token?.length || 0);
-            console.log('📋 Access token preview:', data.access_token ? data.access_token : 'N/A');
-            console.log('📋 Refresh token:', data.refresh_token ? 'PRESENT' : 'MISSING');
-            console.log('📋 Refresh token length:', data.refresh_token?.length || 0);
-            console.log('📋 Refresh token preview:', data.refresh_token ? data.refresh_token.substring(0, 50) + '...' : 'N/A');
-            console.log('📋 ID token:', data.id_token ? 'PRESENT' : 'MISSING');
-            console.log('📋 ID token length:', data.id_token?.length || 0);
-            console.log('📋 ID token preview:', data.id_token ? data.id_token.substring(0, 100) + '...' : 'N/A');
-            console.log('📋 Scope:', data.scope || 'NOT PROVIDED');
-            console.log('📋 Token type:', data.token_type);
-            console.log('📋 Expires in:', data.expires_in);
-            console.log('📋 Session state:', data.session_state || 'NOT PROVIDED');
+
 
             // Log any additional fields that might be in the response
             const standardFields = ['access_token', 'refresh_token', 'id_token', 'scope', 'token_type', 'expires_in', 'session_state'];

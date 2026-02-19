@@ -46,12 +46,12 @@ export default function RootLayout() {
         <PaperProvider theme={paperTheme}>
             <AuthProvider>
                 <Stack screenOptions={{
+                    headerShown: false,
                     headerTitle: "Terug",
                     headerStyle: {backgroundColor: paperTheme.colors.backgroundMuted}, // bar color (muted)
                     headerTintColor: paperTheme.colors.foreground, // back arrow color
                 }}>
-                    <Stack.Screen name="login" options={{headerShown: false, animation: "none"}}/>
-                    <Stack.Screen name="(protected)" options={{headerShown: false}}/>
+                   <Stack.Screen name="login" options={{headerShown: false, animation: "none"}}/>’
                 </Stack>
             </AuthProvider>
         </PaperProvider>
