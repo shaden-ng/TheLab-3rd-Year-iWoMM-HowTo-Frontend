@@ -38,7 +38,7 @@ export default function ProtectedLayout() {
             <Stack.Screen
                 name="tutorials"
                 options={{
-                    title: "Search results",
+                    title: "Zoekresultaten",
                 }}
             />
         </Stack>

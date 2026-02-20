@@ -1,18 +1,18 @@
-import React from "react";
-import { View, StyleSheet, StyleProp, ViewStyle } from "react-native";
-import { BlurView } from "expo-blur";
+import {View, StyleSheet, StyleProp, ViewStyle} from "react-native";
+import {BlurView} from "expo-blur";
+import {ReactNode} from "react";
 
 type Props = {
-    children: React.ReactNode;
+    children: ReactNode;
     style?: StyleProp<ViewStyle>;
 };
 
-export default function GlassCard({ children, style }: Props) {
+export default function GlassCard({children, style}: Props) {
     return (
         <BlurView intensity={20} tint="light" style={[styles.card, style]}>
             <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
-                <View style={styles.neutralize} />
-                <View style={styles.bottomShade} />
+                <View style={styles.neutralize}/>
+                <View style={styles.bottomShade}/>
             </View>
             {children}
         </BlurView>
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
         borderColor: "rgba(255,255,255,0.60)",
         shadowOpacity: 10,
         shadowRadius: 100,
-        shadowOffset: { width: 0, height: 16 },
+        shadowOffset: {width: 0, height: 16},
         elevation: 10,
     },
     highlight: {

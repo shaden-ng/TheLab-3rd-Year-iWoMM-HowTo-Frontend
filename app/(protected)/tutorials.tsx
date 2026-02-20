@@ -1,5 +1,5 @@
 import ThemedView from "../../components/ThemedView";
-import {Card, IconButton, Surface, Text, useTheme} from "react-native-paper";
+import {Card, IconButton, Text, useTheme} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
 import {Suspense} from "react";
 import {useSearchTutorial} from "../../hooks/useTutorial";
@@ -38,8 +38,7 @@ function TutorialList() {
     return (
         <ThemedView>
             <View style={styles.container}>
-
-                <Text style={styles.text}>
+                <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
                     Relevante video's
                 </Text>
                 <FlatList
@@ -123,7 +122,6 @@ const styles = StyleSheet.create({
         textAlign: "center",   // centers text
         marginBottom: 20,
     },
-
     listContent: {
         paddingHorizontal: 16,
         justifyContent: "center", // centers items horizontally

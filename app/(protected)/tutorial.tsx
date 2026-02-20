@@ -1,4 +1,4 @@
-import React, {useState, useCallback, useRef} from "react";
+import {useState, useCallback, useRef} from "react";
 import {View, Alert} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";

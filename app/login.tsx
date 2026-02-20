@@ -72,19 +72,18 @@ export default function Login() {
                 }]}>Community</Text>
             </View>
 
-            <Button onPress={handleLogin}
+            <Button onPress={handleLogin} mode={"contained"} buttonColor={theme.colors.backgroundMuted}
             >
                 <Text style={{
-                    marginTop: 15,
+                    padding: 15,
                     color: theme.colors.foreground,
-                    fontSize: 25
+                    fontSize: 20
                 }}
-                > Log In <Icon size={20} source={"arrow-right"} color={theme.colors.foreground}
-                               allowFontScaling={true}/> </Text>
+                > Log In <Icon size={20} source={"arrow-right"} color={theme.colors.foreground} />
+                </Text>
             </Button>
 
-            <Button onPress={handleLogin}
-            >
+            <Button onPress={handleLogin}>
                 <Text style={[
                     styles.link,
                     {

@@ -1,5 +1,4 @@
 import {Searchbar, useTheme} from 'react-native-paper'
-import * as React from "react";
 import { CustomTheme } from "../constants/Colors"
 import {StyleProp, ViewStyle} from "react-native";
 
@@ -31,9 +30,9 @@ function ThemedSearchBar({placeholder, onChangeText, value}: ThemedSearchBarProp
 
                        // 🔹 Shadow (Android)
                        elevation: 4,}}
-                   inputStyle={{ color: theme.colors.textColour }}
-                   placeholderTextColor= {theme.colors.textColour}
-                   iconColor={theme.colors.textColour}/>
+                   inputStyle={{ color: theme.colors.primaryForeground }}
+                   placeholderTextColor= {theme.colors.primaryForeground}
+                   iconColor={theme.colors.primaryForeground}/>
 
     )
 }
