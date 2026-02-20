@@ -54,7 +54,7 @@ function TutorialList() {
 
                         return (
                             <Card
-                                style={styles.card}
+                                style={[styles.card, {backgroundColor: theme.colors.cardForeground}]}
                                 mode="contained"
                                 onPress={() =>
                                     item.videoUrl &&
@@ -64,7 +64,13 @@ function TutorialList() {
                                     })
                                 }
                             >
-                                <Card.Title title={item.title}/>
+                                <Card.Title title={item.title}
+                                            titleStyle={{
+                                                fontSize: 18,
+                                                fontWeight: "bold",
+                                                color: theme.colors.foregroundSecondary
+                                            }}
+                                />
 
                                 {videoId && (
                                     <View style={styles.thumbnailContainer}>
