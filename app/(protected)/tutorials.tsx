@@ -1,10 +1,11 @@
 import ThemedView from "../../components/ThemedView";
-import {Card, IconButton, Text} from "react-native-paper";
+import {Card, IconButton, Surface, Text, useTheme} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
 import {Suspense} from "react";
 import {useSearchTutorial} from "../../hooks/useTutorial";
 import {useLocalSearchParams, useRouter} from "expo-router";
 import {FlatList} from "react-native";
+import {CustomTheme} from "../../constants/Colors";
 
 export default function Tutorials() {
     return (
@@ -20,6 +21,7 @@ function TutorialList() {
     const {title} = useLocalSearchParams<{ title: string }>();
     const {tutorials} = useSearchTutorial(title);
     const router = useRouter();
+    const theme = useTheme<CustomTheme>();
 
     function extractYoutubeId(url: string) {
         const regExp =
@@ -35,62 +37,69 @@ function TutorialList() {
 
     return (
         <ThemedView>
-            <FlatList
-                data={tutorials}
-                keyExtractor={(item) => item.id}
-                horizontal
-                renderItem={({ item }) => {
-                    const videoId = item.videoUrl
-                        ? extractYoutubeId(item.videoUrl)
-                        : null;
+            <View style={styles.container}>
 
-                    return (
-                        <Card
-                            style={styles.card}
-                            mode="contained"
-                            onPress={() =>
-                                item.videoUrl &&
-                                router.push({
-                                    pathname: "/tutorial",
-                                    params: { videoId: extractYoutubeId(item.videoUrl) },
-                                })
-                            }
-                        >
-                            <Card.Title title={item.title} />
+                <Text style={styles.text}>
+                    Relevante video's
+                </Text>
+                <FlatList
+                    data={tutorials}
+                    keyExtractor={(item) => item.id}
+                    horizontal
+                    contentContainerStyle={styles.listContent}
 
-                            {videoId && (
-                                <View style={styles.thumbnailContainer}>
-                                    <Card.Cover
-                                        source={{
-                                            uri: youtubeThumbnailMaker(videoId),
-                                        }}
-                                    />
+                    renderItem={({item}) => {
+                        const videoId = item.videoUrl
+                            ? extractYoutubeId(item.videoUrl)
+                            : null;
 
-                                    <View style={styles.overlay}>
-                                        <IconButton
-                                            icon="play-circle-outline"
-                                            size={60}
-                                            iconColor="white"
-                                            style={styles.playButton}
+                        return (
+                            <Card
+                                style={styles.card}
+                                mode="contained"
+                                onPress={() =>
+                                    item.videoUrl &&
+                                    router.push({
+                                        pathname: "/tutorial",
+                                        params: {videoId: extractYoutubeId(item.videoUrl)},
+                                    })
+                                }
+                            >
+                                <Card.Title title={item.title}/>
+
+                                {videoId && (
+                                    <View style={styles.thumbnailContainer}>
+                                        <Card.Cover
+                                            source={{
+                                                uri: youtubeThumbnailMaker(videoId),
+                                            }}
                                         />
+
+                                        <View style={styles.overlay}>
+                                            <IconButton
+                                                icon="play-circle-outline"
+                                                size={60}
+                                                iconColor="white"
+                                            />
+                                        </View>
                                     </View>
-                                </View>
-                            )}
+                                )}
 
 
-                            <Card.Content>
-                                <Text>
-                                    {item.description}
-                                </Text>
-                                <Text>Materials: {item.materials.length}</Text>
-                                <Text>
-                                    Approved: {item.isApproved ? "Yes" : "No"}
-                                </Text>
-                            </Card.Content>
-                        </Card>
-                    );
-                }}
-            />
+                                <Card.Content>
+                                    <Text>
+                                        {item.description}
+                                    </Text>
+                                    <Text>Materials: {item.materials.length}</Text>
+                                    <Text>
+                                        Approved: {item.isApproved ? "Yes" : "No"}
+                                    </Text>
+                                </Card.Content>
+                            </Card>
+                        );
+                    }}
+                />
+            </View>
         </ThemedView>
     );
 }
@@ -104,6 +113,21 @@ const styles = StyleSheet.create({
         overflow: "hidden",
         elevation: 3,
     },
+    container: {
+        flex: 1,
+        marginTop: 150,        // pushes content down from top
+    },
+    text: {
+        fontSize: 30,
+        fontWeight: "bold",
+        textAlign: "center",   // centers text
+        marginBottom: 20,
+    },
+
+    listContent: {
+        paddingHorizontal: 16,
+        justifyContent: "center", // centers items horizontally
+    },
     thumbnailContainer: {
         position: "relative",
     },
@@ -115,9 +139,6 @@ const styles = StyleSheet.create({
         bottom: 0,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "rgba(0,0,0,0.25)", // subtle dark overlay
-    },
-    playButton: {
-        backgroundColor: "rgba(0,0,0,0.6)",
-    },
+        backgroundColor: "rgba(0,0,0,0.5)", // subtle dark overlay
+    }
 });
