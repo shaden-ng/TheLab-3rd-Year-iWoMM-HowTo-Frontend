@@ -1,4 +1,3 @@
-import * as React from "react";
 import { IconButton, useTheme } from "react-native-paper";
 import type { CustomTheme } from "../../constants/Colors";
 import { StyleProp, ViewStyle, View, StyleSheet } from "react-native";
@@ -28,7 +27,7 @@ function ThemedVideoMenu({
     const iconMuted = "rgba(255,255,255,0.78)";
 
     // keep your theme color if you want; this makes it pretty on your background
-    const mainIcon = theme.colors.textColour ?? icon;
+    const mainIcon = theme.colors.primaryForeground ?? icon;
 
     return (
         <View style={[styles.wrap, style]}>

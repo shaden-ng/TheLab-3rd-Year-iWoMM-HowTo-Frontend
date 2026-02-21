@@ -3,8 +3,11 @@ import {MD3DarkTheme, MD3LightTheme, PaperProvider} from "react-native-paper";
 import {Colors} from "../constants/Colors";
 import {ActivityIndicator, useColorScheme, View} from "react-native";
 import {useEffect, useState} from "react";
-import {keycloakService} from "../services/keycloak";
+import {keycloakService} from "../services/keycloak/keycloak";
 import {AuthProvider} from "../utils/authContext";
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+
+const queryClient = new QueryClient();
 
 export default function RootLayout() {
     const colorScheme = useColorScheme();
@@ -43,17 +46,17 @@ export default function RootLayout() {
     }
 
     return (
-        <PaperProvider theme={paperTheme}>
-            <AuthProvider>
-                <Stack screenOptions={{
-                    headerShown: false,
-                    headerTitle: "Terug",
-                    headerStyle: {backgroundColor: paperTheme.colors.backgroundMuted}, // bar color (muted)
-                    headerTintColor: paperTheme.colors.foreground, // back arrow color
-                }}>
-                   <Stack.Screen name="login" options={{headerShown: false, animation: "none"}}/>’
-                </Stack>
-            </AuthProvider>
-        </PaperProvider>
+        <QueryClientProvider client={queryClient}>
+            <PaperProvider theme={paperTheme}>
+                <AuthProvider>
+                    <Stack screenOptions={{
+                        headerShown: false,
+                    }}>
+                        <Stack.Screen name="login" options={{animation: "none"}}/>
+                    </Stack>
+                </AuthProvider>
+            </PaperProvider>
+        </QueryClientProvider>
+
     )
 }

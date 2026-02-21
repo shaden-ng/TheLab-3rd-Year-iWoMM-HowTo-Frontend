@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@react-keycloak/native": "^0.6.4",
+    "@tanstack/react-query": "^5.90.21",
+    "axios": "^1.13.5",
     "eas-cli": "^18.0.1",
     "expo": "^54.0.33",
     "expo-auth-session": "^7.0.10",

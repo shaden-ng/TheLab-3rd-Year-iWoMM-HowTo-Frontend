@@ -26,7 +26,6 @@ let AsyncStorage: any;
 try {
     AsyncStorage = require('@react-native-async-storage/async-storage').default;
 } catch (error) {
-    console.log('AsyncStorage not available, using memory storage fallback');
     AsyncStorage = new MemoryStorage();
 }
 
@@ -87,7 +86,6 @@ export class AuthStorage {
     static async storeTokens(tokens: KeycloakTokens): Promise<void> {
         try {
             await this.storeItem(ACCESS_TOKEN_KEY, tokens.accessToken);
-            console.log('AuthStorage: Access token stored');
 
             if (tokens.refreshToken) {
                 await this.storeItem(REFRESH_TOKEN_KEY, tokens.refreshToken);

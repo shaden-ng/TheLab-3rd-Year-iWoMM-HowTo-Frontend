@@ -1,10 +1,10 @@
-import React from "react";
 import { View, ViewStyle, ViewProps, StyleProp } from "react-native";
 import MeshBackground from "./glass/MeshBackGround";
+import {ReactNode} from "react";
 
 interface ThemedViewProps extends ViewProps {
     style?: StyleProp<ViewStyle>;
-    children?: React.ReactNode;
+    children?: ReactNode;
 }
 
 export default function ThemedView({ style, children, ...props }: ThemedViewProps) {

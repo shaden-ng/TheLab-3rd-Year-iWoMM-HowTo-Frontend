@@ -1,13 +1,13 @@
-import React from "react";
 import { View, StyleSheet, StyleProp, ViewStyle } from "react-native";
 import { BlurView } from "expo-blur";
 import Bubble from "./Bubble";
 import BigBubble from "./BigBubble";
 import { useTheme } from "react-native-paper";
 import { CustomTheme } from "../../constants/Colors";
+import {ReactNode} from "react";
 
 type Props = {
-    children: React.ReactNode;
+    children: ReactNode;
     style?: StyleProp<ViewStyle>;
 };
 

@@ -10,9 +10,7 @@ export interface UserInfo {
 export class JWTUtils {
     static decodeToken(token: string): any {
         try {
-
             const parts = token.split('.');
-            console.log('📋 JWT Utils: Token parts count:', parts.length);
 
             if (parts.length !== 3) {
                 console.error('JWT Utils: Invalid token format - expected 3 parts, got', parts.length);
@@ -30,17 +28,7 @@ export class JWTUtils {
                     .join('')
             );
 
-            const decoded = JSON.parse(jsonPayload);
-
-            // Log specific user-related claims
-            const userClaims = ['name', 'given_name', 'family_name', 'email', 'preferred_username', 'sub'];
-            userClaims.forEach(claim => {
-                if (decoded[claim]) {
-                    console.log(`👤 JWT Utils: ${claim} =`, decoded[claim]);
-                }
-            });
-
-            return decoded;
+            return JSON.parse(jsonPayload);
         } catch (error) {
             console.error('JWT Utils: Error decoding JWT token:', error);
             return null;
@@ -56,15 +44,6 @@ export class JWTUtils {
                 console.error('JWT Utils: Token decode failed, cannot extract user info');
                 return null;
             }
-            // Log name-related fields specifically
-            const nameFields = ['name', 'given_name', 'family_name', 'preferred_username', 'email'];
-            nameFields.forEach(field => {
-                if (decoded[field]) {
-                    console.log(`📋 JWT Utils: Found ${field} = "${decoded[field]}"`);
-                } else {
-                    console.log(`📋 JWT Utils: No ${field} found`);
-                }
-            });
 
             return {
                 name: decoded.name || decoded.preferred_username || decoded.email || 'User',
@@ -87,32 +66,26 @@ export class JWTUtils {
             let finalName = 'User';
 
             if (!userInfo) {
-                console.log('⚠️ JWT Utils: No user info extracted, returning fallback name');
                 return finalName;
             }
 
             // Try different name fields in order of preference
             if (userInfo.name) {
                 finalName = userInfo.name;
-                console.log('✅ JWT Utils: Using name field:', finalName);
             } else if (userInfo.given_name && userInfo.family_name) {
                 finalName = `${userInfo.given_name} ${userInfo.family_name}`;
-                console.log('✅ JWT Utils: Using given_name + family_name:', finalName);
             } else if (userInfo.given_name) {
                 finalName = userInfo.given_name;
-                console.log('✅ JWT Utils: Using given_name:', finalName);
             } else if (userInfo.preferred_username) {
                 finalName = userInfo.preferred_username;
-                console.log('✅ JWT Utils: Using preferred_username:', finalName);
             } else if (userInfo.email) {
                 finalName = userInfo.email.split('@')[0];
-                console.log('✅ JWT Utils: Using email username:', finalName);
             } else {
-                console.log('⚠️ JWT Utils: No name fields found, using fallback');
             }
+
             return finalName;
         } catch (error) {
-            console.error('❌ JWT Utils: Error extracting user name:', error);
+            console.error('JWT Utils: Error extracting user name:', error);
             return 'User';
         }
     }
