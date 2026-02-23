@@ -123,7 +123,13 @@ export function TutorialContent() {
             <ThemedVideoMenu isPlaying={playing} onTogglePlay={onTogglePlay} onSeekBy={onSeekBy} onRestart={onRestart}/>
             <IconButton
                 icon={voice.listening ? "microphone" : "microphone-outline"}
-                onPress={voice.toggle}
+                onPress={async () => {
+                    if (!voice.listening) {
+                        setPlaying(false);          // pause first
+                        await new Promise(r => setTimeout(r, 200)); // tiny delay helps iOS settle
+                    }
+                    await voice.toggle();
+                }}
             />
         </View>
             <PremiumDialog visible={dialogVisible} setVisible={setdialogVisible}

@@ -1,6 +1,8 @@
 import {useEffect, useRef, useState} from "react";
 import Voice from "@react-native-voice/voice";
 import {parsePlayerCommand} from "../services/voiceCommands";
+import { Audio } from "expo-av";
+import AudioSession from "react-native-audio-session";
 
 type Handlers= {
     play: () => void;
@@ -15,7 +17,11 @@ export function useVoicePlayerControls(handlers: Handlers){
     const lastCommandAt = useRef(0);
 
     useEffect(() => {
-        Voice.onSpeechResults = (e) => {
+        Voice.onSpeechStart = () => console.log("🎙️ onSpeechStart");
+        Voice.onSpeechPartialResults = (e) => console.log("… partial:", e.value);
+        Voice.onSpeechResults = async(e) => {
+            console.log("results:", e.value);
+
             const text = e.value?.[0];
             if (!text) return;
 
@@ -31,6 +37,8 @@ export function useVoicePlayerControls(handlers: Handlers){
             else if (cmd.type === "TOGGLE") handlers.toggle();
             else if (cmd.type === "RESTART") handlers.restart();
             else if (cmd.type === "SEEK") handlers.seekBy(cmd.seconds);
+
+            await stop(); //stop na command
         };
 
         Voice.onSpeechError = (e) => {
@@ -39,6 +47,7 @@ export function useVoicePlayerControls(handlers: Handlers){
         };
 
         Voice.onSpeechEnd = () => {
+            console.log("onSpeechEnd");
             setListening(false);
         }
 
@@ -48,13 +57,41 @@ export function useVoicePlayerControls(handlers: Handlers){
     }, [handlers]);
 
     const start = async () => {
-        setListening(true);
-        await Voice.start("nl-BE");
+        try {
+            const perm = await Audio.requestPermissionsAsync();
+            console.log("mic permission:", perm.status);
+
+            if (perm.status !== "granted") return;
+
+            setListening(true);
+
+            try {
+                await AudioSession.setCategory("PlayAndRecord");
+                console.log("AudioSession PlayAndRecord set");
+            } catch (e) {
+                console.log("AudioSession.setCategory failed", e);
+            }
+
+            // await Audio.setAudioModeAsync({
+            //     allowsRecordingIOS: true,
+            //     playsInSilentModeIOS: true,
+            // });
+
+            console.log("calling Voice.start");
+            await Voice.start("nl-BE");
+            console.log("Voice.start OK");
+        } catch (e) {
+            console.log("Voice.start failed", e);
+            setListening(false);
+        }
     };
 
     const stop = async () => {
-        setListening(false);
-        await Voice.stop();
+        try {
+            await Voice.stop();
+        } finally {
+            setListening(false);
+        }
     };
 
     const toggle = async () => {

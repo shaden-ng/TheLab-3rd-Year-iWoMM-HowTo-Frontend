@@ -10,7 +10,7 @@ function normalize(input: string){
     return input
         .toLowerCase()
         .replace(/[^\p{L}\p{N}\s-]/gu, "")
-        .replace(/\s+/g, "")
+        //.replace(/\s+/g, "")
         .trim();
 }
 
@@ -27,16 +27,16 @@ export function parsePlayerCommand(raw: string): VideoCommand {
     if (/\b(opnieuw|herstart|restart|vanaf begin)\b/.test(t)) return {type: "RESTART"};
 
     //seek: back 10
-    const back = t.match(/\b(terug|achteruit|rewind|ga terug)\s+(\d+)\b/);
-    if (back) return {type: "SEEK", seconds: -Number(back[2]) };
+    if (/\b(ga terug|terug|achteruit|rewind)\b/.test(t)) return { type: "SEEK", seconds: -10 };
 
     //seek: "verder 10"
-    const forward = t.match(/\b(vooruit|verder|skip|ga vooruit)\+s(\d+)\b/);
-    if (forward) return {type: "SEEK", seconds: Number(forward[2]) };
+    if (/\b(ga vooruit|vooruit|skip|doorspoel|ga verder)\b/.test(t)) return { type: "SEEK", seconds: 10 };
 
+    // "10 seconden terug"
     const secondsBack = t.match(/\b(\d+)\s*(seconden)?\s*(terug|achteruit)\b/);
     if (secondsBack) return { type: "SEEK", seconds: -Number(secondsBack[1]) };
 
+    // "10 seconden vooruit"
     const secondsForward = t.match(/\b(\d+)\s*(seconden)?\s*(vooruit|verder)\b/);
     if (secondsForward) return { type: "SEEK", seconds: Number(secondsForward[1]) };
 
