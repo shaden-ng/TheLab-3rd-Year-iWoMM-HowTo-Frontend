@@ -1,4 +1,4 @@
-import {useState, useCallback, useRef, Suspense, useEffect} from "react";
+import {useState, useCallback, useRef, Suspense} from "react";
 import {View, Alert, ActivityIndicator} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
@@ -19,13 +19,13 @@ export default function Tutorial() {
 }
 
 export function TutorialContent() {
+    const theme = useTheme<CustomTheme>();
     const {videoId} = useLocalSearchParams<{ videoId: string }>();
     const {tutorialId} = useLocalSearchParams<{ tutorialId: string }>();
     const [playing, setPlaying] = useState(false);
-    const {playback} = useWatchVideo(tutorialId);
+    const {playback} = useWatchVideo();
     const [dialogVisible, setDialogVisible] = useState(false);
     const [blocked, setBlocked] = useState(false);
-    const theme = useTheme<CustomTheme>();
 
     const onStateChange = useCallback((state: string) => {
         if (state === "ended") {

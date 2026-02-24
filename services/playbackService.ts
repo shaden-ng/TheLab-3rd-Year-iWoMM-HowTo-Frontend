@@ -6,3 +6,8 @@ export async function watchVideo(tutorialId: string) {
     return playback;
 }
 
+export async function getVideoAmountLeft() {
+    const {data: playback} = await api.get<number>(`/api/playbacks/videos-left`);
+    return playback;
+}
+
