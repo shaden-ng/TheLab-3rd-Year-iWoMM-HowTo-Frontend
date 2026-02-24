@@ -54,13 +54,13 @@ function TutorialList() {
 
                         return (
                             <Card
-                                style={[styles.card, {backgroundColor: theme.colors.cardForeground}]}
+                                style={[styles.card, {backgroundColor: theme.colors.card, borderColor: theme.colors.border, borderWidth: 1}]}
                                 mode="contained"
                                 onPress={() =>
                                     item.videoUrl &&
                                     router.push({
                                         pathname: "/tutorial",
-                                        params: {videoId: extractYoutubeId(item.videoUrl)},
+                                        params: {videoId: extractYoutubeId(item.videoUrl), tutorialId: item.id},
                                     })
                                 }
                             >
@@ -68,7 +68,7 @@ function TutorialList() {
                                             titleStyle={{
                                                 fontSize: 18,
                                                 fontWeight: "bold",
-                                                color: theme.colors.foregroundSecondary
+                                                color: theme.colors.black
                                             }}
                                 />
 

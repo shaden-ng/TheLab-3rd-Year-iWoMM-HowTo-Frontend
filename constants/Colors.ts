@@ -21,7 +21,7 @@ export const Colors = {
         warning: '#f57d36',
         error: '#EF4444',
         info: '#83b6ff',
-
+        black: '#000000', // will always be black
         glassBackground: "rgba(255,255,255,0.14)",
         glassBorder: "rgba(255,255,255,0.22)",
     },
@@ -45,7 +45,7 @@ export const Colors = {
         warning: '#ab5524',
         error: '#a93939',
         info: '#316cb1',
-
+        black: '#000000',
         glassBackground: "rgba(255,255,255,0.14)",
         glassBorder: "rgba(255,255,255,0.22)",
     }
@@ -71,5 +71,6 @@ export interface CustomTheme extends MD3Theme {
         floatingBubble: string;
         glassBackground: string;
         glassBorder: string;
+        black: string
     };
 }
