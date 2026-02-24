@@ -5,8 +5,6 @@ import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
 import {useWatchVideo} from "../../hooks/usePlayback";
-import {useTheme} from "react-native-paper";
-import {CustomTheme} from "../../constants/Colors";
 import PremiumDialog from "../../components/PremiumDialog";
 
 export default function Tutorial() {
