@@ -5,7 +5,7 @@ import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
 import {useWatchVideo} from "../../hooks/usePlayback";
-import {Text, Dialog, Button, Divider, useTheme, IconButton} from "react-native-paper";
+import {useTheme} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
 import PremiumDialog from "../../components/PremiumDialog";
 
@@ -20,7 +20,6 @@ export default function Tutorial() {
 }
 
 export function TutorialContent() {
-    const theme = useTheme<CustomTheme>();
     const {videoId} = useLocalSearchParams<{ videoId: string }>();
     const {tutorialId} = useLocalSearchParams<{ tutorialId: string }>();
     const [playing, setPlaying] = useState(false);
