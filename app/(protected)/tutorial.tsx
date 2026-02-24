@@ -7,6 +7,7 @@ import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
 import {useWatchVideo} from "../../hooks/usePlayback";
 import {Text, Dialog, Button, Divider, useTheme, IconButton} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
+import PremiumDialog from "../../components/PremiumDialog";
 
 export default function Tutorial() {
     return (
@@ -24,7 +25,7 @@ export function TutorialContent() {
     const {tutorialId} = useLocalSearchParams<{ tutorialId: string }>();
     const [playing, setPlaying] = useState(false);
     const {playback} = useWatchVideo();
-    const [dialogVisible, setDialogVisible] = useState(false);
+    const [dialogVisible, setdialogVisible] = useState(false);
     const [blocked, setBlocked] = useState(false);
 
     const onStateChange = useCallback((state: string) => {
@@ -45,7 +46,7 @@ export function TutorialContent() {
     };
 
     const handleBlocked = useCallback(() => {
-        setDialogVisible(true);
+        setdialogVisible(true);
         setPlaying(false);
     }, []);
 
@@ -104,43 +105,8 @@ export function TutorialContent() {
                 <ThemedVideoMenu isPlaying={playing} onTogglePlay={togglePlaying} onSeekBy={seekBy}
                                  onRestart={restart}/>
             </View>
-            <Dialog visible={dialogVisible} style={{
-                borderWidth: 3,
-                borderColor: theme.colors.border,
-                backgroundColor: theme.colors.card,
-                borderRadius: 0
-            }}>
-                <IconButton
-                    iconColor={theme.colors.primary}
-                    icon="close-box-outline"
-                    size={25}
-                    onPress={() => setDialogVisible(false)}
-                    style={{
-                        position: "absolute",
-                        right: -12,
-                        top: -30,
-                    }}
-                />
-                <Dialog.Title>
-                    <Text variant={"headlineLarge"}
-                          style={{textAlign: "center", color: theme.colors.foregroundSecondary}}>HowTo Premium</Text>
-                </Dialog.Title>
-                <Divider bold style={{borderWidth: 1, borderColor: theme.colors.border}}/>
-                <Dialog.Content style={{marginTop: 40, paddingHorizontal: 40}}>
-                    <Text variant="titleMedium" style={{color: theme.colors.black}}>Jouw dagelijkse limiet werdt
-                        bereikt.</Text>
-                    <Text variant="titleMedium" style={{color: theme.colors.black}}>Upgrade naar Premium om oneindig
-                        videos te bekijken</Text>
-                </Dialog.Content>
-                <Dialog.Actions style={{justifyContent: "center"}}>
-                    <Button mode={"contained"} onPress={() => setDialogVisible(false)}
-                            style={{backgroundColor: theme.colors.primary, padding: 5}}>
-                        <Text variant={"bodyLarge"} style={{color: theme.colors.primaryForeground}}>
-                            Upgrade naar Premium
-                        </Text>
-                    </Button>
-                </Dialog.Actions>
-            </Dialog>
+            <PremiumDialog visible={dialogVisible} setVisible={setdialogVisible}
+                           extraMessage={"Jouw dagelijkse limiet werdt bereikt."}/>
         </ThemedView>
     );
 }

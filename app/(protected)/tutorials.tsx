@@ -1,12 +1,13 @@
 import ThemedView from "../../components/ThemedView";
 import {Icon, Card, Chip, IconButton, Text, useTheme} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
-import {Suspense} from "react";
+import {Suspense, useState} from "react";
 import {useSearchTutorial} from "../../hooks/useTutorial";
 import {useLocalSearchParams, useRouter} from "expo-router";
 import {FlatList} from "react-native";
 import {CustomTheme} from "../../constants/Colors";
 import {useVideosAmountLeft} from "../../hooks/usePlayback";
+import PremiumDialog from "../../components/PremiumDialog";
 
 export default function Tutorials() {
     return (
@@ -24,6 +25,7 @@ function TutorialList() {
     const {tutorials} = useSearchTutorial(title);
     const router = useRouter();
     const {amount} = useVideosAmountLeft();
+    const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
 
     function extractYoutubeId(url: string) {
         const regExp =
@@ -39,7 +41,7 @@ function TutorialList() {
 
     return (
         <ThemedView>
-            <Chip style={[styles.vidAmount, {backgroundColor: theme.colors.backgroundSecondary}]} mode={"flat"}>
+            <Chip style={[styles.vidAmount, {backgroundColor: theme.colors.backgroundSecondary}]} mode={"flat"} onPress={() => setPremiumDialogVisible(true)}>
                 <Icon source={"video-image"} size={30} color={theme.colors.foregroundSecondary}/> <Text variant={"headlineLarge"} style={{color: theme.colors.foregroundSecondary}}>{amount}</Text>
             </Chip>
             <View style={styles.container}>
@@ -109,6 +111,8 @@ function TutorialList() {
                     }}
                 />
             </View>
+
+            <PremiumDialog visible={premiumDialogVisible} setVisible={setPremiumDialogVisible} />
         </ThemedView>
     );
 }
