@@ -1,4 +1,5 @@
 import {MD3Theme} from "react-native-paper";
+import {Fonts} from "./typography";
 
 export const Colors = {
     light: {
@@ -72,5 +73,8 @@ export interface CustomTheme extends MD3Theme {
         glassBackground: string;
         glassBorder: string;
         black: string
+    };
+    fonts: MD3Theme['fonts'] & {
+        inter: typeof Fonts;
     };
 }
