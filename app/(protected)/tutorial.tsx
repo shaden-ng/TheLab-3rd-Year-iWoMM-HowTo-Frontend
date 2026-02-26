@@ -68,6 +68,7 @@ export function TutorialContent() {
             const currentTime = await playerRef.current.getCurrentTime();
             const target = Math.max(0, currentTime + seconds);
             await playerRef.current.seekTo(target, true);
+            setPlaying(true);
         }, [handleBlocked]);
 
 
