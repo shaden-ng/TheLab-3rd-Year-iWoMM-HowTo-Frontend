@@ -10,8 +10,6 @@ import {useWatchVideo} from "../../hooks/usePlayback";
 import PremiumDialog from "../../components/PremiumDialog";
 
 export default function Tutorial() {
-
-    const {videoId} = useLocalSearchParams<{videoId: string}>();
     return (
         <ThemedView>
             <Suspense fallback={<ActivityIndicator size="large"/>}>
