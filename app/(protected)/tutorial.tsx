@@ -4,10 +4,14 @@ import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
+import {IconButton} from "react-native-paper";
+import {useVoicePlayerControls} from "../../hooks/useVoicePlayerControls";
 import {useWatchVideo} from "../../hooks/usePlayback";
 import PremiumDialog from "../../components/PremiumDialog";
 
 export default function Tutorial() {
+
+    const {videoId} = useLocalSearchParams<{videoId: string}>();
     return (
         <ThemedView>
             <Suspense fallback={<ActivityIndicator size="large"/>}>
@@ -32,6 +36,13 @@ export function TutorialContent() {
         }
     }, []);
 
+    const playerRef = useRef<any>(null);
+
+    const onTogglePlay = useCallback(async () => {
+        const next = !playing;
+        setPlaying(next);
+
+        // fallback: try to force it via the iframe API too
     const checkDailyLimit = async (): Promise<boolean> => {
         try {
             await playback(tutorialId);
@@ -63,7 +74,7 @@ export function TutorialContent() {
         // }
     }, [handleBlocked]);
 
-    const seekBy = useCallback(async (seconds: number) => {
+    const onSeekBy= useCallback(async(seconds:number) => {
         const isBlocked = await checkDailyLimit();
         if (!isBlocked) return handleBlocked();
         if (!playerRef.current) return;
@@ -73,7 +84,8 @@ export function TutorialContent() {
         await playerRef.current.seekTo(target, true);
     }, [handleBlocked]);
 
-    const restart = useCallback(async () => {
+
+    const onRestart = useCallback(async () => {
         const isBlocked = await checkDailyLimit();
         if (!isBlocked) return handleBlocked();
 
@@ -82,26 +94,38 @@ export function TutorialContent() {
         setPlaying(true);
     }, [handleBlocked]);
 
+    const voice = useVoicePlayerControls({
+        play: () => setPlaying(true),
+        pause: () => setPlaying(false),
+        toggle: onTogglePlay,
+        restart: onRestart,
+        seekBy: onSeekBy,
+
+    });
+
     return (
         <ThemedView>
-            <View>
-                <YoutubePlayer
-                    ref={playerRef}
-                    height={300}
-                    play={playing && !blocked}
-                    videoId={String(videoId)}
-                    onChangeState={onStateChange}
-                    initialPlayerParams={{
-                        playsInline: true, // important on iOS
-                    }}
-                    webViewProps={{
-                        allowsInlineMediaPlayback: true,
-                        mediaPlaybackRequiresUserAction: false,
-                    }}
-                />
-                <ThemedVideoMenu isPlaying={playing} onTogglePlay={togglePlaying} onSeekBy={seekBy}
-                                 onRestart={restart}/>
-            </View>
+        <View>
+            <YoutubePlayer
+                ref={playerRef}
+                height={300}
+                play={playing && !blocked}
+                videoId={String(videoId)}
+                onChangeState={onStateChange}
+                initialPlayerParams={{
+                    playsInline: true, // important on iOS
+                }}
+                webViewProps={{
+                    allowsInlineMediaPlayback: true,
+                    mediaPlaybackRequiresUserAction: false,
+                }}
+            />
+            <ThemedVideoMenu isPlaying={playing} onTogglePlay={onTogglePlay} onSeekBy={onSeekBy} onRestart={onRestart}/>
+            <IconButton
+                icon={voice.listening ? "microphone" : "microphone-outline"}
+                onPress={voice.toggle}
+            />
+        </View>
             <PremiumDialog visible={dialogVisible} setVisible={setdialogVisible}
                            extraMessage={"Jouw dagelijkse limiet werdt bereikt."}/>
         </ThemedView>
