@@ -7,47 +7,71 @@ type Props = {
     style?: StyleProp<ViewStyle>;
 };
 
-export default function GlassCard({children, style}: Props) {
+export default function GlassCard({ children, style }: Props) {
+    const border = "rgba(255,255,255,0.22)";
+    const fill = "rgba(255,255,255,0.12)";
+
     return (
-        <BlurView intensity={20} tint="light" style={[styles.card, style]}>
-            <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
-                <View style={styles.neutralize}/>
-                <View style={styles.bottomShade}/>
+    <View style={[styles.wrap, style]}>
+        <View pointerEvents="none" style={styles.shadow} />
+        <BlurView intensity={99} tint="light" style={[styles.glass, { borderColor: border }]}>
+            <View style={[styles.inner, { backgroundColor: fill }]}>
+                <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
+                    <View style={styles.neutralize} />
+                    <View style={styles.bottomShade} />
+                </View>
+
+                {children}
             </View>
-            {children}
         </BlurView>
+    </View>
     );
 }
 
 const styles = StyleSheet.create({
-    card: {
+    wrap: {
+        width: "100%",
+        alignItems: "center",
+        justifyContent: "center",
+    },
+
+    shadow: {
+        position: "absolute",
+        width: "100%",
+        height: "100%",
+        borderRadius: 26,
+        shadowColor: "#000",
+        shadowOpacity: 0.25,
+        shadowRadius: 18,
+        shadowOffset: { width: 0, height: 10 },
+        elevation: 8,
+    },
+
+    glass: {
+        width: "100%",
+        borderRadius: 26,
+        borderWidth: 1,
+        overflow: "hidden",
+    },
+
+    inner: {
+        width: "100%",
         borderRadius: 26,
         overflow: "hidden",
-        padding: 50,
-        backgroundColor: "rgba(255,255,255,0.20)",
-        borderWidth: 1,
-        borderColor: "rgba(255,255,255,0.60)",
-        shadowOpacity: 10,
-        shadowRadius: 100,
-        shadowOffset: {width: 0, height: 16},
-        elevation: 10,
+        padding: 20,
     },
-    highlight: {
-        position: "absolute",
-        top: 10,
-        borderRadius: 999,
-        backgroundColor: "rgba(255,255,255,0.30)",
-    },
+
     neutralize: {
         ...StyleSheet.absoluteFillObject,
-        backgroundColor: "rgba(255,255,255,0.1)", // strong neutralizer
+        backgroundColor: "rgba(255,255,255,0.06)",
     },
+
     bottomShade: {
         position: "absolute",
         left: 0,
         right: 0,
         bottom: 0,
-        height: 1000,
-        backgroundColor: "rgba(0,0,0,0.16)",
+        height: 220,
+        backgroundColor: "rgba(0,0,0,0.12)",
     },
 });
