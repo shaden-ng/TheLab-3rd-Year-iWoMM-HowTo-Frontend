@@ -11,11 +11,13 @@
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
     "@react-keycloak/native": "^0.6.4",
+    "@react-native-voice/voice": "^3.2.4",
     "@tanstack/react-query": "^5.90.21",
     "axios": "^1.13.5",
     "eas-cli": "^18.0.1",
     "expo": "^54.0.33",
     "expo-auth-session": "^7.0.10",
+    "expo-av": "~16.0.8",
     "expo-blur": "~15.0.8",
     "expo-constants": "~18.0.13",
     "expo-dev-client": "~6.0.20",
@@ -28,14 +30,17 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-native": "0.81.5",
+    "react-native-audio-session": "^0.0.6",
     "react-native-dotenv": "^3.4.11",
     "react-native-paper": "^5.15.0",
     "react-native-safe-area-context": "~5.6.0",
     "react-native-screens": "~4.16.0",
+    "react-native-wakeword": "^1.1.64",
     "react-native-webview": "13.15.0",
     "react-native-youtube-iframe": "2.3.0"
   },
   "devDependencies": {
+    "@react-native-community/cli": "^20.1.2",
     "@types/react": "~19.1.0",
     "typescript": "~5.9.2"
   },
