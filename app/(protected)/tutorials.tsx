@@ -1,11 +1,13 @@
 import ThemedView from "../../components/ThemedView";
-import {Card, IconButton, Text, useTheme} from "react-native-paper";
+import {Icon, Card, Chip, IconButton, Text, useTheme} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
-import {Suspense} from "react";
+import {Suspense, useState} from "react";
 import {useSearchTutorial} from "../../hooks/useTutorial";
 import {useLocalSearchParams, useRouter} from "expo-router";
 import {FlatList} from "react-native";
 import {CustomTheme} from "../../constants/Colors";
+import {useVideosAmountLeft} from "../../hooks/usePlayback";
+import PremiumDialog from "../../components/PremiumDialog";
 
 export default function Tutorials() {
     return (
@@ -19,9 +21,11 @@ export default function Tutorials() {
 
 function TutorialList() {
     const {title} = useLocalSearchParams<{ title: string }>();
+    const theme = useTheme<CustomTheme>();
     const {tutorials} = useSearchTutorial(title);
     const router = useRouter();
-    const theme = useTheme<CustomTheme>();
+    const {amount} = useVideosAmountLeft();
+    const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
 
     function extractYoutubeId(url: string) {
         const regExp =
@@ -37,6 +41,9 @@ function TutorialList() {
 
     return (
         <ThemedView>
+            <Chip style={[styles.vidAmount, {backgroundColor: theme.colors.backgroundSecondary}]} mode={"flat"} onPress={() => setPremiumDialogVisible(true)}>
+                <Icon source={"video-image"} size={30} color={theme.colors.foregroundSecondary}/> <Text variant={"headlineLarge"} style={{color: theme.colors.foregroundSecondary}}>{amount}</Text>
+            </Chip>
             <View style={styles.container}>
                 <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
                     Relevante video's
@@ -54,21 +61,20 @@ function TutorialList() {
 
                         return (
                             <Card
-                                style={[styles.card, {backgroundColor: theme.colors.cardForeground}]}
+                                style={[styles.card, {backgroundColor: theme.colors.card, borderColor: theme.colors.border, borderWidth: 1}]}
                                 mode="contained"
                                 onPress={() =>
                                     item.videoUrl &&
                                     router.push({
                                         pathname: "/tutorial",
-                                        params: {videoId: extractYoutubeId(item.videoUrl)},
+                                        params: {videoId: extractYoutubeId(item.videoUrl), tutorialId: item.id},
                                     })
                                 }
                             >
-                                <Card.Title title={item.title}
+                                <Card.Title titleVariant={"titleMedium"} title={item.title}
                                             titleStyle={{
-                                                fontSize: 18,
                                                 fontWeight: "bold",
-                                                color: theme.colors.foregroundSecondary
+                                                color: theme.colors.black
                                             }}
                                 />
 
@@ -105,6 +111,8 @@ function TutorialList() {
                     }}
                 />
             </View>
+
+            <PremiumDialog visible={premiumDialogVisible} setVisible={setPremiumDialogVisible} />
         </ThemedView>
     );
 }
@@ -144,5 +152,12 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         backgroundColor: "rgba(0,0,0,0.5)", // subtle dark overlay
+    },
+    vidAmount: {
+        position: "absolute",
+        right: 0,
+        paddingVertical: 5,
+        borderRadius: 0,
+        borderBottomStartRadius: 40
     }
 });

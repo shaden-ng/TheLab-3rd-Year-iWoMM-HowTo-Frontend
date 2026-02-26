@@ -1,22 +1,25 @@
-import {ActivityIndicator, Alert, StyleSheet, useColorScheme, View} from "react-native";
+import {ActivityIndicator, Alert, StyleSheet, View} from "react-native";
 import {router} from "expo-router";
 import ThemedView from "../components/ThemedView";
-import {Text, useTheme, Icon, Button, PaperProvider, MD3DarkTheme, MD3LightTheme} from "react-native-paper"
-import {Colors, CustomTheme} from "../constants/Colors";
+import {Text, useTheme, Icon, Button, PaperProvider} from "react-native-paper"
+import {CustomTheme} from "../constants/Colors";
 import {useContext, useEffect, useState} from "react";
 import {keycloakService, testKeycloakConnection} from "../services/keycloak/keycloak";
 import {AuthContext} from "../utils/authContext";
+import {Inter_400Regular, Inter_700Bold} from "@expo-google-fonts/inter";
+import {useFonts} from "expo-font";
 
 export default function Login() {
     const theme = useTheme<CustomTheme>();
     const [isLoading, setIsLoading] = useState(false);
     const authContext = useContext(AuthContext);
-    const colorScheme = useColorScheme();
+    const [fontsLoaded, fontError] = useFonts({
+        Inter_400Regular,
+        Inter_700Bold,
+    });
 
-    const paperTheme =
-        colorScheme === 'dark'
-            ? {...MD3DarkTheme, colors: {...MD3DarkTheme.colors, ...Colors.dark}}
-            : {...MD3LightTheme, colors: {...MD3LightTheme.colors, ...Colors.light}};
+    console.log('fontsLoaded:', fontsLoaded);
+    console.log('fontError:', fontError);
 
     useEffect(() => {
         testKeycloakConnection();
@@ -52,9 +55,9 @@ export default function Login() {
 
     if (isLoading) {
         return (
-            <PaperProvider theme={paperTheme}>
+            <PaperProvider theme={theme}>
                 <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-                    <ActivityIndicator size="large" color={paperTheme.colors.primary}/>
+                    <ActivityIndicator size="large" color={theme.colors.primary}/>
                 </View>
             </PaperProvider>
         );

@@ -1,8 +1,8 @@
 {
   "expo": {
     "scheme": "howto-app",
-    "owner": "howto-app",
-    "name": "HowToFrontend",
+    "owner": "iwomm",
+    "name": "HowTo",
     "slug": "HowToFrontend",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -45,7 +45,8 @@
           "origin": "howto-app://"
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-font"
     ]
   }
 }
