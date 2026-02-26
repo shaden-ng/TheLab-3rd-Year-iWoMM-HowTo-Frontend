@@ -17,7 +17,7 @@ export function useVoicePlayerControls(handlers: Handlers){
     const lastCommandAt = useRef(0);
 
     useEffect(() => {
-        Voice.onSpeechStart = () => console.log("🎙️ onSpeechStart");
+        Voice.onSpeechStart = () => console.log("onSpeechStart");
         Voice.onSpeechPartialResults = (e) => console.log("… partial:", e.value);
         Voice.onSpeechResults = async(e) => {
             console.log("results:", e.value);
