@@ -6,20 +6,11 @@ import {CustomTheme} from "../constants/Colors";
 import {useContext, useEffect, useState} from "react";
 import {keycloakService, testKeycloakConnection} from "../services/keycloak/keycloak";
 import {AuthContext} from "../utils/authContext";
-import {Inter_400Regular, Inter_700Bold} from "@expo-google-fonts/inter";
-import {useFonts} from "expo-font";
 
 export default function Login() {
     const theme = useTheme<CustomTheme>();
     const [isLoading, setIsLoading] = useState(false);
     const authContext = useContext(AuthContext);
-    const [fontsLoaded, fontError] = useFonts({
-        Inter_400Regular,
-        Inter_700Bold,
-    });
-
-    console.log('fontsLoaded:', fontsLoaded);
-    console.log('fontError:', fontError);
 
     useEffect(() => {
         testKeycloakConnection();

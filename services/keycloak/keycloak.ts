@@ -345,9 +345,8 @@ function getKeycloakUrl(baseUrl: string): string {
     // If running on Android emulator, replace localhost with 10.0.2.2
     if (Platform.OS === 'android' && baseUrl.includes('localhost')) {
         const url = baseUrl.replace('localhost', '10.0.2.2');
-        console.log('🔄 Android emulator detected: converting localhost to 10.0.2.2');
-        console.log('📍 Original URL:', baseUrl);
-        console.log('📍 Converted URL:', url);
+        console.log('Android emulator detected: converting keycloak localhost to 10.0.2.2');
+        console.log('Keycloak URL:', url);
         return url;
     }
     return baseUrl;

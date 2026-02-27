@@ -1,10 +1,11 @@
-import {useEffect, useRef, useState} from "react";
-import Voice from "@react-native-voice/voice";
-import {parsePlayerCommand} from "../services/voiceCommands";
-import { Audio } from "expo-av";
-import AudioSession from "react-native-audio-session";
+import { useRef, useState } from "react";
+import { parsePlayerCommand } from "../services/voiceCommands";
+import {
+    ExpoSpeechRecognitionModule,
+    useSpeechRecognitionEvent,
+} from "expo-speech-recognition";
 
-type Handlers= {
+type Handlers = {
     play: () => void;
     pause: () => void;
     toggle: () => void;
@@ -12,83 +13,74 @@ type Handlers= {
     seekBy: (seconds: number) => void;
 };
 
-export function useVoicePlayerControls(handlers: Handlers){
+export function useVoicePlayerControls(handlers: Handlers) {
     const [listening, setListening] = useState(false);
     const lastCommandAt = useRef(0);
+    const handlersRef = useRef(handlers);
+    handlersRef.current = handlers;
 
-    useEffect(() => {
-        Voice.onSpeechStart = () => console.log("onSpeechStart");
-        Voice.onSpeechPartialResults = (e) => console.log("… partial:", e.value);
-        Voice.onSpeechResults = async(e) => {
-            console.log("results:", e.value);
+    useSpeechRecognitionEvent("start", () => {
+        console.log("onSpeechStart");
+    });
 
-            const text = e.value?.[0];
-            if (!text) return;
+    useSpeechRecognitionEvent("result", (event) => {
+        const text = event.results[0]?.transcript;
+        console.log("results:", text);
 
-            // Debounce to prevent multiple triggers from one utterance
-            const now = Date.now();
-            if (now - lastCommandAt.current < 700) return;
-            lastCommandAt.current = now;
+        if (!text) return;
 
-            const cmd = parsePlayerCommand(text);
+        const now = Date.now();
+        if (now - lastCommandAt.current < 700) return;
+        lastCommandAt.current = now;
 
-            if (cmd.type === "PLAY") handlers.play();
-            else if (cmd.type === "PAUSE") handlers.pause();
-            else if (cmd.type === "TOGGLE") handlers.toggle();
-            else if (cmd.type === "RESTART") handlers.restart();
-            else if (cmd.type === "SEEK") handlers.seekBy(cmd.seconds);
+        const cmd = parsePlayerCommand(text);
 
-            await stop(); //stop na command
-        };
+        if (cmd.type === "PLAY") handlersRef.current.play();
+        else if (cmd.type === "PAUSE") handlersRef.current.pause();
+        else if (cmd.type === "TOGGLE") handlersRef.current.toggle();
+        else if (cmd.type === "RESTART") handlersRef.current.restart();
+        else if (cmd.type === "SEEK") handlersRef.current.seekBy(cmd.seconds);
 
-        Voice.onSpeechError = (e) => {
-            console.log("VOICE ERROR:", e);
-            setListening(false);
-        };
+        ExpoSpeechRecognitionModule.stop();
+    });
 
-        Voice.onSpeechEnd = () => {
-            console.log("onSpeechEnd");
-            setListening(false);
-        }
+    useSpeechRecognitionEvent("error", (event) => {
+        console.log("VOICE ERROR:", event.error, event.message);
+        setListening(false);
+    });
 
-        return () => {
-            Voice.destroy().then(Voice.removeAllListeners);
-        };
-    }, [handlers]);
+    useSpeechRecognitionEvent("end", () => {
+        console.log("onSpeechEnd");
+        setListening(false);
+    });
 
     const start = async () => {
         try {
-            const perm = await Audio.requestPermissionsAsync();
-            console.log("mic permission:", perm.status);
+            const result = await ExpoSpeechRecognitionModule.getPermissionsAsync();
 
-            if (perm.status !== "granted") return;
+            if (!result.granted) {
+                console.warn("Mic permission not granted");
+                return;
+            }
 
             setListening(true);
 
-            try {
-                await AudioSession.setCategory("PlayAndRecord");
-                console.log("AudioSession PlayAndRecord set");
-            } catch (e) {
-                console.log("AudioSession.setCategory failed", e);
-            }
-
-            // await Audio.setAudioModeAsync({
-            //     allowsRecordingIOS: true,
-            //     playsInSilentModeIOS: true,
-            // });
-
-            console.log("calling Voice.start");
-            await Voice.start("nl-BE");
-            console.log("Voice.start OK");
+            console.log("calling ExpoSpeechRecognitionModule.start");
+            ExpoSpeechRecognitionModule.start({
+                lang: "nl-BE",
+                interimResults: true,
+                continuous: false,
+            });
+            console.log("start OK");
         } catch (e) {
-            console.log("Voice.start failed", e);
+            console.log("start failed", e);
             setListening(false);
         }
     };
 
     const stop = async () => {
         try {
-            await Voice.stop();
+            ExpoSpeechRecognitionModule.stop();
         } finally {
             setListening(false);
         }
@@ -99,5 +91,5 @@ export function useVoicePlayerControls(handlers: Handlers){
         else await start();
     };
 
-    return {listening, start, stop, toggle};
+    return { listening, start, stop, toggle };
 }
