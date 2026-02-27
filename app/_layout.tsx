@@ -8,9 +8,10 @@ import {AuthProvider} from "../utils/authContext";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold} from "@expo-google-fonts/inter";
 import {useFonts} from "expo-font";
+import {ExpoSpeechRecognitionModule} from "expo-speech-recognition";
 
 const queryClient = new QueryClient();
-const fontConfig = { fontFamily: 'Inter_400Regular' };
+const fontConfig = {fontFamily: 'Inter_400Regular'};
 
 export default function RootLayout() {
     const colorScheme = useColorScheme();
@@ -26,11 +27,23 @@ export default function RootLayout() {
 
     const paperTheme =
         colorScheme === 'dark'
-            ? {...MD3DarkTheme, colors: {...MD3DarkTheme.colors, ...Colors.dark}, fonts: configureFonts({config: fontConfig})}
-            : {...MD3LightTheme, colors: {...MD3LightTheme.colors, ...Colors.light}, fonts: configureFonts({config: fontConfig})};
+            ? {
+                ...MD3DarkTheme,
+                colors: {...MD3DarkTheme.colors, ...Colors.dark},
+                fonts: configureFonts({config: fontConfig})
+            }
+            : {
+                ...MD3LightTheme,
+                colors: {...MD3LightTheme.colors, ...Colors.light},
+                fonts: configureFonts({config: fontConfig})
+            };
 
     useEffect(() => {
         checkAuthStatus();
+    }, []);
+
+    useEffect(() => {
+        ExpoSpeechRecognitionModule.requestPermissionsAsync();
     }, []);
 
     const checkAuthStatus = async () => {

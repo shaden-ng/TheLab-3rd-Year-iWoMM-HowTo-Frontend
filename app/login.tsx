@@ -13,13 +13,6 @@ export default function Login() {
     const theme = useTheme<CustomTheme>();
     const [isLoading, setIsLoading] = useState(false);
     const authContext = useContext(AuthContext);
-    const [fontsLoaded, fontError] = useFonts({
-        Inter_400Regular,
-        Inter_700Bold,
-    });
-
-    console.log('fontsLoaded:', fontsLoaded);
-    console.log('fontError:', fontError);
 
     useEffect(() => {
         testKeycloakConnection();

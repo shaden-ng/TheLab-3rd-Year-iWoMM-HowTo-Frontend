@@ -34,7 +34,7 @@
       "permissions": ["RECORD_AUDIO"]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.ico"
     },
     "extra": {
       "eas": {
@@ -46,6 +46,14 @@
         "expo-router",
         {
           "origin": "howto-app://"
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow HowTo to use the microphone.",
+          "speechRecognitionPermission": "Allow HowTo to use speech recognition.",
+          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
         }
       ],
       "expo-web-browser",
