@@ -1,10 +1,9 @@
 import {Button, Text} from "react-native-paper";
-import {StyleSheet, View} from "react-native";
+import { View} from "react-native";
 import ThemedView from "../../../components/ThemedView";
-import {useContext, useState} from "react";
+import { useState} from "react";
 import ThemedSearchBar from "../../../components/ThemedSearchBar";
 import GlassCard from "../../../components/glass/GlassCard";
-import {AuthContext} from "../../../utils/authContext";
 import {router} from "expo-router";
 
 export default function Index() {
