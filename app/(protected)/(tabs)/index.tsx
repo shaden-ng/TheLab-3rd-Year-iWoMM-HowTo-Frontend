@@ -1,11 +1,11 @@
 import {Button, Text} from "react-native-paper";
 import {Alert, StyleSheet, View} from "react-native";
-import ThemedView from "../../components/ThemedView";
+import ThemedView from "../../../components/ThemedView";
 import {useContext, useState} from "react";
-import ThemedSearchBar from "../../components/ThemedSearchBar";
-import GlassCard from "../../components/glass/GlassCard";
-import {keycloakService} from "../../services/keycloak/keycloak";
-import {AuthContext} from "../../utils/authContext";
+import ThemedSearchBar from "../../../components/ThemedSearchBar";
+import GlassCard from "../../../components/glass/GlassCard";
+import {keycloakService} from "../../../services/keycloak/keycloak";
+import {AuthContext} from "../../../utils/authContext";
 import {router} from "expo-router";
 
 export default function Index() {
