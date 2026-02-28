@@ -18,23 +18,6 @@ export default function Index() {
         });
     };
 
-    const handleLogout = async () => {
-        try {
-            console.log("🚪 Logging out user...");
-
-            // Get refresh token (if available) to revoke it
-            const storedTokens = await keycloakService.getStoredTokens();
-            const refreshToken = storedTokens?.refreshToken;
-
-            // Call KeycloakService logout
-            await keycloakService.logout(storedTokens?.refreshToken, storedTokens?.idToken);
-            authContext.logOut();
-        } catch (error) {
-            console.error("Logout failed:", error);
-            Alert.alert("Error", "Logout failed. Please try again.");
-        }
-    };
-
     return (
         <ThemedView>
             <View style={{ flex: 1, marginVertical: 175, justifyContent: "flex-start", alignItems: "center", paddingHorizontal: 16, paddingVertical: 1 }}>
@@ -53,9 +36,6 @@ export default function Index() {
                         Zoek
                     </Button>
                 </GlassCard>
-                <Button mode={"outlined"} onPress={handleLogout} style={styles.logoutButton}>
-                    Log Out
-                </Button>
             </View>
         </ThemedView>
     )
@@ -66,10 +46,5 @@ const styles = StyleSheet.create({
         flex: 1,
         alignItems: "center",
         justifyContent: "space-between",
-    },
-    logoutButton: {
-        position: "absolute",
-        top: 600,
-        left: 250
     }
 })
