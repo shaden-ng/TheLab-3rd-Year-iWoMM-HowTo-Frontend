@@ -25,6 +25,11 @@ export const Colors = {
         black: '#000000', // will always be black
         glassBackground: "rgba(255,255,255,0.14)",
         glassBorder: "rgba(255,255,255,0.22)",
+        layout_tabBackground: "rgba(255,255,255,0.035)",
+        layout_tabBorder: "rgba(255,255,255,0.22)",
+        layout_tabActiveIcon: "#ffffff",
+        layout_tabInactiveIcon: "rgba(255,255,255,0.45)",
+        layout_tabShadow: "#000000",
     },
     dark: {
         background: '#2b4069',
@@ -49,6 +54,11 @@ export const Colors = {
         black: '#000000',
         glassBackground: "rgba(255,255,255,0.14)",
         glassBorder: "rgba(255,255,255,0.22)",
+        layout_tabBackground: "rgba(255,255,255,0.02)",
+        layout_tabBorder: "rgba(255,255,255,0.22)",
+        layout_tabActiveIcon: "#ffffff",
+        layout_tabInactiveIcon: "rgba(255,255,255,0.55)",
+        layout_tabShadow: "#000000",
     }
 };
 
@@ -73,6 +83,11 @@ export interface CustomTheme extends MD3Theme {
         glassBackground: string;
         glassBorder: string;
         black: string
+        layout_tabBackground: string;
+        layout_tabBorder: string;
+        layout_tabActiveIcon: string;
+        layout_tabInactiveIcon: string;
+        layout_tabShadow: string;
     };
     fonts: MD3Theme['fonts'] & {
         inter: typeof Fonts;

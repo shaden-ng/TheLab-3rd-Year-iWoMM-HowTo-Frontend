@@ -1,12 +1,15 @@
 import { Tabs } from "expo-router";
 import { View, TouchableOpacity, StyleSheet, Dimensions } from "react-native";
 import { BlurView } from "expo-blur";
-import { Icon } from "react-native-paper";
+import { Icon, useTheme } from "react-native-paper";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
+import { CustomTheme } from "../../../constants/Colors";
 
 const { width } = Dimensions.get("window");
 
 function CustomTabBar({ state, navigation }: BottomTabBarProps) {
+    const theme = useTheme<CustomTheme>();
+
     const iconMap: Record<string, string> = {
         index: "home",
         profile: "account",
@@ -16,7 +19,14 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
 
     return (
         <View style={styles.wrapper}>
-            <BlurView intensity={120} tint="light" style={styles.pill}>
+            <BlurView intensity={130} tint="light" style={[
+                styles.pill,
+                {
+                    backgroundColor: theme.colors.layout_tabBackground,
+                    borderColor: theme.colors.layout_tabBorder,
+                    shadowColor: theme.colors.layout_tabShadow,
+                }
+            ]}>
                 <View style={styles.row}>
                     {state.routes.map((route, index) => {
                         const isFocused = state.index === index;
@@ -30,11 +40,11 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
                             >
                                 <Icon
                                     source={iconMap[route.name]}
-                                    size={36}
+                                    size={34}
                                     color={
                                         isFocused
-                                            ? "#ffffff"
-                                            : "rgba(255,255,255,0.45)"
+                                            ? theme.colors.layout_tabActiveIcon
+                                            : theme.colors.layout_tabInactiveIcon
                                     }
                                 />
                             </TouchableOpacity>
@@ -49,9 +59,7 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
 export default function TabLayout() {
     return (
         <Tabs
-            screenOptions={{
-                headerShown: false,
-            }}
+            screenOptions={{ headerShown: false }}
             tabBar={(props) => <CustomTabBar {...props} />}
         >
             <Tabs.Screen name="index" />
@@ -75,12 +83,8 @@ const styles = StyleSheet.create({
         height: 76,
         borderRadius: 100,
         overflow: "hidden",
-
-        backgroundColor: "rgba(255,255,255,0.038)",
         borderWidth: 1,
-        borderColor: "rgba(255,255,255,0.22)",
 
-        shadowColor: "#000",
         shadowOffset: { width: 0, height: 16 },
         shadowOpacity: 0.25,
         shadowRadius: 30,
