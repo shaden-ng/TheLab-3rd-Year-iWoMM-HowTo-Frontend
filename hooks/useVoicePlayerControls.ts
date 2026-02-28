@@ -89,6 +89,7 @@ export function useVoicePlayerControls(handlers: Handlers) {
     const toggle = async () => {
         if (listening) await stop();
         else await start();
+        setListening(true);
     };
 
     return { listening, start, stop, toggle };
