@@ -41,8 +41,24 @@ function TutorialList() {
 
     return (
         <ThemedView>
-            <Chip style={[styles.vidAmount, {backgroundColor: theme.colors.backgroundSecondary}]} mode={"flat"} onPress={() => setPremiumDialogVisible(true)}>
-                <Icon source={"video-image"} size={30} color={theme.colors.foregroundSecondary}/> <Text variant={"headlineLarge"} style={{color: theme.colors.foregroundSecondary}}>{amount}</Text>
+            <Chip style={[styles.vidAmount, {backgroundColor: theme.colors.backgroundSecondary}]} mode={"flat"}
+                  onPress={amount !== -1 ? () => setPremiumDialogVisible(true) : undefined} // no need to show premium add if user is already premium
+            >
+                <Icon source={"video-image"} size={30} color={theme.colors.foregroundSecondary}/> {/*video-check-outline, video-outline, youtube    */}
+                {amount === -1 ? (
+                    <Icon
+                        source="infinity" // or diamond-stone, heart-plus, heart-plus-outline, heart-outline, key-outline, key-variant, lock-open-outline, star-check, trophy-variant-outline, trophy-variant
+                        size={28}
+                        color={theme.colors.foregroundSecondary}
+                    />
+                ) : (
+                    <Text
+                        variant="headlineLarge"
+                        style={{ color: theme.colors.foregroundSecondary }}
+                    >
+                        {amount}
+                    </Text>
+                )}
             </Chip>
             <View style={styles.container}>
                 <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
