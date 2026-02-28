@@ -8,7 +8,8 @@ import {AuthContext} from "../../../utils/authContext";
 import {router} from "expo-router";
 
 export default function Index() {
-    const authContext = useContext(AuthContext);
+    //unused: caused warning
+    //const authContext = useContext(AuthContext);
     const [search, setSearch] = useState("")
     const handleSubmit = () => {
         router.push({
@@ -39,11 +40,11 @@ export default function Index() {
         </ThemedView>
     )
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "space-between",
-    }
-})
+//unused: caused warning
+// const styles = StyleSheet.create({
+//     container: {
+//         flex: 1,
+//         alignItems: "center",
+//         justifyContent: "space-between",
+//     }
+// })
