@@ -21,12 +21,12 @@ export default function ProtectedLayout() {
             headerStyle: {backgroundColor: theme.colors.backgroundMuted}, // bar color (muted)!!
             headerTintColor: theme.colors.foreground, // back arrow color
         }}>
-            <Stack.Screen
-                name="index"
-                options={{
-                    headerShown: false,
-                }}
-            />
+            {/*<Stack.Screen*/}
+            {/*    name="index"*/}
+            {/*    options={{*/}
+            {/*        headerShown: false,*/}
+            {/*    }}*/}
+            {/*/>*/}
 
             <Stack.Screen
                 name="tutorial"
@@ -41,6 +41,13 @@ export default function ProtectedLayout() {
                     title: "Zoekresultaten",
                 }}
             />
+            <Stack.Screen
+                name="(tabs)"
+                options={{
+                    headerShown: false,
+                }}
+            />
+
         </Stack>
     );
 }
