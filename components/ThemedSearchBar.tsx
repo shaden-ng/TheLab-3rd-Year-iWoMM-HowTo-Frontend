@@ -1,5 +1,5 @@
 import {Searchbar, useTheme} from 'react-native-paper'
-import { CustomTheme } from "../constants/Colors"
+import {CustomTheme} from "../constants/Colors"
 import {StyleProp, ViewStyle} from "react-native";
 
 interface ThemedSearchBarProps {
@@ -17,9 +17,9 @@ function ThemedSearchBar({placeholder, onChangeText, onSubmit, value}: ThemedSea
         <Searchbar placeholder={placeholder} onChangeText={onChangeText} value={value}
                    style={{
                        backgroundColor: theme.colors.glassBackground,
-                        borderWidth: 1,
+                       borderWidth: 1,
                        borderColor: theme.colors.glassBorder,
-                        marginBottom: 20,
+                       marginBottom: 20,
                        // 🔹 Border
                        borderRadius: 16,
 
@@ -27,15 +27,15 @@ function ThemedSearchBar({placeholder, onChangeText, onSubmit, value}: ThemedSea
                        shadowColor: "#000",
                        shadowOpacity: 0.1,
                        shadowRadius: 8,
-                       shadowOffset: { width: 0, height: 4 },
+                       shadowOffset: {width: 0, height: 4},
 
                        // 🔹 Shadow (Android)
-                       elevation: 4,}}
-                   inputStyle={{ color: theme.colors.primaryForeground }}
-                   placeholderTextColor= {theme.colors.primaryForeground}
-                   iconColor={theme.colors.primaryForeground}
+                       elevation: 4,
+                   }}
+                   inputStyle={{color: theme.colors.black}}
+                   placeholderTextColor={theme.colors.black}
+                   iconColor={theme.colors.black}
                    onSubmitEditing={onSubmit}
-
         />
 
     )
