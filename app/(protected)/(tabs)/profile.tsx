@@ -31,11 +31,9 @@ export default function Profile() {
 
                 <Text style={styles.title}>Your Profile</Text>
 
-                <View style={styles.spacer} />
-
                 <Button
-                    mode="text"
-                    textColor={theme.colors.error}
+                    mode="contained-tonal"
+                    buttonColor={theme.colors.error}
                     onPress={handleLogout}
                 >
                     Log Out
@@ -55,9 +53,5 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 22,
         fontWeight: "700",
-    },
-
-    spacer: {
-        flex: 1,
     },
 });

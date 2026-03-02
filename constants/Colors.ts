@@ -49,7 +49,7 @@ export const Colors = {
         secondaryForeground: '#0d1a25',
         success: '#387961',
         warning: '#ab5524',
-        error: '#a93939',
+        error: '#802b2b',
         info: '#316cb1',
         black: '#000000',
         glassBackground: "rgba(255,255,255,0.14)",
