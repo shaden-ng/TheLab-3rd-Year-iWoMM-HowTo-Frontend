@@ -4,7 +4,7 @@ import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
-import {Banner, Button, IconButton, Text, useTheme} from "react-native-paper";
+import {Button, IconButton, Text, useTheme} from "react-native-paper";
 import {useVoicePlayerControls} from "../../hooks/useVoicePlayerControls";
 import {useWatchVideo} from "../../hooks/usePlayback";
 import PremiumDialog from "../../components/PremiumDialog";
@@ -115,7 +115,6 @@ export function TutorialContent() {
 
     return (
         <ThemedView>
-            {/*<View>*/}
             {/*    <Text>{vide}</Text> TODO show title*/}
             <YoutubePlayer
                 ref={playerRef}
@@ -149,11 +148,8 @@ export function TutorialContent() {
                     await voice.toggle();
                 }}
             />
-            {/*</View>*/}
-            {/* Bottom Sheet */}
             {chaptersVisible && (
                 <>
-                    {/* Backdrop */}
                     <TouchableOpacity
                         activeOpacity={1}
                         onPress={handleShowChapters}
@@ -167,38 +163,20 @@ export function TutorialContent() {
                         }}
                     />
 
-                    {/* Sheet */}
                     <Animated.View
-                        style={{
+                        style={[styles.drawer, {
                             position: "absolute",
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            height: screenHeight * 0.5,
+                            height: screenHeight * 0.4,
                             backgroundColor: theme.colors.background,
-                            borderTopLeftRadius: 24,
-                            borderTopRightRadius: 24,
-                            paddingHorizontal: 20,
-                            paddingTop: 12,
-                            paddingBottom: 24,
-                            elevation: 8,
-                            shadowColor: "#000",
-                            shadowOffset: {width: 0, height: -2},
-                            shadowOpacity: 0.2,
-                            shadowRadius: 6,
-                            transform: [{translateY: slideAnim}],
-                        }}
+                            transform: [{translateY: slideAnim}]
+                        }]}
                     >
                         {/* Drag Handle */}
                         <View
-                            style={{
-                                alignSelf: "center",
-                                width: 40,
-                                height: 5,
-                                borderRadius: 3,
+                            style={[styles.dragHandle, {
                                 backgroundColor: theme.colors.primaryForeground,
-                                marginBottom: 16,
-                            }}
+                                alignSelf: "center",
+                            }]}
                         />
                         <Text
                             variant="titleMedium"
@@ -209,7 +187,7 @@ export function TutorialContent() {
                         <FlatList
                             data={videoChapters}
                             keyExtractor={(item, index) => String(index)}
-                            style={{borderRadius: 10}}
+                            style={{borderRadius: 10, marginBottom: 50}}
                             renderItem={({item}) => (
                                 <TouchableOpacity
                                     style={{
@@ -224,14 +202,18 @@ export function TutorialContent() {
                                         if (!allowed) return handleBlocked();
 
                                         await playerRef.current.seekTo(
-                                            item.startTime,
+                                            parseTimeString(item.startTime),
                                             true
                                         );
                                         setPlaying(true);
                                         handleShowChapters();
                                     }}
                                 >
-                                    <View style={{flex: 1, flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 10}}>
+                                    <View style={{
+                                        flexDirection: "row",
+                                        justifyContent: "space-between",
+                                        paddingHorizontal: 10
+                                    }}>
                                         <Text variant={"bodySmall"} style={{color: theme.colors.foreground}}>
                                             {`${formatTime(parseTimeString(item.startTime))}`}
                                         </Text>
@@ -252,3 +234,26 @@ export function TutorialContent() {
     );
 }
 
+const styles = {
+    drawer: {
+        bottom: 0,
+        left: 0,
+        right: 0,
+        borderTopLeftRadius: 24,
+        borderTopRightRadius: 24,
+        paddingHorizontal: 20,
+        paddingTop: 12,
+        paddingBottom: 24,
+        elevation: 8,
+        shadowColor: "#000",
+        shadowOffset: {width: 0, height: -2},
+        shadowOpacity: 0.2,
+        shadowRadius: 6,
+    },
+    dragHandle: {
+        width: 40,
+        height: 3,
+        borderRadius: 3,
+        marginBottom: 16
+    }
+}
