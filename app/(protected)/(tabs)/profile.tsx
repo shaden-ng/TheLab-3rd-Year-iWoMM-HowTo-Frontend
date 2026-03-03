@@ -1,14 +1,33 @@
-import { View, StyleSheet, Alert } from "react-native";
+import {View, StyleSheet, Alert, ActivityIndicator} from "react-native";
 import { Button, Text, useTheme } from "react-native-paper";
-import {useContext, useEffect, useState} from "react";
+import {Suspense, useContext, useEffect, useState} from "react";
 import { AuthContext } from "../../../utils/authContext";
 import { keycloakService } from "../../../services/keycloak/keycloak";
 import ThemedView from "../../../components/ThemedView";
 import { CustomTheme } from "../../../constants/Colors";
+import {User} from "../../../models/user";
+import {getCurrentUserInf} from "../../../services/userService";
+import {Image} from "react-native";
+import UserProfile from "../../../components/UserProfile";
 
-export default function Profile() {
+
+export default function Profile(){
+    return (
+    <ThemedView>
+        <Suspense fallback={<ActivityIndicator size="large"/>}>
+            <ProfileContent/>
+        </Suspense>
+    </ThemedView>
+    )
+}
+
+function ProfileContent() {
     const authContext = useContext(AuthContext);
     const theme = useTheme<CustomTheme>();
+    const [user, setUser] = useState<User | null>(null)
+    useEffect(() => {
+        getCurrentUserInf().then(setUser)
+    }, []);
 
     const handleLogout = async () => {
         try {
@@ -25,17 +44,18 @@ export default function Profile() {
         }
     };
 
-    useEffect(() => {
-
-    }, []);
+    if (!user) {
+        return <ActivityIndicator/>
+    }
 
     return (
-        <ThemedView>
             <View style={styles.container}>
 
-                <Text style={styles.title}>Your Profile</Text>
-
-                <View style={styles.spacer} />
+                <UserProfile user={user} />
+                {/*<Image*/}
+                {/*    source={{uri: user.profilePicture}}*/}
+                {/*    style={styles.avatar}*/}
+                {/*    />*/}
 
                 <Button
                     mode="text"
@@ -46,7 +66,6 @@ export default function Profile() {
                 </Button>
 
             </View>
-        </ThemedView>
     );
 }
 
@@ -54,14 +73,5 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         padding: 24,
-    },
-
-    title: {
-        fontSize: 22,
-        fontWeight: "700",
-    },
-
-    spacer: {
-        flex: 1,
-    },
+    }
 });

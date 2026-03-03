@@ -4,5 +4,6 @@ export interface User {
     email: string;
     firstName: string;
     lastName: string;
-    profilePicture: string | null;
+    profilePicture: string;
+    isPremium: boolean
 }
