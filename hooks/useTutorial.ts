@@ -1,5 +1,5 @@
-import {Tutorial} from "../models/tutorial";
-import {searchTutorial} from "../services/tutorialService";
+import {Tutorial, VideoChapters} from "../models/tutorial";
+import {getVideoChapters, searchTutorial} from "../services/tutorialService";
 import {useSuspenseQuery} from "@tanstack/react-query";
 
 export function useSearchTutorial(title: string) {
@@ -12,5 +12,16 @@ export function useSearchTutorial(title: string) {
         tutorials: tutorials,
         isLoading: isLoading,
         error: error
+    };
+}
+
+export function useGetVideoChapters(id: string) {
+    const {data: videoChapters} = useSuspenseQuery<VideoChapters[]>({
+        queryKey: ["videoChapters", id],
+        queryFn: () => getVideoChapters(id)
+    })
+
+    return {
+        videoChapters: videoChapters,
     };
 }

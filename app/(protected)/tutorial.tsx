@@ -1,42 +1,45 @@
 import {useState, useCallback, useRef, Suspense} from "react";
-import {View, Alert, ActivityIndicator} from "react-native";
+import {View, Alert, ActivityIndicator, TouchableOpacity, FlatList} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
-import {IconButton} from "react-native-paper";
+import {IconButton,Text} from "react-native-paper";
 import {useVoicePlayerControls} from "../../hooks/useVoicePlayerControls";
 import {useWatchVideo} from "../../hooks/usePlayback";
 import PremiumDialog from "../../components/PremiumDialog";
+import {useGetVideoChapters} from "../../hooks/useTutorial";
+import {formatTime, parseTimeString} from "../../models/tutorial";
 
 export default function Tutorial() {
-return (
-    <ThemedView>
-        <Suspense fallback={<ActivityIndicator size="large"/>}>
-            <TutorialContent/>
-        </Suspense>
-    </ThemedView>
-)
+    return (
+        <ThemedView>
+            <Suspense fallback={<ActivityIndicator size="large"/>}>
+                <TutorialContent/>
+            </Suspense>
+        </ThemedView>
+    )
 }
 
 export function TutorialContent() {
-const {videoId} = useLocalSearchParams<{ videoId: string }>();
-const {tutorialId} = useLocalSearchParams<{ tutorialId: string }>();
-const [playing, setPlaying] = useState(false);
-const {playback} = useWatchVideo();
-const [dialogVisible, setdialogVisible] = useState(false);
-const [blocked, setBlocked] = useState(false);
+    const {videoId} = useLocalSearchParams<{ videoId: string }>();
+    const {tutorialId} = useLocalSearchParams<{ tutorialId: string }>();
+    const [playing, setPlaying] = useState(false);
+    const {playback} = useWatchVideo();
+    const [dialogVisible, setdialogVisible] = useState(false);
+    const [blocked, setBlocked] = useState(false);
+    const {videoChapters} = useGetVideoChapters(tutorialId);
 
-const onStateChange = useCallback((state: string) => {
-    if (state === "ended") {
-        setPlaying(false);
-        Alert.alert("video has finished playing!")
-    }
-}, []);
+    const onStateChange = useCallback((state: string) => {
+        if (state === "ended") {
+            setPlaying(false);
+            Alert.alert("video has finished playing!")
+        }
+    }, []);
 
-const playerRef = useRef<any>(null);
+    const playerRef = useRef<any>(null);
 
-const checkDailyLimit = async (): Promise<boolean> => {
+    const checkDailyLimit = async (): Promise<boolean> => {
         try {
             await playback(tutorialId);
             return true;
@@ -107,6 +110,36 @@ const checkDailyLimit = async (): Promise<boolean> => {
                 />
                 <ThemedVideoMenu isPlaying={playing} onTogglePlay={onTogglePlay} onSeekBy={onSeekBy}
                                  onRestart={onRestart}/>
+
+                {videoChapters && videoChapters.length > 0 && (
+                    <View style={{maxHeight: 200, marginVertical: 8}}>
+                        <FlatList
+                            data={videoChapters}
+                            keyExtractor={(item, index) => String(index)}
+                            nestedScrollEnabled
+                            renderItem={({item}) => (
+                                <TouchableOpacity
+                                    style={{
+                                        paddingVertical: 10,
+                                        paddingHorizontal: 16,
+                                        borderBottomWidth: 1,
+                                        borderColor: "#eee",
+                                    }}
+                                    onPress={async () => {
+                                        if (!playerRef.current) return;
+                                        const isBlocked = await checkDailyLimit();
+                                        if (!isBlocked) return handleBlocked();
+                                        await playerRef.current.seekTo(item.startTime, true);
+                                        setPlaying(true);
+                                    }}
+                                >
+                                    <Text style={{ fontSize: 16 }}>{`${formatTime(parseTimeString(item.startTime))} - ${item.chapterTitle}`}</Text>
+                                </TouchableOpacity>
+                            )}
+                        />
+                    </View>
+                )}
+
                 <IconButton
                     icon={voice.listening ? "microphone" : "microphone-outline"}
                     onPress={async () => {
