@@ -1,6 +1,6 @@
 import { View, StyleSheet, Alert } from "react-native";
 import { Button, Text, useTheme } from "react-native-paper";
-import { useContext } from "react";
+import {useContext, useEffect, useState} from "react";
 import { AuthContext } from "../../../utils/authContext";
 import { keycloakService } from "../../../services/keycloak/keycloak";
 import ThemedView from "../../../components/ThemedView";
@@ -24,6 +24,10 @@ export default function Profile() {
             Alert.alert("Error", "Logout failed. Please try again.");
         }
     };
+
+    useEffect(() => {
+
+    }, []);
 
     return (
         <ThemedView>
