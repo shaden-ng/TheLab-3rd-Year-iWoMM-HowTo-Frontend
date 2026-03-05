@@ -1,5 +1,5 @@
 import ThemedView from "../../components/ThemedView";
-import {Icon, Card, Chip, IconButton, Text, useTheme} from "react-native-paper";
+import {Icon, Card, Chip, IconButton, Text, useTheme, Button} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
 import {Suspense, useState} from "react";
 import {useSearchTutorial} from "../../hooks/useTutorial";
@@ -127,7 +127,9 @@ function TutorialList() {
                     }}
                 />
             </View>
-
+            <Button  style={styles.tempButton} onPress={() => {router.push({pathname: "/createTutorial"})}}>
+                Add Tutorial
+            </Button>
             <PremiumDialog visible={premiumDialogVisible} setVisible={setPremiumDialogVisible} />
         </ThemedView>
     );
@@ -175,5 +177,8 @@ const styles = StyleSheet.create({
         paddingVertical: 5,
         borderRadius: 0,
         borderBottomStartRadius: 40
+    },
+    tempButton: {
+        position: "absolute",
     }
 });

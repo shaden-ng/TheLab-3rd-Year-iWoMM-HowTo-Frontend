@@ -11,3 +11,7 @@ export async function getVideoChapters(id: string) {
     return videoChapters;
 }
 
+export async function getAllTutorialThemes() {
+    const {data: tutorialThemes} = await api.get<string[]>(`/api/tutorials/themes`);
+    return tutorialThemes;
+}
