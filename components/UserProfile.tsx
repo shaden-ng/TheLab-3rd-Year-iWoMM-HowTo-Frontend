@@ -1,17 +1,25 @@
-import { View, Text, Image, StyleSheet} from "react-native";
+import {View, Text, Image, StyleSheet, Pressable} from "react-native";
 import {User} from "../models/user";
+import {chooseProfilePicture} from "../services/imageService"
 
 type Props = {
     user: User;
 };
 
 const UserProfile = ({ user}: Props) => {
+
+    const handleChangePhoto = async () => {
+            await chooseProfilePicture();
+    };
+
     return (
         <View style={styles.card}>
+            <Pressable onPress={handleChangePhoto}>
             <Image
                 source={{ uri: user.profilePicture }}
                 style={styles.image}
             />
+            </Pressable>
 
             <Text style={styles.name}>
                 {user.firstName} {user.lastName}

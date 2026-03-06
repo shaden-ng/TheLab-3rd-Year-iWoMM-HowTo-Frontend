@@ -4,10 +4,10 @@ import {
     Alert,
     ActivityIndicator,
     Image,
-    ScrollView
+    ScrollView, Pressable
 } from "react-native";
-import {Button, Text, useTheme, Divider, Icon} from "react-native-paper";
-import {Suspense, useContext} from "react";
+import {Button, Text, useTheme, Divider, Icon, TextInput} from "react-native-paper";
+import {Suspense, useContext, useState} from "react";
 import { AuthContext } from "../../../utils/authContext";
 import { keycloakService } from "../../../services/keycloak/keycloak";
 import ThemedView from "../../../components/ThemedView";
@@ -17,6 +17,10 @@ import {useGetUser} from "../../../hooks/useUser";
 import {useGetPlaybackStats} from "../../../hooks/usePlayback";
 import {useVideosAmountLeft} from "../../../hooks/usePlayback";
 import {CustomTheme} from "../../../constants/Colors";
+import { useUpdateProfile } from "../../../hooks/useUpdateProfile";
+import { chooseProfilePicture } from "../../../services/imageService";
+
+
 
 export default function Profile() {
     return (
@@ -32,9 +36,24 @@ export function ProfileContent() {
     const authContext = useContext(AuthContext);
     const theme = useTheme<CustomTheme>();
 
+    const { updateProfile } = useUpdateProfile();
+    const [localImage, setLocalImage] = useState<string | null>(null);
     const {playbackstats} = useGetPlaybackStats();
     const {user} = useGetUser();
     const {amount} = useVideosAmountLeft();
+    const [isEditing, setIsEditing] = useState(false);
+    const [username, setUsername] = useState(user.username);
+
+    const handleChangePhoto = async () => {
+        const uri = await chooseProfilePicture();
+
+        if (uri) {
+            setLocalImage(String(uri));
+            await updateProfile({
+                profilePicture: uri
+            });
+        }
+    };
 
     const handleLogout = async () => {
         try {
@@ -55,18 +74,26 @@ export function ProfileContent() {
             <ScrollView contentContainerStyle={styles.container}>
 
                 <View style={styles.header}>
-                    <Image
-                        source={{ uri: user.profilePicture }}
-                        style={styles.avatar}
-                    />
+                    <Pressable onPress={handleChangePhoto} hitSlop={10}>
+                        <Image
+                            source={{ uri: localImage ?? user.profilePicture }}
+                            style={styles.image}
+                        />
+                    </Pressable>
 
                     <Text style={styles.name}>
                         {user.firstName} {user.lastName}
                     </Text>
 
-                    <Text style={styles.username}>
-                        @{user.username}
-                    </Text>
+                    {isEditing ? (
+                        <TextInput
+                            value={username}
+                            onChangeText={setUsername}
+                            style={{ width: 200 }}
+                        />
+                    ) : (
+                        <Text style={styles.username}>@{user.username}</Text>
+                    )}
 
                     {user.isPremium && (
                         <Text style={styles.premium}>
@@ -77,9 +104,14 @@ export function ProfileContent() {
                     <Button
                         mode="outlined"
                         style={{ marginTop: 10 }}
-                        onPress={() => {}}
+                        onPress={async () => {
+                            if (isEditing) {
+                                await updateProfile({ username });
+                            }
+                            setIsEditing(!isEditing);
+                        }}
                     >
-                        Wijzig Profiel
+                        {isEditing ? "Opslaan" : "Profiel Bewerken"}
                     </Button>
                 </View>
 
@@ -101,7 +133,7 @@ export function ProfileContent() {
                             ))
                         }
                     />
-                    <Stat label="Leuk" value={String(playbackstats.likes ?? 0)} />
+                    <Stat label="Likes" value={String(playbackstats.likes ?? 0)} />
                 </View>
 
                 <Divider style={{ marginVertical: 20 }} />
@@ -120,7 +152,7 @@ export function ProfileContent() {
                     onPress={handleLogout}
                     textColor={theme.colors.error}
                 >
-                    Log Uit
+                    Afmelden
                 </Button>
 
             </ScrollView>
@@ -146,12 +178,12 @@ const styles = StyleSheet.create({
     header: {
         alignItems: "center",
     },
-    avatar: {
-        width: 140,
-        height: 140,
-        borderRadius: 70,
-        marginBottom: 12,
-    },
+    // avatar: {
+    //     width: 140,
+    //     height: 140,
+    //     borderRadius: 70,
+    //     marginBottom: 12,
+    // },
     name: {
         fontSize: 22,
         fontWeight: "700",
@@ -190,4 +222,10 @@ const styles = StyleSheet.create({
         marginTop: 6,
         opacity: 0.7,
     },
+    image: {
+        width: 140,
+        height: 140,
+        borderRadius: 70,
+        marginBottom: 12,
+    }
 });
