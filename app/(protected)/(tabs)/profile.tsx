@@ -101,7 +101,7 @@ export function ProfileContent() {
                             ))
                         }
                     />
-                    <Stat label="Favorites" value={"0"} />
+                    <Stat label="Liked" value={String(playbackstats.likes ?? 0)} />
                 </View>
 
                 <Divider style={{ marginVertical: 20 }} />

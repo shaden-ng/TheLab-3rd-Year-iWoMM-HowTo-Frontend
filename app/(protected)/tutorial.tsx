@@ -30,7 +30,7 @@ const [blocked, setBlocked] = useState(false);
 const onStateChange = useCallback((state: string) => {
     if (state === "ended") {
         setPlaying(false);
-        Alert.alert("video has finished playing!")
+        // Alert.alert("video has finished playing!")
     }
 }, []);
 
@@ -106,7 +106,7 @@ const checkDailyLimit = async (): Promise<boolean> => {
                     }}
                 />
                 <ThemedVideoMenu isPlaying={playing} onTogglePlay={onTogglePlay} onSeekBy={onSeekBy}
-                                 onRestart={onRestart}/>
+                                 onRestart={onRestart} tutorialId={tutorialId}/>
                 <IconButton
                     icon={voice.listening ? "microphone" : "microphone-outline"}
                     onPress={async () => {
