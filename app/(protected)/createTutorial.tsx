@@ -11,7 +11,13 @@ export default function CreateTutorial() {
     const {tutorialThemes} = useGetAllTutorialThemes();
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
+    const [materials, setMaterials] = useState([
+        {item: "", url: "", amount: ""}
+    ]);
 
+    const addMaterial = () => {
+        setMaterials([...materials, {item: "", url: "", amount: ""}]);
+    };
     return (
         <ThemedView>
             <ScrollView contentContainerStyle={styles.container}>
@@ -31,7 +37,7 @@ export default function CreateTutorial() {
                     value={description}
                     onChangeText={setDescription}
                     multiline
-                    style={[styles.input, { height: 100 }]}
+                    style={[styles.input, {height: 100}]}
                 />
 
                 {/* Theme selection */}
@@ -40,20 +46,58 @@ export default function CreateTutorial() {
                     <View style={styles.radioContainer}>
                         {tutorialThemes?.map((themeValue: string, index: number) => (
                             <View key={themeValue} style={styles.radioItem}>
-                                <RadioButton value={themeValue} />
+                                <RadioButton value={themeValue}/>
                                 <Text>{themeValue.charAt(0).toUpperCase() + themeValue.slice(1).toLowerCase()}</Text>
                             </View>
                         ))}
                     </View>
                 </RadioButton.Group>
 
-                <Button mode="outlined" style={styles.materialButton}>Materiaal Toevoegen</Button>
-                <View style={styles.hide}>
-                    {/* TODO Hidden materials section (optional for future) */}
-                    <TextInput placeholder="Item" mode="outlined" style={styles.input} />
-                    <TextInput placeholder="URL" mode="outlined" style={styles.input} />
-                    <TextInput placeholder="Amount" mode="outlined" style={styles.input} keyboardType="numeric" />
-                </View>
+                {materials.map((material, index) => (
+                    <View key={index} style={styles.materialContainer}>
+                        <Text variant={"headlineMedium"}>Materiaal {index + 1}</Text>
+                        <View style={styles.row}>
+                            <TextInput
+                                placeholder="Product"
+                                mode="outlined"
+                                value={material.item}
+                                onChangeText={(text) => {
+                                    const updated = [...materials];
+                                    updated[index].item = text;
+                                    setMaterials(updated);
+                                }}
+                                style={[styles.input, styles.productInput]}
+                            />
+
+                            <TextInput
+                                placeholder="Aantal"
+                                mode="outlined"
+                                keyboardType="numeric"
+                                value={material.amount}
+                                onChangeText={(text) => {
+                                    const updated = [...materials];
+                                    updated[index].amount = text;
+                                    setMaterials(updated);
+                                }}
+                                style={[styles.input, styles.amountInput]}
+                            />
+                        </View>
+
+                        <TextInput
+                            placeholder="URL"
+                            mode="outlined"
+                            value={material.url}
+                            onChangeText={(text) => {
+                                const updated = [...materials];
+                                updated[index].url = text;
+                                setMaterials(updated);
+                            }}
+                            style={styles.input}
+                        />
+                    </View>
+                ))}
+
+                <Button mode="outlined" style={styles.materialButton} onPress={addMaterial}>Materiaal Toevoegen</Button>
 
                 <Button mode="contained" style={styles.submitButton}>Toevoegen</Button>
             </ScrollView>
@@ -61,7 +105,7 @@ export default function CreateTutorial() {
     )
 }
 
-const styles =  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
         padding: 20,
     },
@@ -92,5 +136,20 @@ const styles =  StyleSheet.create({
         marginTop: 24,
         paddingVertical: 8,
         borderRadius: 8,
+    },
+    materialContainer: {
+        marginTop: 10,
+        padding: 10,
+        borderRadius: 8,
+    },
+    row: {
+        flexDirection: "row",
+        gap: 10,
+    },
+    productInput: {
+        flex: 6.5,
+    },
+    amountInput: {
+        flex: 3.5,
     },
 })

@@ -48,6 +48,14 @@ export default function ProtectedLayout() {
                 }}
             />
 
+            <Stack.Screen
+                name="createTutorial"
+                options={{
+                    title: "Terug",
+                }}
+            />
+
+
         </Stack>
     );
 }
