@@ -1,5 +1,5 @@
 import {useState, useCallback, useRef, Suspense} from "react";
-import {View, Alert, ActivityIndicator} from "react-native";
+import {View, ActivityIndicator} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/ThemedView";
