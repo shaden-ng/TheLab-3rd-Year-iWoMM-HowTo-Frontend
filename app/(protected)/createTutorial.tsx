@@ -1,4 +1,4 @@
-import {Text, Button, RadioButton, TextInput, useTheme} from "react-native-paper";
+import {Text, Button, RadioButton, TextInput, useTheme, Card} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
 import ThemedView from "../../components/ThemedView";
 import {useState} from "react";
@@ -20,85 +20,98 @@ export default function CreateTutorial() {
     };
     return (
         <ThemedView>
-            <ScrollView contentContainerStyle={styles.container}>
-                <Text variant="displaySmall" style={styles.header}>Tutorial Maken</Text>
+            <ScrollView style={{padding: 20}}>
+                <Card style={[styles.container, {
+                    borderColor: theme.colors.border,
+                    backgroundColor: theme.colors.backgroundMuted
+                }]}>
+                    <Text variant="displaySmall" style={styles.header}>Tutorial Maken</Text>
 
-                <TextInput
-                    placeholder="Titel"
-                    mode="outlined"
-                    value={title}
-                    onChangeText={setTitle}
-                    style={styles.input}
-                />
+                    <TextInput
+                        placeholder="Titel"
+                        mode="outlined"
+                        value={title}
+                        onChangeText={setTitle}
+                        style={[styles.input, {borderColor: theme.colors.border, backgroundColor: theme.colors.card}]}
+                    />
 
-                <TextInput
-                    placeholder="Beschrijving"
-                    mode="outlined"
-                    value={description}
-                    onChangeText={setDescription}
-                    multiline
-                    style={[styles.input, {height: 100}]}
-                />
-
-                {/* Theme selection */}
-                <Text variant="headlineMedium" style={{marginTop: 12}}>Thema</Text>
-                <RadioButton.Group onValueChange={setChecked} value={checked}>
-                    <View style={styles.radioContainer}>
-                        {tutorialThemes?.map((themeValue: string, index: number) => (
-                            <View key={themeValue} style={styles.radioItem}>
-                                <RadioButton value={themeValue}/>
-                                <Text>{themeValue.charAt(0).toUpperCase() + themeValue.slice(1).toLowerCase()}</Text>
+                    <TextInput
+                        placeholder="Beschrijving"
+                        mode={"outlined"}
+                        value={description}
+                        onChangeText={setDescription}
+                        multiline
+                        style={[styles.input, {height: 100, borderColor: theme.colors.border, backgroundColor: theme.colors.card}]}
+                    />
+                    {/* Theme selection */}
+                    <Card style={[styles.container, {
+                        borderColor: theme.colors.border,
+                        backgroundColor: theme.colors.card
+                    }]}>
+                        <Text variant="headlineMedium" style={{marginVertical: 12}}>Thema</Text>
+                        <RadioButton.Group onValueChange={setChecked} value={checked}>
+                            <View style={styles.radioContainer}>
+                                {tutorialThemes?.map((themeValue: string, index: number) => (
+                                    <View key={themeValue} style={styles.radioItem}>
+                                        <RadioButton value={themeValue}/>
+                                        <Text>{themeValue.charAt(0).toUpperCase() + themeValue.slice(1).toLowerCase()}</Text>
+                                    </View>
+                                ))}
                             </View>
-                        ))}
-                    </View>
-                </RadioButton.Group>
+                        </RadioButton.Group>
+                    </Card>
 
-                {materials.map((material, index) => (
-                    <View key={index} style={styles.materialContainer}>
-                        <Text variant={"headlineMedium"}>Materiaal {index + 1}</Text>
-                        <View style={styles.row}>
+                    {materials.map((material, index) => (
+                        <View key={index}
+                              style={[styles.materialContainer, {
+                                  borderColor: theme.colors.border,
+                                  borderWidth: 2,
+                                  backgroundColor: theme.colors.card
+                              }]}>
+                            <Text variant={"headlineMedium"} style={styles.header}>Materiaal {index + 1}</Text>
+                            <View style={styles.row}>
+                                <TextInput
+                                    placeholder="Product"
+                                    mode="outlined"
+                                    value={material.item}
+                                    onChangeText={(text) => {
+                                        const updated = [...materials];
+                                        updated[index].item = text;
+                                        setMaterials(updated);
+                                    }}
+                                    style={[styles.input, styles.productInput,{borderColor: theme.colors.border}]}
+                                />
+
+                                <TextInput
+                                    placeholder="Aantal"
+                                    mode="outlined"
+                                    keyboardType="numeric"
+                                    value={material.amount}
+                                    onChangeText={(text) => {
+                                        const updated = [...materials];
+                                        updated[index].amount = text;
+                                        setMaterials(updated);
+                                    }}
+                                    style={[styles.input, styles.amountInput, {borderColor: theme.colors.border}]}
+                                />
+                            </View>
+
                             <TextInput
-                                placeholder="Product"
+                                placeholder="URL"
                                 mode="outlined"
-                                value={material.item}
+                                value={material.url}
                                 onChangeText={(text) => {
                                     const updated = [...materials];
-                                    updated[index].item = text;
+                                    updated[index].url = text;
                                     setMaterials(updated);
                                 }}
-                                style={[styles.input, styles.productInput]}
-                            />
-
-                            <TextInput
-                                placeholder="Aantal"
-                                mode="outlined"
-                                keyboardType="numeric"
-                                value={material.amount}
-                                onChangeText={(text) => {
-                                    const updated = [...materials];
-                                    updated[index].amount = text;
-                                    setMaterials(updated);
-                                }}
-                                style={[styles.input, styles.amountInput]}
+                                style={[styles.input, {borderColor: theme.colors.border}]}
                             />
                         </View>
-
-                        <TextInput
-                            placeholder="URL"
-                            mode="outlined"
-                            value={material.url}
-                            onChangeText={(text) => {
-                                const updated = [...materials];
-                                updated[index].url = text;
-                                setMaterials(updated);
-                            }}
-                            style={styles.input}
-                        />
-                    </View>
-                ))}
+                    ))}
+                </Card>
 
                 <Button mode="outlined" style={styles.materialButton} onPress={addMaterial}>Materiaal Toevoegen</Button>
-
                 <Button mode="contained" style={styles.submitButton}>Toevoegen</Button>
             </ScrollView>
         </ThemedView>
@@ -106,20 +119,19 @@ export default function CreateTutorial() {
 }
 
 const styles = StyleSheet.create({
-    container: {
-        padding: 20,
-    },
     header: {
         marginBottom: 20,
         textAlign: "center",
     },
     input: {
         marginVertical: 8,
-        borderRadius: 8,
+        borderRadius: 5,
+        borderWidth: 2,
     },
     radioContainer: {
         flexDirection: "row",
         flexWrap: "wrap",
+        marginBottom: 24,
     },
     radioItem: {
         width: "50%", // 2 items per row
@@ -134,12 +146,13 @@ const styles = StyleSheet.create({
     },
     submitButton: {
         marginTop: 24,
+        marginBottom: 100,
         paddingVertical: 8,
         borderRadius: 8,
     },
     materialContainer: {
         marginTop: 10,
-        padding: 10,
+        padding: 15,
         borderRadius: 8,
     },
     row: {
@@ -152,4 +165,9 @@ const styles = StyleSheet.create({
     amountInput: {
         flex: 3.5,
     },
+    container: {
+        borderWidth: 2,
+        padding: 20,
+        fontWeight: "bold"
+    }
 })
