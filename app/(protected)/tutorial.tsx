@@ -119,7 +119,7 @@ const checkDailyLimit = async (): Promise<boolean> => {
                 />
             </View>
             <PremiumDialog visible={dialogVisible} setVisible={setdialogVisible}
-                           extraMessage={"Jouw dagelijkse limiet werdt bereikt."}/>
+                           extraMessage={"Jouw dagelijks limiet werd bereikt."}/>
         </ThemedView>
     );
 }

@@ -79,16 +79,16 @@ export function ProfileContent() {
                         style={{ marginTop: 10 }}
                         onPress={() => {}}
                     >
-                        Edit Profile
+                        Wijzig Profiel
                     </Button>
                 </View>
 
                 <Divider style={{ marginVertical: 20 }} />
 
                 <View style={styles.statsRow}>
-                    <Stat label="Watched" value={String(playbackstats.uniqueTutorials ?? 0)} />
+                    <Stat label="Bekeken" value={String(playbackstats.uniqueTutorials ?? 0)} />
                     <Stat
-                        label="Left Today"
+                        label="Restered"
                         value={String(
                             amount === -1 ? (
                                 <Icon
@@ -101,7 +101,7 @@ export function ProfileContent() {
                             ))
                         }
                     />
-                    <Stat label="Liked" value={String(playbackstats.likes ?? 0)} />
+                    <Stat label="Leuk" value={String(playbackstats.likes ?? 0)} />
                 </View>
 
                 <Divider style={{ marginVertical: 20 }} />
@@ -116,11 +116,11 @@ export function ProfileContent() {
                 <View style={{ height: 30 }} />
 
                 <Button
-                    mode="text"
+                    mode="outlined"
                     onPress={handleLogout}
                     textColor={theme.colors.error}
                 >
-                    Log Out
+                    Log Uit
                 </Button>
 
             </ScrollView>

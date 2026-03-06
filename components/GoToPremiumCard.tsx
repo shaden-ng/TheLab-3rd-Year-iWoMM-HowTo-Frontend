@@ -10,10 +10,10 @@ type Props = {
 export default function PremiumCard({ onUpgrade }: Props) {
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Go Premium</Text>
+            <Text style={styles.title}>Ga Premium</Text>
 
             <Text style={styles.description}>
-                Unlock unlimited playbacks.
+                Bekijk onbeperkt video's.
             </Text>
 
             <Button
@@ -21,7 +21,7 @@ export default function PremiumCard({ onUpgrade }: Props) {
                 style={styles.button}
                 onPress={onUpgrade}
             >
-                Upgrade to Premium
+                Ga Premium
             </Button>
         </View>
     );
