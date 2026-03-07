@@ -4,6 +4,7 @@ import ThemedView from "../../components/ThemedView";
 import {useState} from "react";
 import {ScrollView, StyleSheet, View} from "react-native";
 import {useGetAllTutorialThemes} from "../../hooks/useTutorial";
+import {Material} from "../../models/tutorial";
 
 export default function CreateTutorial() {
     const theme = useTheme<CustomTheme>();
@@ -11,13 +12,13 @@ export default function CreateTutorial() {
     const {tutorialThemes} = useGetAllTutorialThemes();
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
-    const [materials, setMaterials] = useState([
-        {item: "", url: "", amount: ""}
-    ]);
+    const [materials, setMaterials] = useState<Material[]>([]);
 
     const addMaterial = () => {
-        setMaterials([...materials, {item: "", url: "", amount: ""}]);
+        setMaterials([...materials, { item: "", url: "", amount: 0 }]);
     };
+
+
     return (
         <ThemedView>
             <ScrollView style={{padding: 20}}>
@@ -86,10 +87,10 @@ export default function CreateTutorial() {
                                     placeholder="Aantal"
                                     mode="outlined"
                                     keyboardType="numeric"
-                                    value={material.amount}
+                                    value={material.amount.toString()}
                                     onChangeText={(text) => {
                                         const updated = [...materials];
-                                        updated[index].amount = text;
+                                        updated[index].amount = Number(text);
                                         setMaterials(updated);
                                     }}
                                     style={[styles.input, styles.amountInput, {borderColor: theme.colors.border}]}
@@ -109,9 +110,9 @@ export default function CreateTutorial() {
                             />
                         </View>
                     ))}
-                </Card>
 
                 <Button mode="outlined" style={styles.materialButton} onPress={addMaterial}>Materiaal Toevoegen</Button>
+                </Card>
                 <Button mode="contained" style={styles.submitButton}>Toevoegen</Button>
             </ScrollView>
         </ThemedView>
