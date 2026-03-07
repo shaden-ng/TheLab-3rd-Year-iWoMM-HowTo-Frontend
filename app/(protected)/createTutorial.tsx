@@ -26,7 +26,7 @@ export default function CreateTutorial() {
                     borderColor: theme.colors.border,
                     backgroundColor: theme.colors.backgroundMuted
                 }]}>
-                    <Text variant="displaySmall" style={styles.header}>Tutorial Maken</Text>
+                    <Text variant="displaySmall" style={[styles.header,{color: theme.colors.primary}]}>Tutorial Maken</Text>
 
                     <TextInput
                         placeholder="Titel"
@@ -49,7 +49,7 @@ export default function CreateTutorial() {
                         borderColor: theme.colors.border,
                         backgroundColor: theme.colors.card
                     }]}>
-                        <Text variant="headlineMedium" style={{marginVertical: 12}}>Thema</Text>
+                        <Text variant="headlineMedium" style={{marginVertical: 12, color: theme.colors.primary}}>Thema</Text>
                         <RadioButton.Group onValueChange={setChecked} value={checked}>
                             <View style={styles.radioContainer}>
                                 {tutorialThemes?.map((themeValue: string, index: number) => (
@@ -69,7 +69,7 @@ export default function CreateTutorial() {
                                   borderWidth: 2,
                                   backgroundColor: theme.colors.card
                               }]}>
-                            <Text variant={"headlineMedium"} style={styles.header}>Materiaal {index + 1}</Text>
+                            <Text variant={"headlineMedium"} style={[styles.header, {color: theme.colors.primary}]}>Materiaal {index + 1}</Text>
                             <View style={styles.row}>
                                 <TextInput
                                     placeholder="Product"
