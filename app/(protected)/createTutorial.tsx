@@ -1,10 +1,22 @@
-import {Text, Button, RadioButton, TextInput, useTheme, Card} from "react-native-paper";
+import {
+    Modal,
+    Icon,
+    Text,
+    Button,
+    RadioButton,
+    TextInput,
+    useTheme,
+    Card,
+    IconButton,
+    Portal
+} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
 import ThemedView from "../../components/ThemedView";
 import {useState} from "react";
-import {ScrollView, StyleSheet, View} from "react-native";
+import {Alert, Pressable, ScrollView, StyleSheet, View, Image} from "react-native";
 import {useGetAllTutorialThemes} from "../../hooks/useTutorial";
 import {Material} from "../../models/tutorial";
+import * as ImagePicker from 'expo-image-picker';
 
 export default function CreateTutorial() {
     const theme = useTheme<CustomTheme>();
@@ -13,20 +25,170 @@ export default function CreateTutorial() {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [materials, setMaterials] = useState<Material[]>([]);
+    const [video, setVideo] = useState<string | null>(null);
+    const [modalVisible, setModalModalVisible] = useState(false);
+    const containerStyle = {backgroundColor: theme.colors.card, padding: 20};
+    const [youtubeMode, setYoutubeMode] = useState(false);
+    const [youtubeUrl, setYoutubeUrl] = useState("");
+    const [youtubeThumbnail, setYoutubeThumbnail] = useState<string | null>(null);
+
 
     const addMaterial = () => {
-        setMaterials([...materials, { item: "", url: "", amount: 0 }]);
+        setMaterials([...materials, {item: "", url: "", amount: 0}]);
     };
 
+    const handleUploadVideo = () => {
+        setModalModalVisible(true);
+    };
+
+    const pickVideo = async () => {
+        // No permissions request is necessary for launching the image library.
+        // Manually request permissions for videos on iOS when `allowsEditing` is set to `false`
+        // and `videoExportPreset` is `'Passthrough'` (the default), ideally before launching the picker
+        // so the app users aren't surprised by a system dialog after picking a video.
+        // See "Invoke permissions for videos" sub section for more details.
+        const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+        if (!permissionResult.granted) {
+            Alert.alert('Permission required', 'Permission to access the media library is required.');
+            return;
+        }
+
+        let result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ['videos'],
+            allowsEditing: true,
+            aspect: [4, 3],
+            quality: 1,
+        });
+
+        console.log(result);
+
+        if (!result.canceled) {
+            setVideo(result.assets[0].uri);
+        }
+    };
+
+    const getYoutubeThumbnail = (url: string) => {
+        // Extract YouTube video ID even if there are extra query params
+        const regExp = /(?:youtube\.com.*(?:\?|&)v=|youtu\.be\/)([a-zA-Z0-9_-]+)/;
+        const match = url.match(regExp);
+
+        if (match && match[1]) {
+            return `https://img.youtube.com/vi/${match[1]}/0.jpg`;
+        }
+
+        return null;
+    };
 
     return (
         <ThemedView>
+            <Portal>
+                <Modal
+                    visible={modalVisible}
+                    onDismiss={() => {
+                        setModalModalVisible(false);
+                        setYoutubeMode(false);
+                    }}
+                    contentContainerStyle={containerStyle}
+                >
+
+                    {!youtubeMode ? (
+                        <>
+                            <Text variant="titleMedium" style={{ marginBottom: 16 }}>
+                                Kies videobron
+                            </Text>
+
+                            <Button
+                                mode="contained"
+                                icon="youtube"
+                                style={{ marginBottom: 10 }}
+                                onPress={() => setYoutubeMode(true)}
+                            >
+                                YouTube Video
+                            </Button>
+
+                            <Button
+                                mode="outlined"
+                                icon="upload"
+                                onPress={() => {
+                                    setModalModalVisible(false);
+                                    pickVideo();
+                                }}
+                            >
+                                Upload van apparaat
+                            </Button>
+                        </>
+                    ) : (
+                        <>
+                            <Text variant="titleMedium" style={{ marginBottom: 16 }}>
+                                YouTube URL:
+                            </Text>
+
+                            <TextInput
+                                placeholder="https://youtube.com/..."
+                                mode="outlined"
+                                value={youtubeUrl}
+                                onChangeText={setYoutubeUrl}
+                                style={[styles.input, {borderColor: theme.colors.border}]}
+                            />
+
+                            <Button
+                                mode="contained"
+                                onPress={() => {
+                                    const thumbnail = getYoutubeThumbnail(youtubeUrl);
+
+                                    if (thumbnail) {
+                                        setYoutubeThumbnail(thumbnail);
+                                        setVideo(youtubeUrl);
+                                    }
+
+                                    setModalModalVisible(false);
+                                    setYoutubeMode(false);
+                                }}
+                            >
+                                Bevestigen
+                            </Button>
+
+                            <Button
+                                mode="text"
+                                onPress={() => setYoutubeMode(false)}
+                            >
+                                Terug
+                            </Button>
+                        </>
+                    )}
+                </Modal>
+            </Portal>
             <ScrollView style={{padding: 20}}>
                 <Card style={[styles.container, {
                     borderColor: theme.colors.border,
                     backgroundColor: theme.colors.backgroundMuted
                 }]}>
-                    <Text variant="displaySmall" style={[styles.header,{color: theme.colors.primary}]}>Tutorial Maken</Text>
+                    <Text variant="displaySmall" style={[styles.header, {color: theme.colors.primary}]}>Tutorial
+                        Maken</Text>
+
+                    <Pressable onPress={handleUploadVideo} style={styles.uploadVideoContainer}>
+                        <Icon source="camera" size={20} color={theme.colors.primary}/>
+                        <Text
+                            variant="bodyMedium"
+                            style={{color: theme.colors.primary}}
+                        >
+                            Video Uploaden
+                        </Text>
+                    </Pressable>
+
+                    {youtubeThumbnail && (
+                        <Image
+                            source={{ uri: youtubeThumbnail }}
+                            style={{
+                                width: "100%",
+                                height: 200,
+                                borderRadius: 10,
+                                marginTop: 10
+                            }}
+                            resizeMode="cover"
+                        />
+                    )}
 
                     <TextInput
                         placeholder="Titel"
@@ -42,14 +204,19 @@ export default function CreateTutorial() {
                         value={description}
                         onChangeText={setDescription}
                         multiline
-                        style={[styles.input, {height: 100, borderColor: theme.colors.border, backgroundColor: theme.colors.card}]}
+                        style={[styles.input, {
+                            height: 100,
+                            borderColor: theme.colors.border,
+                            backgroundColor: theme.colors.card
+                        }]}
                     />
                     {/* Theme selection */}
                     <Card style={[styles.container, {
                         borderColor: theme.colors.border,
                         backgroundColor: theme.colors.card
                     }]}>
-                        <Text variant="headlineMedium" style={{marginVertical: 12, color: theme.colors.primary}}>Thema</Text>
+                        <Text variant="headlineMedium"
+                              style={{marginVertical: 12, color: theme.colors.primary}}>Thema</Text>
                         <RadioButton.Group onValueChange={setChecked} value={checked}>
                             <View style={styles.radioContainer}>
                                 {tutorialThemes?.map((themeValue: string, index: number) => (
@@ -62,6 +229,7 @@ export default function CreateTutorial() {
                         </RadioButton.Group>
                     </Card>
 
+                    {/*adding Materials*/}
                     {materials.map((material, index) => (
                         <View key={index}
                               style={[styles.materialContainer, {
@@ -69,7 +237,8 @@ export default function CreateTutorial() {
                                   borderWidth: 2,
                                   backgroundColor: theme.colors.card
                               }]}>
-                            <Text variant={"headlineMedium"} style={[styles.header, {color: theme.colors.primary}]}>Materiaal {index + 1}</Text>
+                            <Text variant={"headlineMedium"}
+                                  style={[styles.header, {color: theme.colors.primary}]}>Materiaal {index + 1}</Text>
                             <View style={styles.row}>
                                 <TextInput
                                     placeholder="Product"
@@ -80,7 +249,7 @@ export default function CreateTutorial() {
                                         updated[index].item = text;
                                         setMaterials(updated);
                                     }}
-                                    style={[styles.input, styles.productInput,{borderColor: theme.colors.border}]}
+                                    style={[styles.input, styles.productInput, {borderColor: theme.colors.border}]}
                                 />
 
                                 <TextInput
@@ -111,7 +280,8 @@ export default function CreateTutorial() {
                         </View>
                     ))}
 
-                <Button mode="outlined" style={styles.materialButton} onPress={addMaterial}>Materiaal Toevoegen</Button>
+                    <Button mode="outlined" style={styles.materialButton} onPress={addMaterial}>Materiaal
+                        Toevoegen</Button>
                 </Card>
                 <Button mode="contained" style={styles.submitButton}>Toevoegen</Button>
             </ScrollView>
@@ -139,11 +309,8 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
     },
-    hide: {
-        display: "none",
-    },
     materialButton: {
-        marginVertical: 8,
+        marginVertical: 20,
     },
     submitButton: {
         marginTop: 24,
@@ -170,5 +337,11 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         padding: 20,
         fontWeight: "bold"
+    },
+    uploadVideoContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 6,
+        marginBottom: 5,
     }
 })
