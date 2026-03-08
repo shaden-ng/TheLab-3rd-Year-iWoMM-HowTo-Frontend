@@ -1,4 +1,4 @@
-import {Tutorial, VideoChapters} from "../models/tutorial";
+import {NewTutorialDto, Tutorial, VideoChapters} from "../models/tutorial";
 import {api} from "../utils/axios";
 
 export async function searchTutorial(title: string) {
@@ -14,4 +14,9 @@ export async function getVideoChapters(id: string) {
 export async function getAllTutorialThemes() {
     const {data: tutorialThemes} = await api.get<string[]>(`/api/tutorials/themes`);
     return tutorialThemes;
+}
+
+export async function addTutorial(tutorial: NewTutorialDto) {
+    const { data: newTutorial } = await api.post<Tutorial>(`/api/tutorials/upload`, tutorial);
+    return newTutorial;
 }

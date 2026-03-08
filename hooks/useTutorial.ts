@@ -36,3 +36,24 @@ export function useGetAllTutorialThemes() {
         tutorialThemes: tutorialThemes,
     };
 }
+
+export function useAddTutorial() {
+    const queryClient = useQueryClient()
+    const {
+        mutate,
+        isPending,
+        isError,
+    } = useMutation(
+        {
+            mutationFn: (newTutorialDto: NewRoomDto) => {
+                return addTutorial(newTutorialDto)
+            },
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['newTutorial']}),
+        })
+
+    return {
+        isPending,
+        isError,
+        addNewRoom: mutate,
+    }
+}

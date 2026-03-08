@@ -20,6 +20,14 @@ export type Tutorial = {
     isApproved: boolean
 }
 
+export type NewTutorialDto = {
+    title: string,
+    description: string,
+    videoUrl: string,
+    theme: string,
+    materials: Material[],
+}
+
 export function parseTimeString(time: string) {
     const parts = time.split(":").map(Number); // ["HH","MM","SS"] → [h,m,s]
 

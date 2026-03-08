@@ -7,7 +7,6 @@ import {
     TextInput,
     useTheme,
     Card,
-    IconButton,
     Portal
 } from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
