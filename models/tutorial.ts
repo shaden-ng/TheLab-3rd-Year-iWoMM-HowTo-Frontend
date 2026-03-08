@@ -12,6 +12,7 @@ export type VideoChapters = {
 
 export type Tutorial = {
     id: string,
+    creatorId: string,
     title: string,
     description: string,
     videoUrl: string,
