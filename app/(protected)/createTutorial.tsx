@@ -1,5 +1,4 @@
 import {
-    Modal,
     Icon,
     Text,
     Button,
@@ -7,18 +6,15 @@ import {
     TextInput,
     useTheme,
     Card,
-    Portal,
     ProgressBar
 } from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
 import ThemedView from "../../components/ThemedView";
 import {useState} from "react";
-import {Alert, Pressable, ScrollView, StyleSheet, View, Image} from "react-native";
+import {Pressable, ScrollView, StyleSheet, View, Image} from "react-native";
 import {useGetAllTutorialThemes} from "../../hooks/useTutorial";
 import {Material} from "../../models/tutorial";
-import * as ImagePicker from 'expo-image-picker';
-import * as VideoThumbnails from 'expo-video-thumbnails';
-import {uploadVideoToGCS, getSignedUrl} from "../../services/tutorialService"
+import VideoUploadModal from "../../components/VideoUploadModal";
 
 export default function CreateTutorial() {
     const theme = useTheme<CustomTheme>();
@@ -29,9 +25,6 @@ export default function CreateTutorial() {
     const [materials, setMaterials] = useState<Material[]>([]);
     const [video, setVideo] = useState<string | null>(null);
     const [modalVisible, setModalModalVisible] = useState(false);
-    const containerStyle = {backgroundColor: theme.colors.card, padding: 20};
-    const [youtubeMode, setYoutubeMode] = useState(false);
-    const [youtubeUrl, setYoutubeUrl] = useState("");
     const [thumbnail, setThumbnail] = useState<string | null>(null);
     const [uploadProgress, setUploadProgress] = useState<number | null>(null);
 
@@ -44,141 +37,15 @@ export default function CreateTutorial() {
         setModalModalVisible(true);
     };
 
-    const pickVideo = async () => {
-        // Request permissions first
-        const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-        if (status !== 'granted') {
-            Alert.alert('Permissie vereist', "Toestemming vereist om video te uploaden.");
-            return;
-        }
-
-        let result = await ImagePicker.launchImageLibraryAsync({
-            mediaTypes: ['videos'],
-            allowsEditing: true,
-            aspect: [4, 3],
-            quality: 1,
-        });
-
-        console.log(result);
-
-        if (result.canceled || !result.assets || result.assets.length === 0) return;
-
-        const asset = result.assets[0];
-        const localVideoUri = asset.uri;
-
-        // generate thumbnail
-        try {
-            const { uri } = await VideoThumbnails.getThumbnailAsync(localVideoUri, {
-                time: 1000, // 1 second into the video
-            });
-            setThumbnail(uri);
-        } catch (e) {
-            console.warn("Failed to generate thumbnail", e);
-        }
-
-        // get signed URL from backend
-        const localFileName = localVideoUri.split("/").pop()!;
-        const signedUrlDto = await getSignedUrl(localFileName);
-
-        // upload video directly to GCS
-        await uploadVideoToGCS(localVideoUri, signedUrlDto.signedUrl, setUploadProgress);
-
-        setVideo(signedUrlDto.publicUrl);
-        console.log("Video available at:", signedUrlDto.publicUrl);
-    };
-
-    const getYoutubeThumbnail = (url: string) => {
-        // Extract YouTube video ID even if there are extra query params
-        const regExp = /(?:youtube\.com.*(?:\?|&)v=|youtu\.be\/)([a-zA-Z0-9_-]+)/;
-        const match = url.match(regExp);
-
-        if (match && match[1]) {
-            return `https://img.youtube.com/vi/${match[1]}/0.jpg`;
-        }
-
-        return null;
-    };
-
     return (
         <ThemedView>
-            <Portal>
-                <Modal
-                    visible={modalVisible}
-                    onDismiss={() => {
-                        setModalModalVisible(false);
-                        setYoutubeMode(false);
-                    }}
-                    contentContainerStyle={containerStyle}
-                >
-
-                    {!youtubeMode ? (
-                        <>
-                            <Text variant="titleMedium" style={{ marginBottom: 16 }}>
-                                Kies videobron
-                            </Text>
-
-                            <Button
-                                mode="contained"
-                                icon="youtube"
-                                style={{ marginBottom: 10 }}
-                                onPress={() => setYoutubeMode(true)}
-                            >
-                                YouTube Video
-                            </Button>
-
-                            <Button
-                                mode="outlined"
-                                icon="upload"
-                                onPress={() => {
-                                    setModalModalVisible(false);
-                                    pickVideo();
-                                }}
-                            >
-                                Upload van apparaat
-                            </Button>
-                        </>
-                    ) : (
-                        <>
-                            <Text variant="titleMedium" style={{ marginBottom: 16 }}>
-                                YouTube URL:
-                            </Text>
-
-                            <TextInput
-                                placeholder="https://youtube.com/..."
-                                mode="outlined"
-                                value={youtubeUrl}
-                                onChangeText={setYoutubeUrl}
-                                style={[styles.input, {borderColor: theme.colors.border}]}
-                            />
-
-                            <Button
-                                mode="contained"
-                                onPress={() => {
-                                    const thumbnail = getYoutubeThumbnail(youtubeUrl);
-
-                                    if (thumbnail) {
-                                        setThumbnail(thumbnail);
-                                        setVideo(youtubeUrl);
-                                        setUploadProgress(100)
-                                    }
-
-                                    setModalModalVisible(false);
-                                    setYoutubeMode(false);
-                                }}
-                            >
-                                Bevestigen
-                            </Button>
-
-                            <Button
-                                mode="text"
-                                onPress={() => setYoutubeMode(false)}
-                            >
-                                Terug
-                            </Button>
-                        </>
-                    )}
-                </Modal>
-            </Portal>
+            <VideoUploadModal
+                visible={modalVisible}
+                onDismiss={() => setModalModalVisible(false)}
+                setVideo={setVideo}
+                setThumbnail={setThumbnail}
+                setUploadProgress={setUploadProgress}
+            />
             <ScrollView style={{padding: 20}}>
                 <Card style={[styles.container, {
                     borderColor: theme.colors.border,
@@ -197,7 +64,7 @@ export default function CreateTutorial() {
                         </Text>
                     </Pressable>
 
-                    {/* Progress indicator */}
+                    {/* Progress indicator when uploading a video*/}
                     {uploadProgress !== null && uploadProgress < 100 && (
                         <ProgressBar progress={uploadProgress / 100} style={{ marginVertical: 8 }} />
                     )}
@@ -235,6 +102,7 @@ export default function CreateTutorial() {
                             backgroundColor: theme.colors.card
                         }]}
                     />
+
                     {/* Theme selection */}
                     <Card style={[styles.container, {
                         borderColor: theme.colors.border,
@@ -244,7 +112,7 @@ export default function CreateTutorial() {
                               style={{marginVertical: 12, color: theme.colors.primary}}>Thema</Text>
                         <RadioButton.Group onValueChange={setChecked} value={checked}>
                             <View style={styles.radioContainer}>
-                                {tutorialThemes?.map((themeValue: string, index: number) => (
+                                {tutorialThemes?.map((themeValue: string) => (
                                     <View key={themeValue} style={styles.radioItem}>
                                         <RadioButton value={themeValue}/>
                                         <Text>{themeValue.charAt(0).toUpperCase() + themeValue.slice(1).toLowerCase()}</Text>
@@ -254,7 +122,7 @@ export default function CreateTutorial() {
                         </RadioButton.Group>
                     </Card>
 
-                    {/*adding Materials*/}
+                    {/* adding materials*/}
                     {materials.map((material, index) => (
                         <View key={index}
                               style={[styles.materialContainer, {
@@ -281,7 +149,7 @@ export default function CreateTutorial() {
                                     placeholder="Aantal"
                                     mode="outlined"
                                     keyboardType="numeric"
-                                    value={material.amount.toString()}
+                                    value={material.amount === 0 ? "" : material.amount.toString()}
                                     onChangeText={(text) => {
                                         const updated = [...materials];
                                         // Remove all non-digit characters
