@@ -21,7 +21,7 @@ export async function getSignedUrl(filename: string) {
     return newTutorial;
 }
 
-export async function uploadVideoToGCS(videoUri: string, signedUrl: string) {
+export async function uploadVideoToGCS(videoUri: string, signedUrl: string, onProgress?: (percent: number) => void) {
     return new Promise<void>((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open("PUT", signedUrl);
@@ -29,13 +29,15 @@ export async function uploadVideoToGCS(videoUri: string, signedUrl: string) {
 
         xhr.upload.onprogress = (e) => {
             if (e.lengthComputable) {
-                const percent = Math.round((e.loaded / e.total) * 100);
-                console.log(`Upload progress: ${percent}%`);
+                const ratio = Math.min(e.loaded / e.total, 1);
+                const percent = Math.round(ratio * 95);
+                onProgress?.(percent);
             }
         };
 
         xhr.onload = () => {
             if (xhr.status >= 200 && xhr.status < 300) {
+                onProgress?.(100); // GCS confirmed = done
                 resolve();
             } else {
                 reject(new Error(`GCS upload failed with status ${xhr.status}: ${xhr.responseText}`));

@@ -7,7 +7,8 @@ import {
     TextInput,
     useTheme,
     Card,
-    Portal
+    Portal,
+    ProgressBar
 } from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
 import ThemedView from "../../components/ThemedView";
@@ -32,6 +33,7 @@ export default function CreateTutorial() {
     const [youtubeMode, setYoutubeMode] = useState(false);
     const [youtubeUrl, setYoutubeUrl] = useState("");
     const [thumbnail, setThumbnail] = useState<string | null>(null);
+    const [uploadProgress, setUploadProgress] = useState<number | null>(null);
 
 
     const addMaterial = () => {
@@ -79,7 +81,7 @@ export default function CreateTutorial() {
         const signedUrlDto = await getSignedUrl(localFileName);
 
         // upload video directly to GCS
-        await uploadVideoToGCS(localVideoUri, signedUrlDto.signedUrl);
+        await uploadVideoToGCS(localVideoUri, signedUrlDto.signedUrl, setUploadProgress);
 
         setVideo(signedUrlDto.publicUrl);
         console.log("Video available at:", signedUrlDto.publicUrl);
@@ -157,6 +159,7 @@ export default function CreateTutorial() {
                                     if (thumbnail) {
                                         setThumbnail(thumbnail);
                                         setVideo(youtubeUrl);
+                                        setUploadProgress(100)
                                     }
 
                                     setModalModalVisible(false);
@@ -194,7 +197,12 @@ export default function CreateTutorial() {
                         </Text>
                     </Pressable>
 
-                    {thumbnail && (
+                    {/* Progress indicator */}
+                    {uploadProgress !== null && uploadProgress < 100 && (
+                        <ProgressBar progress={uploadProgress / 100} style={{ marginVertical: 8 }} />
+                    )}
+
+                    {thumbnail && uploadProgress === 100 && (
                         <Image
                             source={{ uri: thumbnail }}
                             style={{
