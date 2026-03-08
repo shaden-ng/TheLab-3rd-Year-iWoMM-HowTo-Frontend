@@ -20,12 +20,17 @@ export type Tutorial = {
     isApproved: boolean
 }
 
-export type NewTutorialDto = {
-    title: string,
-    description: string,
-    videoUrl: string,
-    theme: string,
-    materials: Material[],
+// export type NewTutorialDto = {
+//     title: string,
+//     description: string,
+//     videoUrl: string,
+//     theme: string,
+//     materials: Material[],
+// }
+
+export type SignedUrlDto = {
+    signedUrl: string
+    publicUrl: string
 }
 
 export function parseTimeString(time: string) {

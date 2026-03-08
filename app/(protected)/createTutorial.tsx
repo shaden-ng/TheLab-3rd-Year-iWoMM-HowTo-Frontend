@@ -17,6 +17,7 @@ import {useGetAllTutorialThemes} from "../../hooks/useTutorial";
 import {Material} from "../../models/tutorial";
 import * as ImagePicker from 'expo-image-picker';
 import * as VideoThumbnails from 'expo-video-thumbnails';
+import {uploadVideoToGCS, getSignedUrl} from "../../services/tutorialService"
 
 export default function CreateTutorial() {
     const theme = useTheme<CustomTheme>();
@@ -44,12 +45,8 @@ export default function CreateTutorial() {
     const pickVideo = async () => {
         // Request permissions first
         const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-
         if (status !== 'granted') {
-            Alert.alert(
-                'Permissie vereist',
-                'Toestemming voor toegang tot de mediabibliotheek is vereist om video te uploaden.'
-            );
+            Alert.alert('Permissie vereist', "Toestemming vereist om video te uploaden.");
             return;
         }
 
@@ -64,17 +61,28 @@ export default function CreateTutorial() {
 
         if (result.canceled || !result.assets || result.assets.length === 0) return;
 
-        const videoUri = result.assets[0].uri;
-        setVideo(videoUri);
+        const asset = result.assets[0];
+        const localVideoUri = asset.uri;
 
+        // generate thumbnail
         try {
-            const { uri } = await VideoThumbnails.getThumbnailAsync(videoUri, {
+            const { uri } = await VideoThumbnails.getThumbnailAsync(localVideoUri, {
                 time: 1000, // 1 second into the video
             });
-            setThumbnail(uri); // reuse the same thumbnail state
+            setThumbnail(uri);
         } catch (e) {
-            console.warn("Failed to generate video thumbnail:", e);
+            console.warn("Failed to generate thumbnail", e);
         }
+
+        // get signed URL from backend
+        const localFileName = localVideoUri.split("/").pop()!;
+        const signedUrlDto = await getSignedUrl(localFileName);
+
+        // upload video directly to GCS
+        await uploadVideoToGCS(localVideoUri, signedUrlDto.signedUrl);
+
+        setVideo(signedUrlDto.publicUrl);
+        console.log("Video available at:", signedUrlDto.publicUrl);
     };
 
     const getYoutubeThumbnail = (url: string) => {
