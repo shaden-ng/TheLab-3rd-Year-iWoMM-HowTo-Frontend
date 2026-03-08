@@ -17,6 +17,7 @@ import {Alert, Pressable, ScrollView, StyleSheet, View, Image} from "react-nativ
 import {useGetAllTutorialThemes} from "../../hooks/useTutorial";
 import {Material} from "../../models/tutorial";
 import * as ImagePicker from 'expo-image-picker';
+import * as VideoThumbnails from 'expo-video-thumbnails';
 
 export default function CreateTutorial() {
     const theme = useTheme<CustomTheme>();
@@ -30,7 +31,7 @@ export default function CreateTutorial() {
     const containerStyle = {backgroundColor: theme.colors.card, padding: 20};
     const [youtubeMode, setYoutubeMode] = useState(false);
     const [youtubeUrl, setYoutubeUrl] = useState("");
-    const [youtubeThumbnail, setYoutubeThumbnail] = useState<string | null>(null);
+    const [thumbnail, setThumbnail] = useState<string | null>(null);
 
 
     const addMaterial = () => {
@@ -42,15 +43,14 @@ export default function CreateTutorial() {
     };
 
     const pickVideo = async () => {
-        // No permissions request is necessary for launching the image library.
-        // Manually request permissions for videos on iOS when `allowsEditing` is set to `false`
-        // and `videoExportPreset` is `'Passthrough'` (the default), ideally before launching the picker
-        // so the app users aren't surprised by a system dialog after picking a video.
-        // See "Invoke permissions for videos" sub section for more details.
-        const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        // Request permissions first
+        const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
 
-        if (!permissionResult.granted) {
-            Alert.alert('Permission required', 'Permission to access the media library is required.');
+        if (status !== 'granted') {
+            Alert.alert(
+                'Permissie vereist',
+                'Toestemming voor toegang tot de mediabibliotheek is vereist om video te uploaden.'
+            );
             return;
         }
 
@@ -63,8 +63,18 @@ export default function CreateTutorial() {
 
         console.log(result);
 
-        if (!result.canceled) {
-            setVideo(result.assets[0].uri);
+        if (result.canceled || !result.assets || result.assets.length === 0) return;
+
+        const videoUri = result.assets[0].uri;
+        setVideo(videoUri);
+
+        try {
+            const { uri } = await VideoThumbnails.getThumbnailAsync(videoUri, {
+                time: 1000, // 1 second into the video
+            });
+            setThumbnail(uri); // reuse the same thumbnail state
+        } catch (e) {
+            console.warn("Failed to generate video thumbnail:", e);
         }
     };
 
@@ -138,7 +148,7 @@ export default function CreateTutorial() {
                                     const thumbnail = getYoutubeThumbnail(youtubeUrl);
 
                                     if (thumbnail) {
-                                        setYoutubeThumbnail(thumbnail);
+                                        setThumbnail(thumbnail);
                                         setVideo(youtubeUrl);
                                     }
 
@@ -177,9 +187,9 @@ export default function CreateTutorial() {
                         </Text>
                     </Pressable>
 
-                    {youtubeThumbnail && (
+                    {thumbnail && (
                         <Image
-                            source={{ uri: youtubeThumbnail }}
+                            source={{ uri: thumbnail }}
                             style={{
                                 width: "100%",
                                 height: 200,
@@ -259,7 +269,9 @@ export default function CreateTutorial() {
                                     value={material.amount.toString()}
                                     onChangeText={(text) => {
                                         const updated = [...materials];
-                                        updated[index].amount = Number(text);
+                                        // Remove all non-digit characters
+                                        const sanitized = text.replace(/[^0-9]/g, '');
+                                        updated[index].amount = sanitized === '' ? 0 : parseInt(sanitized, 10);
                                         setMaterials(updated);
                                     }}
                                     style={[styles.input, styles.amountInput, {borderColor: theme.colors.border}]}
