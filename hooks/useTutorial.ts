@@ -1,5 +1,5 @@
-import {SignedUrlDto, Tutorial, VideoChapters} from "../models/tutorial";
-import {getAllTutorialThemes, getSignedUrl, getVideoChapters, searchTutorial} from "../services/tutorialService";
+import {SignedUrlDto, Tutorial, VideoChapters, NewTutorialDto} from "../models/tutorial";
+import {getAllTutorialThemes, getSignedUrl, getVideoChapters, searchTutorial, addTutorial} from "../services/tutorialService";
 import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
 
 export function useSearchTutorial(title: string) {
@@ -43,5 +43,16 @@ export function useGetSignedUrl(filename: string) {
 
     return {
         signedUrl: signedUrl,
+    };
+}
+
+export function useAddTutorial(newTutorial: NewTutorialDto) {
+    const {data: tutorial} = useSuspenseQuery<Tutorial>({
+        queryKey: ["newTutorial", newTutorial],
+        queryFn: () => addTutorial(newTutorial)
+    })
+
+    return {
+        signedUrl: tutorial,
     };
 }

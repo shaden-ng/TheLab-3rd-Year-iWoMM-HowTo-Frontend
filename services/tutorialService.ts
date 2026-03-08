@@ -1,4 +1,4 @@
-import {SignedUrlDto, Tutorial, VideoChapters} from "../models/tutorial";
+import {SignedUrlDto, Tutorial, VideoChapters, NewTutorialDto} from "../models/tutorial";
 import {api} from "../utils/axios";
 
 export async function searchTutorial(title: string) {
@@ -17,7 +17,7 @@ export async function getAllTutorialThemes() {
 }
 
 export async function getSignedUrl(filename: string) {
-    const { data: newTutorial } = await api.get<SignedUrlDto>(`/api/tutorials/upload?filename=${filename}`);
+    const { data: newTutorial } = await api.get<SignedUrlDto>(`/api/tutorials/signed-url?filename=${filename}`);
     return newTutorial;
 }
 
@@ -50,4 +50,9 @@ export async function uploadVideoToGCS(videoUri: string, signedUrl: string, onPr
         xhr.send({ uri: videoUri, type: "video/mp4", name: "upload.mp4" } as any);
 
     });
+}
+
+export async function addTutorial(newTutorial: NewTutorialDto) {
+    const {data: tutorial} = await api.post<Tutorial>(`/api/tutorials`, newTutorial);
+    return tutorial;
 }

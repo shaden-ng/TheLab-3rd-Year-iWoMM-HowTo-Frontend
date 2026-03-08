@@ -28,7 +28,6 @@ export default function CreateTutorial() {
     const [thumbnail, setThumbnail] = useState<string | null>(null);
     const [uploadProgress, setUploadProgress] = useState<number | null>(null);
 
-
     const addMaterial = () => {
         setMaterials([...materials, {item: "", url: "", amount: 0}]);
     };
@@ -36,6 +35,11 @@ export default function CreateTutorial() {
     const handleUploadVideo = () => {
         setModalModalVisible(true);
     };
+
+    const handleSubmit = () => {
+
+    };
+
 
     return (
         <ThemedView>
@@ -178,7 +182,7 @@ export default function CreateTutorial() {
                     <Button mode="outlined" style={styles.materialButton} onPress={addMaterial}>Materiaal
                         Toevoegen</Button>
                 </Card>
-                <Button mode="contained" style={styles.submitButton}>Toevoegen</Button>
+                <Button mode="contained" onPress={handleSubmit} style={styles.submitButton}>Toevoegen</Button>
             </ScrollView>
         </ThemedView>
     )

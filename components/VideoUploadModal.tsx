@@ -86,7 +86,7 @@ export default function VideoUploadModal({ visible, onDismiss, setVideo, setThum
                     </>
                 ) : (
                     <>
-                        <Text variant="titleMedium" style={{ marginBottom: 16, color: theme.colors.primary }}>YouTube URL:</Text>
+                        <Text variant="titleLarge" style={{ marginBottom: 24, color: theme.colors.primary }}>YouTube URL:</Text>
                         <TextInput placeholder="https://youtube.com/..." mode="outlined" value={youtubeUrl} onChangeText={setYoutubeUrl} style={{ marginBottom: 16 }}/>
                         <Button mode="contained" onPress={() => {
                             const thumbnail = getYoutubeThumbnail(youtubeUrl);
