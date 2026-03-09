@@ -3,6 +3,9 @@ import {useContext} from "react";
 import {AuthContext} from "../../utils/authContext";
 import {useTheme} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
+import FloatingMicButton from "../../components/MicrophoneButton";
+import {View, StyleSheet} from "react-native";
+
 
 export default function ProtectedLayout() {
     const authState = useContext(AuthContext);
@@ -15,6 +18,7 @@ export default function ProtectedLayout() {
     }
 
     return (
+        <View style={styles.container}>
         <Stack screenOptions={{
             headerBackTitle: "Terug",
             headerBackVisible: true,
@@ -49,5 +53,12 @@ export default function ProtectedLayout() {
             />
 
         </Stack>
+            <FloatingMicButton/>
+        </View>
     );
 }
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+    },
+})

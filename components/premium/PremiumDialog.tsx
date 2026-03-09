@@ -1,5 +1,5 @@
 import {Button, Dialog, Divider, IconButton, Text, useTheme} from "react-native-paper";
-import {CustomTheme} from "../constants/Colors";
+import {CustomTheme} from "../../constants/Colors";
 
 interface PremiumDialogProps {
     visible: boolean;
