@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { DataTable } from 'react-native-paper';
 import {useTutorialEngagement} from "../../hooks/useEngagement";
+import {View, Text} from "react-native";
 
 interface EngagementBarProps {
     tutorialId: string;
@@ -9,20 +10,11 @@ interface EngagementBarProps {
 const EngagementBar = ({ tutorialId }: EngagementBarProps) => {
     const {engagement} = useTutorialEngagement(tutorialId);
 
-     return (
-            <DataTable>
-                <DataTable.Header>
-                    <DataTable.Title>Engagement</DataTable.Title>
-                    <DataTable.Title numeric>Likes</DataTable.Title>
-                    <DataTable.Title numeric>Views</DataTable.Title>
-
-                    <DataTable.Row>
-                        <DataTable.Cell>Total</DataTable.Cell>
-                        <DataTable.Cell numeric>{engagement.likes}</DataTable.Cell>
-                        <DataTable.Cell numeric>{engagement.views}</DataTable.Cell>
-                    </DataTable.Row>
-                </DataTable.Header>
-            </DataTable>
-        )
+    return (
+        <View style={{flexDirection: "row", justifyContent: "flex-start"}}>
+            <Text>❤ likes {engagement.likes}</Text>
+            {/*<Text>👁  views {engagement.views}</Text>*/}
+        </View>
+    );
     };
     export default EngagementBar

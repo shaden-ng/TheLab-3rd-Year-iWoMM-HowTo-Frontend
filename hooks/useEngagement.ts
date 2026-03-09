@@ -1,5 +1,5 @@
 import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
-import {isTutorialLiked, toggleLike, tutorialEngagement } from "../services/engagementService";
+import {isTutorialLiked, registerPlayback, toggleLike, tutorialEngagement} from "../services/engagementService";
 import {Engagement} from "../models/engagement";
 
 export function useToggleLike() {
@@ -33,4 +33,19 @@ export function useTutorialEngagement(tutorialId: string){
         queryFn: () => tutorialEngagement(tutorialId)
     })
     return {engagement}
+}
+
+export function useRegisterPlayback() {
+    const queryClient = useQueryClient();
+
+    const { mutateAsync } = useMutation({
+        mutationFn: (tutorialId: string) => registerPlayback(tutorialId),
+        onSuccess: (_, tutorialId) => {
+            queryClient.invalidateQueries({
+                queryKey: ["engagement", tutorialId],
+            });
+        },
+    });
+
+    return { registerPlayback: mutateAsync };
 }

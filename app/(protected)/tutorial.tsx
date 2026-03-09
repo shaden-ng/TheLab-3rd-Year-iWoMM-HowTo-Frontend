@@ -28,7 +28,7 @@ const {playback} = useWatchVideo();
 const [dialogVisible, setdialogVisible] = useState(false);
 const [blocked, setBlocked] = useState(false);
 
-const onStateChange = useCallback((state: string) => {
+const onStateChange = useCallback(async (state: string) => {
     if (state === "ended") {
         setPlaying(false);
         // Alert.alert("video has finished playing!")
