@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { DataTable } from 'react-native-paper';
 import {useTutorialEngagement} from "../../hooks/useEngagement";
 import {View, Text} from "react-native";
 
