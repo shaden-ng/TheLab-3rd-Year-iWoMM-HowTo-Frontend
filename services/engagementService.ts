@@ -16,6 +16,7 @@ export async function tutorialEngagement(tutorialId: string){
     return data
 }
 
-export async function registerPlayback(tutorialId: string) {
-    await api.post(`/api/engagement/${tutorialId}/playback`);
-}
+//couldnt get this to work
+// export async function registerPlayback(tutorialId: string) {
+//     await api.post(`/api/engagement/${tutorialId}/playback`);
+// }
