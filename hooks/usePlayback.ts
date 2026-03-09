@@ -1,5 +1,8 @@
 import {getVideoAmountLeft, watchVideo} from "../services/playbackService";
 import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
+import {getPlaybackStats} from "../services/playbackService";
+import {Playbackstats} from "../models/playbackstats";
+
 
 export function useWatchVideo() {
     const queryClient = useQueryClient()
@@ -7,6 +10,7 @@ export function useWatchVideo() {
         mutationFn: (tutorialId: string) => watchVideo(tutorialId),
         onSuccess: () => { //refresh remaining videos
             queryClient.invalidateQueries({queryKey: ["vidAmount"]});
+            queryClient.invalidateQueries({queryKey: ["playbackStats"]});
         },
     })
 
@@ -26,4 +30,15 @@ export function useVideosAmountLeft() {
     return {
         amount,
     };
+}
+
+export function useGetPlaybackStats() {
+    const {data: playbackstats} = useSuspenseQuery<Playbackstats>({
+        queryKey: ["playbackStats"],
+        queryFn: () => getPlaybackStats(),
+    })
+
+    return {
+        playbackstats
+    }
 }

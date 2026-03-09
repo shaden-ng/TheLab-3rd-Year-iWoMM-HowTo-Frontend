@@ -2,6 +2,8 @@ import { IconButton, useTheme } from "react-native-paper";
 import type { CustomTheme } from "../../constants/Colors";
 import { StyleProp, ViewStyle, View, StyleSheet } from "react-native";
 import { BlurView } from "expo-blur";
+import {useToggleLike, useIsTutorialLiked} from "../../hooks/useEngagement";
+
 
 interface ThemedVideoMenuProps {
     isPlaying: boolean;
@@ -9,6 +11,7 @@ interface ThemedVideoMenuProps {
     onTogglePlay: () => void;
     onSeekBy: (seconds: number) => void;
     onRestart: () => void;
+    tutorialId: string;
 }
 
 function ThemedVideoMenu({
@@ -17,8 +20,11 @@ function ThemedVideoMenu({
                              onTogglePlay,
                              onSeekBy,
                              onRestart,
+                             tutorialId
                          }: ThemedVideoMenuProps) {
     const theme = useTheme<CustomTheme>();
+    const {liked} = useIsTutorialLiked(tutorialId)
+    const {toggleLike} = useToggleLike()
 
     // glass look (works nicely on teal backgrounds)
     const border = "rgba(255,255,255,0.22)";
@@ -75,10 +81,10 @@ function ThemedVideoMenu({
                     />
 
                     <IconButton
-                        icon="heart"
-                        iconColor={iconMuted || mainIcon}
+                        icon={liked ? "heart" : "heart-outline"}
+                        iconColor={mainIcon}
                         size={34}
-                        onPress={() => console.log("liked video")}
+                        onPress={() => toggleLike(tutorialId)}
                         style={styles.btn}
                     />
                 </View>

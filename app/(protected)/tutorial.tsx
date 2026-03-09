@@ -2,15 +2,16 @@ import {useState, useCallback, useRef, Suspense} from "react";
 import {View, Alert, ActivityIndicator, TouchableOpacity, FlatList, Animated, Dimensions} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
-import ThemedView from "../../components/ThemedView";
+import ThemedView from "../../components/glass/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
 import {Button, IconButton, Text, useTheme} from "react-native-paper";
 import {useVoicePlayerControls} from "../../hooks/useVoicePlayerControls";
 import {useWatchVideo} from "../../hooks/usePlayback";
-import PremiumDialog from "../../components/PremiumDialog";
 import {useGetVideoChapters} from "../../hooks/useTutorial";
 import {formatTime, parseTimeString} from "../../models/tutorial";
 import {CustomTheme} from "../../constants/Colors";
+import PremiumDialog from "../../components/premium/PremiumDialog";
+import EngagementBar from "../../components/video/EngagementBar";
 
 export default function Tutorial() {
     return (
@@ -35,12 +36,12 @@ export function TutorialContent() {
     const screenHeight = Dimensions.get("window").height;
     const slideAnim = useRef(new Animated.Value(screenHeight)).current;
 
-    const onStateChange = useCallback((state: string) => {
-        if (state === "ended") {
-            setPlaying(false);
-            Alert.alert("video has finished playing!")
-        }
-    }, []);
+const onStateChange = useCallback(async (state: string) => {
+    if (state === "ended") {
+        setPlaying(false);
+        // Alert.alert("video has finished playing!")
+    }
+}, []);
 
     const playerRef = useRef<any>(null);
 
@@ -130,8 +131,9 @@ export function TutorialContent() {
                     mediaPlaybackRequiresUserAction: false,
                 }}
             />
+            <EngagementBar tutorialId={tutorialId} />
             <ThemedVideoMenu isPlaying={playing} onTogglePlay={onTogglePlay} onSeekBy={onSeekBy}
-                             onRestart={onRestart}/>
+                             onRestart={onRestart} tutorialId={tutorialId}/>
             {videoChapters && videoChapters.length > 0 && (
                 <Button onPress={handleShowChapters} style={{marginTop: 12}}>
                     Toon Chapters
