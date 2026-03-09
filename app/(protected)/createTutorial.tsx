@@ -12,7 +12,7 @@ import {CustomTheme} from "../../constants/Colors";
 import ThemedView from "../../components/ThemedView";
 import {useState} from "react";
 import {Pressable, ScrollView, StyleSheet, View, Image} from "react-native";
-import {useGetAllTutorialThemes} from "../../hooks/useTutorial";
+import {useGetAllTutorialThemes, useAddTutorial} from "../../hooks/useTutorial";
 import {Material} from "../../models/tutorial";
 import VideoUploadModal from "../../components/VideoUploadModal";
 
@@ -27,6 +27,7 @@ export default function CreateTutorial() {
     const [modalVisible, setModalModalVisible] = useState(false);
     const [thumbnail, setThumbnail] = useState<string | null>(null);
     const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+    const { submitTutorial } = useAddTutorial();
 
     const addMaterial = () => {
         setMaterials([...materials, {item: "", url: "", amount: 0}]);
@@ -37,7 +38,8 @@ export default function CreateTutorial() {
     };
 
     const handleSubmit = () => {
-
+        if (!title || !checked || !video) return; // todo add verplichte velden indicatie
+        submitTutorial({ title, description, videoUrl: video, theme: checked, materials });
     };
 
 

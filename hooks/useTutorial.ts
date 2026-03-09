@@ -46,13 +46,18 @@ export function useGetSignedUrl(filename: string) {
     };
 }
 
-export function useAddTutorial(newTutorial: NewTutorialDto) {
-    const {data: tutorial} = useSuspenseQuery<Tutorial>({
-        queryKey: ["newTutorial", newTutorial],
-        queryFn: () => addTutorial(newTutorial)
-    })
+export function useAddTutorial() {
+    const queryClient = useQueryClient()
+    const { mutate, isPending, isError,} = useMutation({
+            mutationFn: (newTutorial: NewTutorialDto) => {
+                return addTutorial(newTutorial)
+            },
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['searchTutorial']}),
+        })
 
     return {
-        signedUrl: tutorial,
-    };
+        isPending,
+        isError,
+        submitTutorial : mutate,
+    }
 }
