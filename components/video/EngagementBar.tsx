@@ -9,7 +9,7 @@ interface EngagementBarProps {
 const EngagementBar = ({ tutorialId }: EngagementBarProps) => {
     const {engagement} = useTutorialEngagement(tutorialId);
 
-        return (
+     return (
             <DataTable>
                 <DataTable.Header>
                     <DataTable.Title>Engagement</DataTable.Title>

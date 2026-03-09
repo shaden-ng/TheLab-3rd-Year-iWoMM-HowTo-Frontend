@@ -8,7 +8,8 @@ export function useToggleLike() {
         mutationFn: (tutorialId: string) => toggleLike(tutorialId),
         onSuccess: (_, tutorialId) => {
             queryClient.invalidateQueries({queryKey: ["tutorialLike", tutorialId]})
-            queryClient.invalidateQueries({queryKey: ["playbackStats"]})
+            // queryClient.invalidateQueries({queryKey: ["playbackStats"]})
+            queryClient.invalidateQueries({queryKey: ["engagement", tutorialId]})
         }
     })
     return {

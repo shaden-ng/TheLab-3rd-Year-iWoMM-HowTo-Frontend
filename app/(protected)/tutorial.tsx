@@ -88,7 +88,6 @@ const checkDailyLimit = async (): Promise<boolean> => {
         seekBy: onSeekBy,
 
     });
-
     return (
         <ThemedView>
             <View>
