@@ -1,6 +1,6 @@
 import { View, StyleSheet } from "react-native";
 import {Text, Button, useTheme} from "react-native-paper";
-import {CustomTheme} from "../constants/Colors";
+import {CustomTheme} from "../../constants/Colors";
 
 const theme = useTheme<CustomTheme>();
 type Props = {

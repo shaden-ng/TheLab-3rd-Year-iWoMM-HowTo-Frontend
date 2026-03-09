@@ -1,6 +1,6 @@
 import {Button, Text} from "react-native-paper";
 import { View} from "react-native";
-import ThemedView from "../../../components/ThemedView";
+import ThemedView from "../../../components/glass/ThemedView";
 import { useState} from "react";
 import ThemedSearchBar from "../../../components/ThemedSearchBar";
 import GlassCard from "../../../components/glass/GlassCard";

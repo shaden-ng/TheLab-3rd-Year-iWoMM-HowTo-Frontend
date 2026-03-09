@@ -1,6 +1,6 @@
 import {ActivityIndicator, Alert, StyleSheet, View} from "react-native";
 import {router} from "expo-router";
-import ThemedView from "../components/ThemedView";
+import ThemedView from "../components/glass/ThemedView";
 import {Text, useTheme, Icon, Button, PaperProvider} from "react-native-paper"
 import {CustomTheme} from "../constants/Colors";
 import {useContext, useEffect, useState} from "react";

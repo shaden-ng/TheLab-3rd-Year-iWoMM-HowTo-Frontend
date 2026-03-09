@@ -1,5 +1,6 @@
 import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
-import {isTutorialLiked, toggleLike} from "../services/tutorialLikeService";
+import {isTutorialLiked, toggleLike, tutorialEngagement } from "../services/engagementService";
+import {Engagement} from "../models/engagement";
 
 export function useToggleLike() {
     const queryClient = useQueryClient()
@@ -23,4 +24,12 @@ export function useIsTutorialLiked(tutorialId: string){
         queryFn: () => isTutorialLiked(tutorialId)
     })
     return {liked}
+}
+
+export function useTutorialEngagement(tutorialId: string){
+    const {data: engagement} = useSuspenseQuery<Engagement>({
+        queryKey: ["engagement", tutorialId],
+        queryFn: () => tutorialEngagement(tutorialId)
+    })
+    return {engagement}
 }

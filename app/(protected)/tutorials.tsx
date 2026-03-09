@@ -1,4 +1,4 @@
-import ThemedView from "../../components/ThemedView";
+import ThemedView from "../../components/glass/ThemedView";
 import {Icon, Card, Chip, IconButton, Text, useTheme} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
 import {Suspense, useState} from "react";
@@ -7,7 +7,7 @@ import {useLocalSearchParams, useRouter} from "expo-router";
 import {FlatList} from "react-native";
 import {CustomTheme} from "../../constants/Colors";
 import {useVideosAmountLeft} from "../../hooks/usePlayback";
-import PremiumDialog from "../../components/PremiumDialog";
+import PremiumDialog from "../../components/premium/PremiumDialog";
 
 export default function Tutorials() {
     return (

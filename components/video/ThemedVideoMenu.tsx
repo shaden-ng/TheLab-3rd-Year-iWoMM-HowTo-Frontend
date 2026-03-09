@@ -2,7 +2,7 @@ import { IconButton, useTheme } from "react-native-paper";
 import type { CustomTheme } from "../../constants/Colors";
 import { StyleProp, ViewStyle, View, StyleSheet } from "react-native";
 import { BlurView } from "expo-blur";
-import {useToggleLike, useIsTutorialLiked} from "../../hooks/useIsTutorialLiked";
+import {useToggleLike, useIsTutorialLiked} from "../../hooks/useEngagement";
 
 
 interface ThemedVideoMenuProps {

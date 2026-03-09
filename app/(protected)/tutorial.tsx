@@ -2,12 +2,13 @@ import {useState, useCallback, useRef, Suspense} from "react";
 import {View, ActivityIndicator} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
-import ThemedView from "../../components/ThemedView";
+import ThemedView from "../../components/glass/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
 import {IconButton} from "react-native-paper";
 import {useVoicePlayerControls} from "../../hooks/useVoicePlayerControls";
 import {useWatchVideo} from "../../hooks/usePlayback";
-import PremiumDialog from "../../components/PremiumDialog";
+import PremiumDialog from "../../components/premium/PremiumDialog";
+import EngagementBar from "../../components/video/EngagementBar";
 
 export default function Tutorial() {
 return (
@@ -105,6 +106,7 @@ const checkDailyLimit = async (): Promise<boolean> => {
                         mediaPlaybackRequiresUserAction: false,
                     }}
                 />
+                <EngagementBar tutorialId={tutorialId} />
                 <ThemedVideoMenu isPlaying={playing} onTogglePlay={onTogglePlay} onSeekBy={onSeekBy}
                                  onRestart={onRestart} tutorialId={tutorialId}/>
                 <IconButton
