@@ -42,7 +42,7 @@ export default function VideoUploadModal({ visible, onDismiss, setVideo, setThum
         // generate thumbnail
         try {
             const { uri } = await VideoThumbnails.getThumbnailAsync(localVideoUri, {
-                time: 1000, // 1 second into the video
+                time: 100000, // 100 second into the video
             });
             setThumbnail(uri);
         } catch (e) {

@@ -115,7 +115,7 @@ export function TutorialContent() {
 
     return (
         <ThemedView>
-            {/*    <Text>{vide}</Text> TODO show title*/}
+            {/*    <Text>{vide}</Text> TODO show title and integrate self uploaded videos*/}
             <YoutubePlayer
                 ref={playerRef}
                 height={300}
