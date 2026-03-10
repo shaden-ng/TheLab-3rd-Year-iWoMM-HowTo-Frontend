@@ -1,5 +1,5 @@
 import ThemedView from "../../components/glass/ThemedView";
-import {Icon, Card, Chip, IconButton, Text, useTheme} from "react-native-paper";
+import {Icon, Card, Chip, IconButton, Text, useTheme, Button} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
 import {Suspense, useState} from "react";
 import {useSearchTutorial} from "../../hooks/useTutorial";

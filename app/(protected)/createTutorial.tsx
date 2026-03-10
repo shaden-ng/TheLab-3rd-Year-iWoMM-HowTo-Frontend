@@ -9,7 +9,7 @@ import {
     ProgressBar
 } from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
-import ThemedView from "../../components/ThemedView";
+import ThemedView from "../../components/glass/ThemedView";
 import {useState} from "react";
 import {Pressable, ScrollView, StyleSheet, View, Image} from "react-native";
 import {useGetAllTutorialThemes, useAddTutorial} from "../../hooks/useTutorial";
