@@ -37,7 +37,7 @@ export function ProfileContent() {
 
     const {updateProfile} = useUpdateProfile();
     const [localImage, setLocalImage] = useState<string | null>(null);
-    const {playbackstats} = useGetPlaybackStats();
+    const {playbackStats} = useGetPlaybackStats();
     const {user} = useGetUser();
     const {amount} = useVideosAmountLeft();
     const [isEditing, setIsEditing] = useState(false);
@@ -117,7 +117,7 @@ export function ProfileContent() {
                     <Divider style={{marginVertical: 20}}/>
 
                     <View style={styles.statsRow}>
-                        <Stat label="Bekeken" value={String(playbackstats.uniqueTutorials ?? 0)}/>
+                        <Stat label="Bekeken" value={String(playbackStats.uniqueTutorials ?? 0)}/>
                         <Stat
                             label="Restered"
                             value={String(
@@ -132,7 +132,7 @@ export function ProfileContent() {
                                 ))
                             }
                         />
-                        <Stat label="Likes" value={String(playbackstats.likes ?? 0)}/>
+                        <Stat label="Likes" value={String(playbackStats.likes ?? 0)}/>
                     </View>
 
                     <Divider style={{marginVertical: 20}}/>
