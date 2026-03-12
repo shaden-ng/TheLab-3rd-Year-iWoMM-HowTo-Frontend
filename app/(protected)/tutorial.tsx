@@ -4,7 +4,7 @@ import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/glass/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
-import {Button, IconButton, Text, useTheme, Divider} from "react-native-paper";
+import {Button, Text, useTheme, Divider} from "react-native-paper";
 import {useVoicePlayerControls} from "../../hooks/useVoicePlayerControls";
 import {useWatchVideo} from "../../hooks/usePlayback";
 import {useGetVideoChapters, useGetTutorial} from "../../hooks/useTutorial";
@@ -91,6 +91,7 @@ export function TutorialContent() {
         setPlaying(true);
     }, [handleBlocked]);
 
+    // BELANGRIJK LAAT DIT STAAN ANDERS WERKT VOICE CONTROL NIET!!!!!!!
     const voice = useVoicePlayerControls({
         play: onTogglePlay,
         pause: () => setPlaying(false),
