@@ -8,18 +8,17 @@ import {
 } from "react-native";
 import {Button, Text, useTheme, Divider, Icon, TextInput} from "react-native-paper";
 import {Suspense, useContext, useState} from "react";
-import { AuthContext } from "../../../utils/authContext";
-import { keycloakService } from "../../../services/keycloak/keycloak";
+import {AuthContext} from "../../../utils/authContext";
+import {keycloakService} from "../../../services/keycloak/keycloak";
 import ThemedView from "../../../components/glass/ThemedView";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {SafeAreaView} from "react-native-safe-area-context";
 import PremiumCard from "../../../components/premium/GoToPremiumCard";
 import {useGetUser} from "../../../hooks/useUser";
 import {useGetPlaybackStats} from "../../../hooks/usePlayback";
 import {useVideosAmountLeft} from "../../../hooks/usePlayback";
 import {CustomTheme} from "../../../constants/Colors";
-import { useUpdateProfile } from "../../../hooks/useUpdateProfile";
-import { chooseProfilePicture } from "../../../services/imageService";
-
+import {useUpdateProfile} from "../../../hooks/useUpdateProfile";
+import {chooseProfilePicture} from "../../../services/imageService";
 
 
 export default function Profile() {
@@ -36,7 +35,7 @@ export function ProfileContent() {
     const authContext = useContext(AuthContext);
     const theme = useTheme<CustomTheme>();
 
-    const { updateProfile } = useUpdateProfile();
+    const {updateProfile} = useUpdateProfile();
     const [localImage, setLocalImage] = useState<string | null>(null);
     const {playbackstats} = useGetPlaybackStats();
     const {user} = useGetUser();
@@ -70,99 +69,99 @@ export function ProfileContent() {
 
     return (
         <ThemedView>
-            <SafeAreaView style={{ flex: 1 }}>
-            <ScrollView contentContainerStyle={styles.container}>
+            <SafeAreaView style={{flex: 1}}>
+                <ScrollView contentContainerStyle={styles.container}>
 
-                <View style={styles.header}>
-                    <Pressable onPress={handleChangePhoto} hitSlop={10}>
-                        <Image
-                            source={{ uri: localImage ?? user.profilePicture }}
-                            style={styles.image}
-                        />
-                    </Pressable>
+                    <View style={styles.header}>
+                        <Pressable onPress={handleChangePhoto} hitSlop={10}>
+                            <Image
+                                source={{uri: localImage ?? user.profilePicture}}
+                                style={styles.image}
+                            />
+                        </Pressable>
 
-                    <Text style={styles.name}>
-                        {user.firstName} {user.lastName}
-                    </Text>
-
-                    {isEditing ? (
-                        <TextInput
-                            value={username}
-                            onChangeText={setUsername}
-                            style={{ width: 200 }}
-                        />
-                    ) : (
-                        <Text style={styles.username}>@{user.username}</Text>
-                    )}
-
-                    {user.isPremium && (
-                        <Text style={styles.premium}>
-                            ⭐ Premium Member
+                        <Text style={styles.name}>
+                            {user.firstName} {user.lastName}
                         </Text>
+
+                        {isEditing ? (
+                            <TextInput
+                                value={username}
+                                onChangeText={setUsername}
+                                style={{width: 200}}
+                            />
+                        ) : (
+                            <Text style={styles.username}>@{user.username}</Text>
+                        )}
+
+                        {user.isPremium && (
+                            <Text style={styles.premium}>
+                                ⭐ Premium Member
+                            </Text>
+                        )}
+
+                        <Button
+                            mode="outlined"
+                            style={{marginTop: 10}}
+                            onPress={async () => {
+                                if (isEditing) {
+                                    await updateProfile({username});
+                                }
+                                setIsEditing(!isEditing);
+                            }}
+                        >
+                            {isEditing ? "Opslaan" : "Profiel Bewerken"}
+                        </Button>
+                    </View>
+
+                    <Divider style={{marginVertical: 20}}/>
+
+                    <View style={styles.statsRow}>
+                        <Stat label="Bekeken" value={String(playbackstats.uniqueTutorials ?? 0)}/>
+                        <Stat
+                            label="Restered"
+                            value={String(
+                                amount === -1 ? (
+                                    <Icon
+                                        source="infinity"
+                                        size={28}
+                                        color={theme.colors.foregroundSecondary}
+                                    />
+                                ) : (
+                                    amount
+                                ))
+                            }
+                        />
+                        <Stat label="Likes" value={String(playbackstats.likes ?? 0)}/>
+                    </View>
+
+                    <Divider style={{marginVertical: 20}}/>
+
+
+                    {!user.isPremium && (
+                        <PremiumCard
+                            onUpgrade={() => console.log("premium activated")}
+                        />
                     )}
+
+                    <View style={{height: 30}}/>
 
                     <Button
                         mode="outlined"
-                        style={{ marginTop: 10 }}
-                        onPress={async () => {
-                            if (isEditing) {
-                                await updateProfile({ username });
-                            }
-                            setIsEditing(!isEditing);
-                        }}
+                        onPress={handleLogout}
+                        textColor={theme.colors.error}
                     >
-                        {isEditing ? "Opslaan" : "Profiel Bewerken"}
+                        Afmelden
                     </Button>
-                </View>
 
-                <Divider style={{ marginVertical: 20 }} />
-
-                <View style={styles.statsRow}>
-                    <Stat label="Bekeken" value={String(playbackstats.uniqueTutorials ?? 0)} />
-                    <Stat
-                        label="Restered"
-                        value={String(
-                            amount === -1 ? (
-                                <Icon
-                                    source="infinity"
-                                    size={28}
-                                    color={theme.colors.foregroundSecondary}
-                                />
-                            ) : (
-                                amount
-                            ))
-                        }
-                    />
-                    <Stat label="Likes" value={String(playbackstats.likes ?? 0)} />
-                </View>
-
-                <Divider style={{ marginVertical: 20 }} />
-
-
-                {!user.isPremium && (
-                    <PremiumCard
-                        onUpgrade={() => console.log("premium activated")}
-                    />
-                )}
-
-                <View style={{ height: 30 }} />
-
-                <Button
-                    mode="outlined"
-                    onPress={handleLogout}
-                    textColor={theme.colors.error}
-                >
-                    Afmelden
-                </Button>
-
-            </ScrollView>
+                </ScrollView>
             </SafeAreaView>
         </ThemedView>
 
     );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({label, value}: { label: string; value: string }) {
     return (
         <View style={styles.stat}>
             <Text style={styles.statValue}>{value}</Text>

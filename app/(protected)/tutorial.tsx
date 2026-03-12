@@ -1,17 +1,18 @@
 import {useState, useCallback, useRef, Suspense} from "react";
-import {View, Alert, ActivityIndicator, TouchableOpacity, FlatList, Animated, Dimensions} from "react-native";
+import {View, ActivityIndicator, TouchableOpacity, FlatList, Animated, Dimensions, StyleSheet} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/glass/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
-import {Button, IconButton, Text, useTheme} from "react-native-paper";
+import {Button, IconButton, Text, useTheme, Divider} from "react-native-paper";
 import {useVoicePlayerControls} from "../../hooks/useVoicePlayerControls";
 import {useWatchVideo} from "../../hooks/usePlayback";
-import {useGetVideoChapters} from "../../hooks/useTutorial";
+import {useGetVideoChapters, useGetTutorial} from "../../hooks/useTutorial";
 import {formatTime, parseTimeString} from "../../models/tutorial";
 import {CustomTheme} from "../../constants/Colors";
 import PremiumDialog from "../../components/premium/PremiumDialog";
 import EngagementBar from "../../components/video/EngagementBar";
+import {extractYoutubeId} from "../../utils/youtube"
 
 export default function Tutorial() {
     return (
@@ -24,8 +25,8 @@ export default function Tutorial() {
 }
 
 export function TutorialContent() {
-    const {videoId} = useLocalSearchParams<{ videoId: string }>();
     const {tutorialId} = useLocalSearchParams<{ tutorialId: string }>();
+    const {tutorial} = useGetTutorial(tutorialId);
     const theme = useTheme<CustomTheme>();
     const [playing, setPlaying] = useState(false);
     const {playback} = useWatchVideo();
@@ -35,13 +36,15 @@ export function TutorialContent() {
     const [chaptersVisible, setChaptersVisible] = useState(false);
     const screenHeight = Dimensions.get("window").height;
     const slideAnim = useRef(new Animated.Value(screenHeight)).current;
+    const width = Dimensions.get("window").width;
+    const height = (width / 16) * 9; // maintain 16:9 aspect ratio
 
-const onStateChange = useCallback(async (state: string) => {
-    if (state === "ended") {
-        setPlaying(false);
-        // Alert.alert("video has finished playing!")
-    }
-}, []);
+    const onStateChange = useCallback(async (state: string) => {
+        if (state === "ended") {
+            setPlaying(false);
+            // Alert.alert("video has finished playing!")
+        }
+    }, []);
 
     const playerRef = useRef<any>(null);
 
@@ -116,12 +119,11 @@ const onStateChange = useCallback(async (state: string) => {
 
     return (
         <ThemedView>
-            {/*    <Text>{vide}</Text> TODO show title and integrate self uploaded videos*/}
             <YoutubePlayer
                 ref={playerRef}
-                height={300}
+                height={height}
                 play={playing && !blocked}
-                videoId={String(videoId)}
+                videoId={extractYoutubeId(tutorial.videoUrl)}
                 onChangeState={onStateChange}
                 initialPlayerParams={{
                     playsInline: true,
@@ -131,25 +133,31 @@ const onStateChange = useCallback(async (state: string) => {
                     mediaPlaybackRequiresUserAction: false,
                 }}
             />
-            <EngagementBar tutorialId={tutorialId} />
             <ThemedVideoMenu isPlaying={playing} onTogglePlay={onTogglePlay} onSeekBy={onSeekBy}
-                             onRestart={onRestart} tutorialId={tutorialId}/>
+                             onRestart={onRestart} tutorialId={tutorialId} style={styles.controlBar}/>
+            <Text variant={"headlineSmall"} style={styles.title}> {tutorial.title}</Text>
+            <Divider style={styles.divider}/>
+            <EngagementBar tutorialId={tutorialId}/>
+            <Text variant={"titleSmall"} style={styles.title}> {tutorial.theme}</Text>
+
+            <Text variant={"titleSmall"} style={styles.title}> {tutorial.description}</Text>
+
             {videoChapters && videoChapters.length > 0 && (
                 <Button onPress={handleShowChapters} style={{marginTop: 12}}>
                     Toon Chapters
                 </Button>
             )}
 
-            <IconButton
-                icon={voice.listening ? "microphone" : "microphone-outline"}
-                onPress={async () => {
-                    if (!voice.listening) {
-                        setPlaying(false);
-                        await new Promise(r => setTimeout(r, 200));
-                    }
-                    await voice.toggle();
-                }}
-            />
+            {/*<IconButton*/}
+            {/*    icon={voice.listening ? "microphone" : "microphone-outline"}*/}
+            {/*    onPress={async () => {*/}
+            {/*        if (!voice.listening) {*/}
+            {/*            setPlaying(false);*/}
+            {/*            await new Promise(r => setTimeout(r, 200));*/}
+            {/*        }*/}
+            {/*        await voice.toggle();*/}
+            {/*    }}*/}
+            {/*/>*/}
             {chaptersVisible && (
                 <>
                     <TouchableOpacity
@@ -236,7 +244,7 @@ const onStateChange = useCallback(async (state: string) => {
     );
 }
 
-const styles = {
+const styles = StyleSheet.create({
     drawer: {
         bottom: 0,
         left: 0,
@@ -257,5 +265,15 @@ const styles = {
         height: 3,
         borderRadius: 3,
         marginBottom: 16
+    },
+    title:{
+        fontWeight: "bold",
+        marginVertical: 8,
+    },
+    controlBar: {
+        marginVertical: 16,
+    },
+    divider: {
+        padding: 1,
     }
-}
+})

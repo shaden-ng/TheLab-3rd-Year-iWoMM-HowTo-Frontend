@@ -54,7 +54,13 @@ export default function ProtectedLayout() {
 
 
         </Stack>
-            <FloatingMicButton/>
+            <FloatingMicButton
+            onRestart={() => {}} //TODO HOW DID THIS WORK
+            onSeekBy={() => {}}
+            onPause={() => {}}
+            onPlay={() => {}}
+            onToggle={() => {}}
+            />
         </View>
     );
 }

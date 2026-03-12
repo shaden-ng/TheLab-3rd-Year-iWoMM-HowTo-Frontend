@@ -23,7 +23,7 @@ export default function VideoUploadModal({ visible, onDismiss, setVideo, setThum
         // Request permissions first (cannot do in the beginning of the app)
         const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
         if (status !== 'granted') {
-            Alert.alert('Permissie vereist', "Toestemming vereist om video te uploaden.");
+            Alert.alert("HowTo heeft toegang nodig tot je gallerij");
             return;
         }
 

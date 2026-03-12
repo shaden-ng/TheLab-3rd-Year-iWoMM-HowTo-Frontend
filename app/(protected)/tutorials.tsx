@@ -8,6 +8,7 @@ import {FlatList} from "react-native";
 import {CustomTheme} from "../../constants/Colors";
 import {useVideosAmountLeft} from "../../hooks/usePlayback";
 import PremiumDialog from "../../components/premium/PremiumDialog";
+import {extractYoutubeId, youtubeThumbnailMaker} from "../../utils/youtube"
 
 export default function Tutorials() {
     return (
@@ -26,18 +27,6 @@ function TutorialList() {
     const router = useRouter();
     const {amount} = useVideosAmountLeft();
     const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
-
-    function extractYoutubeId(url: string) {
-        const regExp =
-            /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/)|youtu\.be\/)([^&\n?#]+)/;
-        const match = url.match(regExp);
-        return match ? match[1] : url; // fallback if already ID
-    }
-
-    function youtubeThumbnailMaker(videoId: string) {
-        return `https://img.youtube.com/vi/${videoId}/0.jpg`;
-    }
-
 
     return (
         <ThemedView>
@@ -67,9 +56,8 @@ function TutorialList() {
                 <FlatList
                     data={tutorials}
                     keyExtractor={(item) => item.id}
-                    horizontal
                     contentContainerStyle={styles.listContent}
-
+                    showsVerticalScrollIndicator={false}
                     renderItem={({item}) => {
                         const videoId = item.videoUrl
                             ? extractYoutubeId(item.videoUrl)
@@ -83,7 +71,7 @@ function TutorialList() {
                                     item.videoUrl &&
                                     router.push({
                                         pathname: "/tutorial",
-                                        params: {videoId: extractYoutubeId(item.videoUrl), tutorialId: item.id},
+                                        params: {tutorialId: item.id},
                                     })
                                 }
                             >
@@ -95,7 +83,7 @@ function TutorialList() {
                                 />
 
                                 {videoId && (
-                                    <View style={styles.thumbnailContainer}>
+                                    <View>
                                         <Card.Cover
                                             source={{
                                                 uri: youtubeThumbnailMaker(videoId),
@@ -137,29 +125,24 @@ function TutorialList() {
 
 const styles = StyleSheet.create({
     card: {
-        width: 350,
+        width: "100%",
         height: 240,
-        marginRight: 16,
+        marginBottom: 16,
         borderRadius: 12,
         overflow: "hidden",
         elevation: 3,
     },
     container: {
-        flex: 1,
-        marginTop: 150,        // pushes content down from top
+        marginTop: 30,
+        paddingHorizontal: 16,
     },
     text: {
         fontSize: 30,
         fontWeight: "bold",
-        textAlign: "center",   // centers text
-        marginBottom: 20,
+        marginBottom: 8,
     },
     listContent: {
-        paddingHorizontal: 16,
-        justifyContent: "center", // centers items horizontally
-    },
-    thumbnailContainer: {
-        position: "relative",
+        paddingBottom: 200
     },
     overlay: {
         position: "absolute",

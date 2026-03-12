@@ -25,7 +25,7 @@ export default function CreateTutorial() {
     const [description, setDescription] = useState("");
     const [materials, setMaterials] = useState<Material[]>([]);
     const [video, setVideo] = useState<string | null>(null);
-    const [modalVisible, setModalModalVisible] = useState(false);
+    const [modalVisible, setModalVisible] = useState(false);
     const [thumbnail, setThumbnail] = useState<string | null>(null);
     const [uploadProgress, setUploadProgress] = useState<number | null>(null);
     const { submitTutorial } = useAddTutorial();
@@ -36,7 +36,7 @@ export default function CreateTutorial() {
     };
 
     const handleUploadVideo = () => {
-        setModalModalVisible(true);
+        setModalVisible(true);
     };
 
     const handleSubmit = () => {
@@ -50,7 +50,7 @@ export default function CreateTutorial() {
         <ThemedView>
             <VideoUploadModal
                 visible={modalVisible}
-                onDismiss={() => setModalModalVisible(false)}
+                onDismiss={() => setModalVisible(false)}
                 setVideo={setVideo}
                 setThumbnail={setThumbnail}
                 setUploadProgress={setUploadProgress}

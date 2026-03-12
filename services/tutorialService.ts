@@ -56,3 +56,8 @@ export async function addTutorial(newTutorial: NewTutorialDto) {
     const {data: tutorial} = await api.post<Tutorial>(`/api/tutorials`, newTutorial);
     return tutorial;
 }
+
+export async function getTutorial(tutorialId: string) {
+    const {data: tutorial} = await api.get<Tutorial>(`/api/tutorials/${tutorialId}`);
+    return tutorial;
+}
