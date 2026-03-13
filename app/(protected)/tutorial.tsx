@@ -120,6 +120,7 @@ export function TutorialContent() {
 
     return (
         <ThemedView>
+            {/*TODO SHOW CUSTOM UPLOADED VIDEOS*/}
             <YoutubePlayer
                 ref={playerRef}
                 height={height}
