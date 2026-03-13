@@ -1,17 +1,15 @@
-import {Tutorial, VideoChapters} from "../models/tutorial";
-import {getVideoChapters, searchTutorial} from "../services/tutorialService";
-import {useSuspenseQuery} from "@tanstack/react-query";
+import {SignedUrlDto, Tutorial, VideoChapters, NewTutorialDto} from "../models/tutorial";
+import {getAllTutorialThemes, getSignedUrl, getVideoChapters, searchTutorial, addTutorial, getTutorial} from "../services/tutorialService";
+import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
 
 export function useSearchTutorial(title: string) {
-    const {data: tutorials, isLoading, error} = useSuspenseQuery<Tutorial[]>({
+    const {data: tutorials} = useSuspenseQuery<Tutorial[]>({
         queryKey: ["searchTutorial", title],
         queryFn: () => searchTutorial(title)
     })
 
     return {
-        tutorials: tutorials,
-        isLoading: isLoading,
-        error: error
+        tutorials: tutorials
     };
 }
 
@@ -23,5 +21,54 @@ export function useGetVideoChapters(id: string) {
 
     return {
         videoChapters: videoChapters,
+    };
+}
+
+export function useGetAllTutorialThemes() {
+    const {data: tutorialThemes} = useSuspenseQuery<string[]>({
+        queryKey: ["tutorialThemes"],
+        queryFn: () => getAllTutorialThemes()
+    })
+
+    return {
+        tutorialThemes: tutorialThemes,
+    };
+}
+
+export function useGetSignedUrl(filename: string) {
+    const {data: signedUrl} = useSuspenseQuery<SignedUrlDto>({
+        queryKey: ["signedUrl", filename],
+        queryFn: () => getSignedUrl(filename)
+    })
+
+    return {
+        signedUrl: signedUrl,
+    };
+}
+
+export function useAddTutorial() {
+    const queryClient = useQueryClient()
+    const { mutate, isPending, isError,} = useMutation({
+            mutationFn: (newTutorial: NewTutorialDto) => {
+                return addTutorial(newTutorial)
+            },
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['searchTutorial']}),
+        })
+
+    return {
+        isPending,
+        isError,
+        submitTutorial : mutate,
+    }
+}
+
+export function useGetTutorial(tutorialId: string) {
+    const {data: tutorial} = useSuspenseQuery<Tutorial>({
+        queryKey: ["tutorial", tutorialId],
+        queryFn: () => getTutorial(tutorialId)
+    })
+
+    return {
+        tutorial: tutorial
     };
 }

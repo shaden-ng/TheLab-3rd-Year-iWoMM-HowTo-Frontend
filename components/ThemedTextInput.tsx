@@ -7,12 +7,10 @@ interface ThemedTextInputProps {
     onChangeText: (text: string) => void;
 }
 
-function ThemedTextInput({ label, value, onChangeText }: ThemedTextInputProps) {
+export default function ThemedTextInput({ label, value, onChangeText }: ThemedTextInputProps) {
     const theme = useTheme<CustomTheme>();
 
     return (
         <TextInput style={{width: "90%", marginBottom: 20}} textColor={theme.colors.foreground} mode="outlined" label={label} value={value} onChangeText={onChangeText}/>
     )
 }
-
-export default ThemedTextInput

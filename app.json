@@ -35,8 +35,9 @@
       "package": "be.iwomm.HowTo",
       "permissions": [
         "RECORD_AUDIO",
-      "CAMERA",
-      "READ_EXTERNAL_STORAGE"]
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.ico"
@@ -65,7 +66,9 @@
         {
           "microphonePermission": "Allow HowTo to use the microphone.",
           "speechRecognitionPermission": "Allow HowTo to use speech recognition.",
-          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
         }
       ],
       "expo-web-browser",

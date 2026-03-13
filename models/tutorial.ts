@@ -12,12 +12,26 @@ export type VideoChapters = {
 
 export type Tutorial = {
     id: string,
+    creatorId: string,
     title: string,
     description: string,
     videoUrl: string,
     theme: string,
     materials: Material[],
     isApproved: boolean
+}
+
+export type NewTutorialDto = {
+    title: string,
+    description: string,
+    videoUrl: string,
+    theme: string,
+    materials: Material[],
+}
+
+export type SignedUrlDto = {
+    signedUrl: string
+    publicUrl: string
 }
 
 export function parseTimeString(time: string) {

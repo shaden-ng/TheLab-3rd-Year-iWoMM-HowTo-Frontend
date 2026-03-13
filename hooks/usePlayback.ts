@@ -33,12 +33,12 @@ export function useVideosAmountLeft() {
 }
 
 export function useGetPlaybackStats() {
-    const {data: playbackstats} = useSuspenseQuery<Playbackstats>({
+    const {data: playbackStats} = useSuspenseQuery<Playbackstats>({
         queryKey: ["playbackStats"],
         queryFn: () => getPlaybackStats(),
     })
 
     return {
-        playbackstats
+        playbackStats: playbackStats
     }
 }

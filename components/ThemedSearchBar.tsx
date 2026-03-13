@@ -10,7 +10,7 @@ interface ThemedSearchBarProps {
     onSubmit: () => void;
 }
 
-function ThemedSearchBar({placeholder, onChangeText, onSubmit, value}: ThemedSearchBarProps) {
+export default function ThemedSearchBar({placeholder, onChangeText, onSubmit, value}: ThemedSearchBarProps) {
     const theme = useTheme<CustomTheme>();
 
     return (
@@ -40,5 +40,3 @@ function ThemedSearchBar({placeholder, onChangeText, onSubmit, value}: ThemedSea
 
     )
 }
-
-export default ThemedSearchBar

@@ -1,7 +1,7 @@
-import { IconButton, useTheme } from "react-native-paper";
-import type { CustomTheme } from "../../constants/Colors";
-import { StyleProp, ViewStyle, View, StyleSheet } from "react-native";
-import { BlurView } from "expo-blur";
+import {IconButton, useTheme} from "react-native-paper";
+import type {CustomTheme} from "../../constants/Colors";
+import {StyleProp, ViewStyle, View, StyleSheet} from "react-native";
+import {BlurView} from "expo-blur";
 import {useToggleLike, useIsTutorialLiked} from "../../hooks/useEngagement";
 
 
@@ -14,14 +14,14 @@ interface ThemedVideoMenuProps {
     tutorialId: string;
 }
 
-function ThemedVideoMenu({
-                             isPlaying,
-                             style,
-                             onTogglePlay,
-                             onSeekBy,
-                             onRestart,
-                             tutorialId
-                         }: ThemedVideoMenuProps) {
+export default function ThemedVideoMenu({
+                                            isPlaying,
+                                            style,
+                                            onTogglePlay,
+                                            onSeekBy,
+                                            onRestart,
+                                            tutorialId
+                                        }: ThemedVideoMenuProps) {
     const theme = useTheme<CustomTheme>();
     const {liked} = useIsTutorialLiked(tutorialId)
     const {toggleLike} = useToggleLike()
@@ -38,11 +38,11 @@ function ThemedVideoMenu({
     return (
         <View style={[styles.wrap, style]}>
             {/* shadow (so it feels like a floating card) */}
-            <View style={styles.shadow} />
+            <View style={styles.shadow}/>
 
             {/* glass card */}
-            <BlurView intensity={35} tint="light" style={[styles.glass, { borderColor: border }]}>
-                <View style={[styles.bar, { backgroundColor: glassFill }]}>
+            <BlurView intensity={35} tint="light" style={[styles.glass, {borderColor: border}]}>
+                <View style={[styles.bar, {backgroundColor: glassFill}]}>
                     <IconButton
                         icon="replay"
                         iconColor={iconMuted || mainIcon}
@@ -60,7 +60,7 @@ function ThemedVideoMenu({
                     />
 
                     {/* Center pill for play/pause (prettier) */}
-                    <View style={[styles.centerPill, { borderColor: border }]}>
+                    <View style={[styles.centerPill, {borderColor: border}]}>
                         <BlurView intensity={40} tint="light" style={styles.centerBlur}>
                             <IconButton
                                 icon={isPlaying ? "pause-circle" : "play-circle"}
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
         shadowColor: "#000",
         shadowOpacity: 0.25,
         shadowRadius: 18,
-        shadowOffset: { width: 0, height: 10 },
+        shadowOffset: {width: 0, height: 10},
         elevation: 8,
     },
 
@@ -154,5 +154,3 @@ const styles = StyleSheet.create({
         margin: 0,
     },
 });
-
-export default ThemedVideoMenu;

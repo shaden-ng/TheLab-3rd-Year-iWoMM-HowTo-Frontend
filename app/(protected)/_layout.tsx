@@ -25,13 +25,6 @@ export default function ProtectedLayout() {
             headerStyle: {backgroundColor: theme.colors.backgroundMuted}, // bar color (muted)!!
             headerTintColor: theme.colors.foreground, // back arrow color
         }}>
-            {/*<Stack.Screen*/}
-            {/*    name="index"*/}
-            {/*    options={{*/}
-            {/*        headerShown: false,*/}
-            {/*    }}*/}
-            {/*/>*/}
-
             <Stack.Screen
                 name="tutorial"
                 options={{
@@ -52,8 +45,22 @@ export default function ProtectedLayout() {
                 }}
             />
 
+            <Stack.Screen
+                name="createTutorial"
+                options={{
+                    title: "Terug",
+                }}
+            />
+
+
         </Stack>
-            <FloatingMicButton/>
+            <FloatingMicButton
+            onRestart={() => {}} //TODO HOW DID THIS WORK
+            onSeekBy={() => {}}
+            onPause={() => {}}
+            onPlay={() => {}}
+            onToggle={() => {}}
+            />
         </View>
     );
 }

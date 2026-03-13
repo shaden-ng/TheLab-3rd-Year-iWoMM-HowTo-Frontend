@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { parsePlayerCommand } from "../services/voiceCommands";
+import { parsePlayerCommand } from "../utils/voiceCommands";
 import {
     ExpoSpeechRecognitionModule,
     useSpeechRecognitionEvent,

@@ -6,7 +6,7 @@ interface EngagementBarProps {
     tutorialId: string;
 }
 
-const EngagementBar = ({ tutorialId }: EngagementBarProps) => {
+export default function EngagementBar({tutorialId}: EngagementBarProps){
     const {engagement} = useTutorialEngagement(tutorialId);
 
     return (
@@ -15,5 +15,4 @@ const EngagementBar = ({ tutorialId }: EngagementBarProps) => {
             {/*<Text>👁  views {engagement.views}</Text>*/}
         </View>
     );
-    };
-    export default EngagementBar
+}
