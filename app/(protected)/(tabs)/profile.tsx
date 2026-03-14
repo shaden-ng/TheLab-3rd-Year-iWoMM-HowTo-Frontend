@@ -12,7 +12,7 @@ import {AuthContext} from "../../../utils/authContext";
 import {keycloakService} from "../../../services/keycloak/keycloak";
 import ThemedView from "../../../components/glass/ThemedView";
 import {SafeAreaView} from "react-native-safe-area-context";
-import PremiumCard from "../../../components/premium/GoToPremiumCard";
+import PremiumCard from "../../../components/premium/PremiumCard";
 import {useGetUser} from "../../../hooks/useUser";
 import {useGetPlaybackStats} from "../../../hooks/usePlayback";
 import {useVideosAmountLeft} from "../../../hooks/usePlayback";
@@ -139,9 +139,7 @@ export function ProfileContent() {
 
 
                     {!user.isPremium && (
-                        <PremiumCard
-                            onUpgrade={() => console.log("premium activated")}
-                        />
+                        <PremiumCard/>
                     )}
 
                     <View style={{height: 30}}/>

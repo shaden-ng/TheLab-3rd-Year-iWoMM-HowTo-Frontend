@@ -1,13 +1,18 @@
-import { View, StyleSheet } from "react-native";
-import {Text, Button, useTheme} from "react-native-paper";
-import {CustomTheme} from "../../constants/Colors";
+import { View, StyleSheet} from "react-native";
+import {Text, Button, Portal, Modal} from "react-native-paper";
+import PremiumPage from "../../app/(protected)/premiumPage"
+import { useState } from "react";
+import { useRouter } from "expo-router";
 
-const theme = useTheme<CustomTheme>();
-type Props = {
-    onUpgrade: () => void;
-};
+export default function PremiumCard() {
+    const router = useRouter();
 
-export default function PremiumCard({ onUpgrade }: Props) {
+    const handleUpgrade = () => {
+        router.push({
+            pathname: "/premiumPage"
+        })
+    }
+
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Ga Premium</Text>
@@ -19,7 +24,7 @@ export default function PremiumCard({ onUpgrade }: Props) {
             <Button
                 mode="contained"
                 style={styles.button}
-                onPress={onUpgrade}
+                onPress={handleUpgrade}
             >
                 Ga Premium
             </Button>
@@ -31,7 +36,6 @@ const styles = StyleSheet.create({
     container: {
         padding: 20,
         borderRadius: 16,
-        backgroundColor: theme.colors.primaryForeground,
     },
     title: {
         fontSize: 18,
