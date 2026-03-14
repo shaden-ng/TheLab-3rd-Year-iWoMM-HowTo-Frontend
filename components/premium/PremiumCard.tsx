@@ -1,7 +1,5 @@
 import { View, StyleSheet} from "react-native";
-import {Text, Button, Portal, Modal} from "react-native-paper";
-import PremiumPage from "../../app/(protected)/premiumPage"
-import { useState } from "react";
+import {Text, Button} from "react-native-paper";
 import { useRouter } from "expo-router";
 
 export default function PremiumCard() {

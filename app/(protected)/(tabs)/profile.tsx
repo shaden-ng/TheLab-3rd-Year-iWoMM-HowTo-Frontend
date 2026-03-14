@@ -71,7 +71,6 @@ export function ProfileContent() {
         <ThemedView>
             <SafeAreaView style={{flex: 1}}>
                 <ScrollView contentContainerStyle={styles.container}>
-
                     <View style={styles.header}>
                         <Pressable onPress={handleChangePhoto} hitSlop={10}>
                             <Image
@@ -100,18 +99,29 @@ export function ProfileContent() {
                             </Text>
                         )}
 
-                        <Button
-                            mode="outlined"
-                            style={{marginTop: 10}}
-                            onPress={async () => {
-                                if (isEditing) {
-                                    await updateProfile({username});
-                                }
-                                setIsEditing(!isEditing);
-                            }}
-                        >
-                            {isEditing ? "Opslaan" : "Profiel Bewerken"}
-                        </Button>
+                        <View style={styles.buttonRow}>
+                            <Button
+                                mode="outlined"
+                                style={[styles.headerButton, {flex: 1, marginRight: 5}]}
+                                textColor={theme.colors.foregroundSecondary}
+                                onPress={async () => {
+                                    if (isEditing) {
+                                        await updateProfile({username});
+                                    }
+                                    setIsEditing(!isEditing);
+                                }}
+                            >
+                                {isEditing ? "Opslaan" : "Profiel Bewerken"}
+                            </Button>
+                            <Button
+                                mode="contained-tonal"
+                                style={[styles.headerButton, {flex: 1, marginLeft: 5, backgroundColor: theme.colors.error}]}
+                                onPress={handleLogout}
+                                textColor={theme.colors.foreground}
+                            >
+                                Afmelden
+                            </Button>
+                        </View>
                     </View>
 
                     <Divider style={{marginVertical: 20}}/>
@@ -147,11 +157,12 @@ export function ProfileContent() {
                     <Button
                         mode="outlined"
                         onPress={handleLogout}
-                        textColor={theme.colors.error}
+                        buttonColor={theme.colors.warning}
+                        textColor={theme.colors.foreground}
+                        style={{marginVertical: 10, marginHorizontal: 20}}
                     >
-                        Afmelden
+                        Wordt Creator
                     </Button>
-
                 </ScrollView>
             </SafeAreaView>
         </ThemedView>
@@ -175,12 +186,6 @@ const styles = StyleSheet.create({
     header: {
         alignItems: "center",
     },
-    // avatar: {
-    //     width: 140,
-    //     height: 140,
-    //     borderRadius: 70,
-    //     marginBottom: 12,
-    // },
     name: {
         fontSize: 22,
         fontWeight: "700",
@@ -224,5 +229,14 @@ const styles = StyleSheet.create({
         height: 140,
         borderRadius: 70,
         marginBottom: 12,
-    }
+    },
+    buttonRow: {
+        flexDirection: "row",
+        marginTop: 10,
+        width: "100%",
+    },
+    headerButton: {
+        borderRadius: 10,
+        height: 40,
+    },
 });

@@ -92,15 +92,6 @@ export default function PremiumPage() {
                     >
                         Abonneer Nu
                     </Button>
-
-                    {/*<Button*/}
-                    {/*    mode="outlined"*/}
-                    {/*    style={styles.button}*/}
-                    {/*    contentStyle={styles.buttonContent}*/}
-                    {/*    labelStyle={{fontWeight: "bold", color: theme.colors.primary}}*/}
-                    {/*>*/}
-                    {/*    Wordt Creator*/}
-                    {/*</Button>*/}
                 </View>
             </View>
         </ThemedView>
