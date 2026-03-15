@@ -1,4 +1,4 @@
-import { Modal, Button, Text, TextInput, useTheme, Portal } from 'react-native-paper';
+import { Modal, Button, Text, TextInput, useTheme, Portal, Icon } from 'react-native-paper';
 import { Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as VideoThumbnails from 'expo-video-thumbnails';
@@ -80,13 +80,13 @@ export default function VideoUploadModal({ visible, onDismiss, setVideo, setThum
             >
                 {!youtubeMode ? (
                     <>
-                        <Text variant="titleLarge" style={{ marginBottom: 24, color: theme.colors.primary, textAlign: "center" }}>Kies videobron</Text>
+                        <Text variant="titleLarge" style={{ marginBottom: 24, color: theme.colors.secondaryForeground, textAlign: "center" }}>Selecteer videobron</Text>
                         <Button mode="contained" icon="youtube" style={{ marginBottom: 10 }} onPress={() => setYoutubeMode(true)}>YouTube Video</Button>
-                        <Button mode="outlined" icon="upload" onPress={pickVideo}>Upload van apparaat</Button>
+                        <Button mode="outlined" icon="upload" textColor={theme.colors.secondaryForeground} onPress={pickVideo}>Upload via apparaat</Button>
                     </>
                 ) : (
                     <>
-                        <Text variant="titleLarge" style={{ marginBottom: 24, color: theme.colors.primary }}>YouTube URL:</Text>
+                        <Text variant="titleLarge" style={{ marginBottom: 24, color: theme.colors.secondaryForeground }}>YouTube URL:</Text>
                         <TextInput placeholder="https://youtube.com/..." mode="outlined" value={youtubeUrl} onChangeText={setYoutubeUrl} style={{ marginBottom: 16 }}/>
                         <Button mode="contained" onPress={() => {
                             const thumbnail = getYoutubeThumbnail(youtubeUrl);
@@ -98,7 +98,7 @@ export default function VideoUploadModal({ visible, onDismiss, setVideo, setThum
                             onDismiss();
                             setYoutubeMode(false);
                         }}>Bevestigen</Button>
-                        <Button mode="text" onPress={() => setYoutubeMode(false)}>Terug</Button>
+                        <Button mode="text" textColor={theme.colors.secondaryForeground} onPress={() => setYoutubeMode(false)}>Terug</Button>
                     </>
                 )}
             </Modal>

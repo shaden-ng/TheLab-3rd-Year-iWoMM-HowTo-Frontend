@@ -1,12 +1,11 @@
 import {
     View,
     StyleSheet,
-    Alert,
     ActivityIndicator,
     Image,
     ScrollView, Pressable
 } from "react-native";
-import {Button, Text, useTheme, Divider, Icon, TextInput} from "react-native-paper";
+import {Button, Text, useTheme, Divider, Icon, TextInput, FAB} from "react-native-paper";
 import {Suspense, useContext, useState} from "react";
 import {AuthContext} from "../../../utils/authContext";
 import {keycloakService} from "../../../services/keycloak/keycloak";
@@ -19,6 +18,7 @@ import {useVideosAmountLeft} from "../../../hooks/usePlayback";
 import {CustomTheme} from "../../../constants/Colors";
 import {useUpdateProfile} from "../../../hooks/useUpdateProfile";
 import {chooseProfilePicture} from "../../../services/imageService";
+import {useRouter} from "expo-router";
 
 
 export default function Profile() {
@@ -42,6 +42,7 @@ export function ProfileContent() {
     const {amount} = useVideosAmountLeft();
     const [isEditing, setIsEditing] = useState(false);
     const [username, setUsername] = useState(user.username);
+    const router = useRouter();
 
     const handleChangePhoto = async () => {
         const uri = await chooseProfilePicture();
@@ -55,22 +56,30 @@ export function ProfileContent() {
     };
 
     const handleLogout = async () => {
-        try {
-            const storedTokens = await keycloakService.getStoredTokens();
-            await keycloakService.logout(
-                storedTokens?.refreshToken,
-                storedTokens?.idToken
-            );
-            authContext.logOut();
-        } catch {
-            Alert.alert("Error", "Logout failed.");
-        }
+        const storedTokens = await keycloakService.getStoredTokens();
+        await keycloakService.logout(
+            storedTokens?.refreshToken,
+            storedTokens?.idToken
+        );
+        authContext.logOut();
+    };
+
+    const handleAddTutorial = () => {
+        router.push({
+            pathname: "/createTutorial",
+        })
     };
 
     return (
         <ThemedView>
             <SafeAreaView style={{flex: 1}}>
                 <ScrollView contentContainerStyle={styles.container}>
+                    <FAB
+                        icon={"movie-open-plus"}
+                        color={theme.colors.foreground}
+                        style={[styles.fab, {backgroundColor: theme.colors.warning}]}
+                        onPress={handleAddTutorial}
+                    />
                     <View style={styles.header}>
                         <Pressable onPress={handleChangePhoto} hitSlop={10}>
                             <Image
@@ -115,7 +124,11 @@ export function ProfileContent() {
                             </Button>
                             <Button
                                 mode="contained-tonal"
-                                style={[styles.headerButton, {flex: 1, marginLeft: 5, backgroundColor: theme.colors.error}]}
+                                style={[styles.headerButton, {
+                                    flex: 1,
+                                    marginLeft: 5,
+                                    backgroundColor: theme.colors.error
+                                }]}
                                 onPress={handleLogout}
                                 textColor={theme.colors.foreground}
                             >
@@ -238,5 +251,12 @@ const styles = StyleSheet.create({
     headerButton: {
         borderRadius: 10,
         height: 40,
+    },
+    fab: {
+        position: 'absolute',
+        marginRight: 16,
+        right: 0,
+        top: 0,
+        borderRadius: 40
     },
 });

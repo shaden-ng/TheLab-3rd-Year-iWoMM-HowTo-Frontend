@@ -58,37 +58,42 @@ function TutorialList() {
                     keyExtractor={(item) => item.id}
                     contentContainerStyle={styles.listContent}
                     showsVerticalScrollIndicator={false}
-                    renderItem={({item}) => {
+                    renderItem={({ item }) => {
                         const videoId = item.videoUrl
                             ? extractYoutubeId(item.videoUrl)
                             : null;
 
                         return (
                             <Card
-                                style={[styles.card, {backgroundColor: theme.colors.card, borderColor: theme.colors.border, borderWidth: 1}]}
-                                mode="contained"
+                                style={[
+                                    styles.card,
+                                    {
+                                        backgroundColor: theme.colors.card,
+                                        borderColor: theme.colors.border,
+                                    },
+                                ]}
+                                mode="elevated"
                                 onPress={() =>
                                     item.videoUrl &&
                                     router.push({
                                         pathname: "/tutorial",
-                                        params: {tutorialId: item.id},
+                                        params: { tutorialId: item.id },
                                     })
                                 }
                             >
-                                <Card.Title titleVariant={"titleMedium"} title={item.title}
-                                            titleStyle={{
-                                                fontWeight: "bold",
-                                                color: theme.colors.black
-                                            }}
-                                />
-
                                 {videoId && (
-                                    <View>
+                                    <View style={styles.thumbnailContainer}>
                                         <Card.Cover
+                                            style={styles.thumbnail}
                                             source={{
                                                 uri: youtubeThumbnailMaker(videoId),
                                             }}
                                         />
+                                        <View style={styles.chip}>
+                                            <Chip icon="hammer-screwdriver" compact style={{backgroundColor: theme.colors.backgroundSecondary}}>
+                                                {item.materials.length}
+                                            </Chip>
+                                        </View>
 
                                         <View style={styles.overlay}>
                                             <IconButton
@@ -97,44 +102,55 @@ function TutorialList() {
                                                 iconColor="white"
                                             />
                                         </View>
+
+                                        <View style={styles.titleOverlay}>
+                                            <Text
+                                                variant="titleMedium"
+                                                style={styles.thumbnailTitle}
+                                                numberOfLines={2}
+                                            >
+                                                {item.title}
+                                            </Text>
+                                        </View>
                                     </View>
                                 )}
-
-
-                                <Card.Content>
-                                    <Text>
-                                        {item.description}
-                                    </Text>
-                                    <Text>Materials: {item.materials.length}</Text>
-                                    <Text>
-                                        Approved: {item.isApproved ? "Yes" : "No"}
-                                    </Text>
-                                </Card.Content>
                             </Card>
                         );
                     }}
                 />
             </View>
-            <Button  style={styles.tempButton} onPress={() => {router.push({pathname: "/createTutorial"})}}>
-                Add Tutorial
-            </Button>
             <PremiumDialog visible={premiumDialogVisible} setVisible={setPremiumDialogVisible} />
         </ThemedView>
     );
 }
 
 const styles = StyleSheet.create({
+    container: {
+        marginTop: 15,
+        paddingHorizontal: 16,
+    },
     card: {
         width: "100%",
-        height: 240,
-        marginBottom: 16,
-        borderRadius: 12,
+        marginBottom: 18,
+        borderRadius: 18,
         overflow: "hidden",
-        elevation: 3,
+        elevation: 4,
     },
-    container: {
-        marginTop: 30,
-        paddingHorizontal: 16,
+    thumbnailContainer: {
+        position: "relative",
+    },
+    thumbnailTitle: {
+        color: "white",
+        fontWeight: "700",
+    },
+    content: {
+        paddingTop: 10,
+    },
+    chip: {
+        position: "absolute",
+        bottom: 10,
+        left: 10,
+        zIndex: 10,
     },
     text: {
         fontSize: 30,
@@ -143,6 +159,14 @@ const styles = StyleSheet.create({
     },
     listContent: {
         paddingBottom: 200
+    },
+    titleOverlay: {
+        position: "absolute",
+        borderBottomStartRadius: 20,
+        right: 0,
+        paddingVertical: 10,
+        paddingHorizontal: 20,
+        backgroundColor: "rgba(0,0,0,0.70)",
     },
     overlay: {
         position: "absolute",
@@ -159,9 +183,11 @@ const styles = StyleSheet.create({
         right: 0,
         paddingVertical: 5,
         borderRadius: 0,
-        borderBottomStartRadius: 40
+        borderBottomStartRadius: 40,
+        zIndex: 100,
+        elevation: 10,
     },
-    tempButton: {
-        position: "absolute",
+    thumbnail: {
+        height: 270,
     }
 });

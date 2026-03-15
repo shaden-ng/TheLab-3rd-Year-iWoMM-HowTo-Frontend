@@ -46,7 +46,7 @@ export default function PremiumDialog({visible, setVisible, extraMessage}: Premi
                 <Divider bold style={{borderWidth: 1, borderColor: theme.colors.border}}/>
                 <Dialog.Content style={{marginTop: 40, paddingHorizontal: 40}}>
                     {extraMessage && (
-                        <Text variant="titleMedium" style={{color: theme.colors.black, marginBottom: 50}}>
+                        <Text variant="titleMedium" style={{color: theme.colors.foregroundSecondary, marginBottom: 50, textAlign: "center"}}>
                             {extraMessage}
                         </Text>
                     )}
