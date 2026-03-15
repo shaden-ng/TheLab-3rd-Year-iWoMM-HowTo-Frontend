@@ -194,6 +194,10 @@ const styles = StyleSheet.create({
         color: "gold",
         fontWeight: "600",
     },
+    statsRow: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+    },
     upgradeTitle: {
         fontSize: 18,
         fontWeight: "700",

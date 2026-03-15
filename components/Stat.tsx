@@ -25,10 +25,6 @@ export default function Stat({label, value, isInfinity}: StatProps) {
 }
 
 const styles = StyleSheet.create({
-    statsRow: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-    },
     stat: {
         alignItems: "center",
         flex: 1,
