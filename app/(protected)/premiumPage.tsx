@@ -14,7 +14,12 @@ export default function PremiumPage() {
 
     return (
         <ThemedView style={styles.container}>
-            <View style={{backgroundColor: theme.colors.backgroundMuted, paddingHorizontal: 20, borderRadius: 20, paddingVertical: 50}}>
+            <View style={{
+                backgroundColor: theme.colors.backgroundMuted,
+                paddingHorizontal: 20,
+                borderRadius: 20,
+                paddingVertical: 50
+            }}>
                 <Text variant={"displaySmall"} style={{color: theme.colors.primary}}>Upgrade naar Premium</Text>
 
                 <View style={styles.cardContainer}>
@@ -87,10 +92,11 @@ export default function PremiumPage() {
                         mode="contained"
                         style={[styles.button, {backgroundColor: theme.colors.primary}]}
                         contentStyle={styles.buttonContent}
-                        labelStyle={{fontWeight: "bold", color: theme.colors.foreground}}
                         disabled={!selectedPlan} // Disable until a plan is selected
                     >
-                        Abonneer Nu
+                        <Text variant={"titleMedium"} style={{fontWeight: "bold", color: theme.colors.foreground}}>
+                            Abonneer Nu
+                        </Text>
                     </Button>
                 </View>
             </View>
@@ -132,6 +138,6 @@ const styles = StyleSheet.create({
         marginVertical: 5,
     },
     buttonContent: {
-        height: 50,
+        height: 60,
     },
 });

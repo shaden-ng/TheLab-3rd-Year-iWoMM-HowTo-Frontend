@@ -1,4 +1,4 @@
-import { Modal, Button, Text, TextInput, useTheme, Portal, Icon } from 'react-native-paper';
+import { Modal, Button, Text, TextInput, useTheme, Portal } from 'react-native-paper';
 import { Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as VideoThumbnails from 'expo-video-thumbnails';

@@ -169,12 +169,12 @@ export function ProfileContent() {
 
                     <Button
                         mode="outlined"
-                        onPress={handleLogout}
+                        onPress={() => {}}
                         buttonColor={theme.colors.warning}
                         textColor={theme.colors.foreground}
                         style={{marginVertical: 10, marginHorizontal: 20}}
                     >
-                        Wordt Creator
+                        Word Creator
                     </Button>
                 </ScrollView>
             </SafeAreaView>
