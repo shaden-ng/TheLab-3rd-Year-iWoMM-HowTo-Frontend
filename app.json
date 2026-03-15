@@ -31,7 +31,6 @@
         "backgroundColor": "#2b4069"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false,
       "package": "be.iwomm.HowTo",
       "permissions": [
         "RECORD_AUDIO",

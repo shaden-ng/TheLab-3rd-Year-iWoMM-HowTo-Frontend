@@ -19,7 +19,7 @@ import {CustomTheme} from "../../../constants/Colors";
 import {useUpdateProfile} from "../../../hooks/useUpdateProfile";
 import {chooseProfilePicture} from "../../../services/imageService";
 import {useRouter} from "expo-router";
-
+import Stat from "../../../components/Stat"
 
 export default function Profile() {
     return (
@@ -143,17 +143,8 @@ export function ProfileContent() {
                         <Stat label="Bekeken" value={String(playbackStats.uniqueTutorials ?? 0)}/>
                         <Stat
                             label="Restered"
-                            value={String(
-                                amount === -1 ? (
-                                    <Icon
-                                        source="infinity"
-                                        size={28}
-                                        color={theme.colors.foregroundSecondary}
-                                    />
-                                ) : (
-                                    amount
-                                ))
-                            }
+                            value={String(amount)}
+                            isInfinity={amount === -1}
                         />
                         <Stat label="Likes" value={String(playbackStats.likes ?? 0)}/>
                     </View>
@@ -183,15 +174,6 @@ export function ProfileContent() {
     );
 }
 
-function Stat({label, value}: { label: string; value: string }) {
-    return (
-        <View style={styles.stat}>
-            <Text style={styles.statValue}>{value}</Text>
-            <Text style={styles.statLabel}>{label}</Text>
-        </View>
-    );
-}
-
 const styles = StyleSheet.create({
     container: {
         padding: 20,
@@ -212,23 +194,6 @@ const styles = StyleSheet.create({
         color: "gold",
         fontWeight: "600",
     },
-    statsRow: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-    },
-    stat: {
-        alignItems: "center",
-        flex: 1,
-    },
-    statValue: {
-        fontSize: 18,
-        fontWeight: "700",
-    },
-    statLabel: {
-        opacity: 0.6,
-        marginTop: 4,
-    },
-
     upgradeTitle: {
         fontSize: 18,
         fontWeight: "700",

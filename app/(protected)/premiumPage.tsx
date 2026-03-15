@@ -3,13 +3,19 @@ import {Text, Card, Chip, useTheme, List, Button} from "react-native-paper"
 import ThemedView from "../../components/glass/ThemedView";
 import {CustomTheme} from "../../constants/Colors";
 import {useState} from "react";
+import { useSendPremiumRequest } from "../../hooks/useUser";
 
 export default function PremiumPage() {
     const theme = useTheme<CustomTheme>();
     const [selectedPlan, setSelectedPlan] = useState<"monthly" | "yearly" | null>(null);
+    const { mutate } = useSendPremiumRequest();
 
     const handleSelectPlan = (plan: "monthly" | "yearly") => {
         setSelectedPlan(plan);
+    };
+
+    const handlePremiumRequest = () => {
+        mutate();
     };
 
     return (
@@ -93,6 +99,7 @@ export default function PremiumPage() {
                         style={[styles.button, {backgroundColor: theme.colors.primary}]}
                         contentStyle={styles.buttonContent}
                         disabled={!selectedPlan} // Disable until a plan is selected
+                        onPress={handlePremiumRequest}
                     >
                         <Text variant={"titleMedium"} style={{fontWeight: "bold", color: theme.colors.foreground}}>
                             Abonneer Nu
