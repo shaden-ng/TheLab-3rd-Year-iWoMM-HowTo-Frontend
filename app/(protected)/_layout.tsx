@@ -52,6 +52,14 @@ export default function ProtectedLayout() {
                 }}
             />
 
+            <Stack.Screen
+                name="premiumPage"
+                options={{
+                    headerTitle: "",
+                    headerBackVisible: true,
+                }}
+            />
+
 
         </Stack>
             <FloatingMicButton

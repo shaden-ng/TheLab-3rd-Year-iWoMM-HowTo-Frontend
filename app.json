@@ -21,7 +21,7 @@
         "ITSAppUsesNonExemptEncryption": false,
         "NSMicrophoneUsageDescription": "This app needs access to the microphone for voice control.",
         "NSSpeechRecognitionUsageDescription": "This app needs speech recognition to convert voice to text.",
-        "NSCameraUsageDescription": "HowTo heefft toegang nodig tot je gallerij om een profielfoto te kiezen",
+        "NSCameraUsageDescription": "HowTo heeft toegang nodig tot je gallerij om een profielfoto te kiezen",
         "NSPhotoLibraryUsageDescription": "HowTo heeft toegang nodig tot je foto's."
       }
     },
@@ -31,7 +31,6 @@
         "backgroundColor": "#2b4069"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false,
       "package": "be.iwomm.HowTo",
       "permissions": [
         "RECORD_AUDIO",

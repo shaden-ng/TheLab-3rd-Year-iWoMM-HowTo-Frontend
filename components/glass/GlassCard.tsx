@@ -7,24 +7,24 @@ type Props = {
     style?: StyleProp<ViewStyle>;
 };
 
-export default function GlassCard({ children, style }: Props) {
+export default function GlassCard({children, style}: Props) {
     const border = "rgba(255,255,255,0.22)";
     const fill = "rgba(255,255,255,0.12)";
 
     return (
-    <View style={[styles.wrap, style]}>
-        <View pointerEvents="none" style={styles.shadow} />
-        <BlurView intensity={99} tint="light" style={[styles.glass, { borderColor: border }]}>
-            <View style={[styles.inner, { backgroundColor: fill }]}>
-                <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
-                    <View style={styles.neutralize} />
-                    <View style={styles.bottomShade} />
-                </View>
+        <View style={[styles.wrap, style]}>
+            <View pointerEvents="none" style={styles.shadow}/>
+            <BlurView intensity={99} tint="light" style={[styles.glass, {borderColor: border}]}>
+                <View style={[styles.inner, {backgroundColor: fill}]}>
+                    <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
+                        <View style={styles.neutralize}/>
+                        <View style={styles.bottomShade}/>
+                    </View>
 
-                {children}
-            </View>
-        </BlurView>
-    </View>
+                    {children}
+                </View>
+            </BlurView>
+        </View>
     );
 }
 
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
         shadowColor: "#000",
         shadowOpacity: 0.25,
         shadowRadius: 18,
-        shadowOffset: { width: 0, height: 10 },
+        shadowOffset: {width: 0, height: 10},
         elevation: 8,
     },
 
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
-        height: 220,
+        height: "100%",
         backgroundColor: "rgba(0,0,0,0.12)",
     },
 });

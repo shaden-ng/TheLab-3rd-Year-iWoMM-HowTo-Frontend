@@ -93,16 +93,20 @@ export default function CreateTutorial() {
 
                     <TextInput
                         placeholder="Titel"
+                        placeholderTextColor={theme.colors.black}
                         mode="outlined"
                         value={title}
                         onChangeText={setTitle}
+                        textColor={theme.colors.black}
                         style={[styles.input, {borderColor: theme.colors.border, backgroundColor: theme.colors.card}]}
                     />
 
                     <TextInput
                         placeholder="Beschrijving"
+                        placeholderTextColor={theme.colors.black}
                         mode={"outlined"}
                         value={description}
+                        textColor={theme.colors.black}
                         onChangeText={setDescription}
                         multiline
                         style={[styles.input, {
@@ -118,13 +122,13 @@ export default function CreateTutorial() {
                         backgroundColor: theme.colors.card
                     }]}>
                         <Text variant="headlineMedium"
-                              style={{marginVertical: 12, color: theme.colors.primary}}>Thema</Text>
+                              style={{marginVertical: 12, color: theme.colors.border}}>Thema</Text>
                         <RadioButton.Group onValueChange={setChecked} value={checked}>
                             <View style={styles.radioContainer}>
                                 {tutorialThemes?.map((themeValue: string) => (
                                     <View key={themeValue} style={styles.radioItem}>
-                                        <RadioButton value={themeValue}/>
-                                        <Text>{themeValue.charAt(0).toUpperCase() + themeValue.slice(1).toLowerCase()}</Text>
+                                        <RadioButton value={themeValue} uncheckedColor={theme.colors.border}/>
+                                        <Text style={{color: theme.colors.black}}>{themeValue.charAt(0).toUpperCase() + themeValue.slice(1).toLowerCase()}</Text>
                                     </View>
                                 ))}
                             </View>
@@ -140,7 +144,7 @@ export default function CreateTutorial() {
                                   backgroundColor: theme.colors.card
                               }]}>
                             <Text variant={"headlineMedium"}
-                                  style={[styles.header, {color: theme.colors.primary}]}>Materiaal {index + 1}</Text>
+                                  style={[styles.header, {color: theme.colors.border}]}>Materiaal {index + 1}</Text>
                             <View style={styles.row}>
                                 <TextInput
                                     placeholder="Product"

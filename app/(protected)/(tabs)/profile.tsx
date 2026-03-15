@@ -1,25 +1,26 @@
 import {
     View,
     StyleSheet,
-    Alert,
     ActivityIndicator,
     Image,
     ScrollView, Pressable
 } from "react-native";
-import {Button, Text, useTheme, Divider, Icon, TextInput} from "react-native-paper";
+import {Button, Text, useTheme, Divider, TextInput, FAB, Card} from "react-native-paper";
 import {Suspense, useContext, useState} from "react";
 import {AuthContext} from "../../../utils/authContext";
 import {keycloakService} from "../../../services/keycloak/keycloak";
 import ThemedView from "../../../components/glass/ThemedView";
 import {SafeAreaView} from "react-native-safe-area-context";
-import PremiumCard from "../../../components/premium/GoToPremiumCard";
-import {useGetUser} from "../../../hooks/useUser";
+import PremiumCard from "../../../components/premium/PremiumCard";
+import {useGetUser, useSendCreatorRequest} from "../../../hooks/useUser";
 import {useGetPlaybackStats} from "../../../hooks/usePlayback";
 import {useVideosAmountLeft} from "../../../hooks/usePlayback";
 import {CustomTheme} from "../../../constants/Colors";
 import {useUpdateProfile} from "../../../hooks/useUpdateProfile";
 import {chooseProfilePicture} from "../../../services/imageService";
-
+import {useRouter} from "expo-router";
+import Stat from "../../../components/Stat"
+import ConfirmedDialog from "../../../components/premium/ConfirmedDialog";
 
 export default function Profile() {
     return (
@@ -42,6 +43,9 @@ export function ProfileContent() {
     const {amount} = useVideosAmountLeft();
     const [isEditing, setIsEditing] = useState(false);
     const [username, setUsername] = useState(user.username);
+    const router = useRouter();
+    const [confirmedDialogVisible, setConfirmedDialogVisible]= useState(false);
+    const { mutate } = useSendCreatorRequest();
 
     const handleChangePhoto = async () => {
         const uri = await chooseProfilePicture();
@@ -55,22 +59,37 @@ export function ProfileContent() {
     };
 
     const handleLogout = async () => {
-        try {
-            const storedTokens = await keycloakService.getStoredTokens();
-            await keycloakService.logout(
-                storedTokens?.refreshToken,
-                storedTokens?.idToken
-            );
-            authContext.logOut();
-        } catch {
-            Alert.alert("Error", "Logout failed.");
-        }
+        const storedTokens = await keycloakService.getStoredTokens();
+        await keycloakService.logout(
+            storedTokens?.refreshToken,
+            storedTokens?.idToken
+        );
+        authContext.logOut();
+    };
+
+    const handleAddTutorial = () => {
+        router.push({
+            pathname: "/createTutorial",
+        })
+    };
+
+    const handleWordCreator = () => {
+        mutate();
+        setConfirmedDialogVisible(true)
     };
 
     return (
         <ThemedView>
             <SafeAreaView style={{flex: 1}}>
                 <ScrollView contentContainerStyle={styles.container}>
+                    {user.isCreator && (
+                        <FAB
+                            icon={"movie-open-plus"}
+                            color={theme.colors.foreground}
+                            style={[styles.fab, {backgroundColor: theme.colors.warning}]}
+                            onPress={handleAddTutorial}
+                        />
+                    )}
 
                     <View style={styles.header}>
                         <Pressable onPress={handleChangePhoto} hitSlop={10}>
@@ -100,18 +119,33 @@ export function ProfileContent() {
                             </Text>
                         )}
 
-                        <Button
-                            mode="outlined"
-                            style={{marginTop: 10}}
-                            onPress={async () => {
-                                if (isEditing) {
-                                    await updateProfile({username});
-                                }
-                                setIsEditing(!isEditing);
-                            }}
-                        >
-                            {isEditing ? "Opslaan" : "Profiel Bewerken"}
-                        </Button>
+                        <View style={styles.buttonRow}>
+                            <Button
+                                mode="outlined"
+                                style={[styles.headerButton, {flex: 1, marginRight: 5}]}
+                                textColor={theme.colors.foregroundSecondary}
+                                onPress={async () => {
+                                    if (isEditing) {
+                                        await updateProfile({username});
+                                    }
+                                    setIsEditing(!isEditing);
+                                }}
+                            >
+                                {isEditing ? "Opslaan" : "Profiel Bewerken"}
+                            </Button>
+                            <Button
+                                mode="contained-tonal"
+                                style={[styles.headerButton, {
+                                    flex: 1,
+                                    marginLeft: 5,
+                                    backgroundColor: theme.colors.error
+                                }]}
+                                onPress={handleLogout}
+                                textColor={theme.colors.foreground}
+                            >
+                                Afmelden
+                            </Button>
+                        </View>
                     </View>
 
                     <Divider style={{marginVertical: 20}}/>
@@ -120,17 +154,8 @@ export function ProfileContent() {
                         <Stat label="Bekeken" value={String(playbackStats.uniqueTutorials ?? 0)}/>
                         <Stat
                             label="Restered"
-                            value={String(
-                                amount === -1 ? (
-                                    <Icon
-                                        source="infinity"
-                                        size={28}
-                                        color={theme.colors.foregroundSecondary}
-                                    />
-                                ) : (
-                                    amount
-                                ))
-                            }
+                            value={String(amount)}
+                            isInfinity={amount === -1}
                         />
                         <Stat label="Likes" value={String(playbackStats.likes ?? 0)}/>
                     </View>
@@ -138,35 +163,47 @@ export function ProfileContent() {
                     <Divider style={{marginVertical: 20}}/>
 
 
-                    {!user.isPremium && (
-                        <PremiumCard
-                            onUpgrade={() => console.log("premium activated")}
-                        />
+                    {!user.isPremium && !user.isCreator && (
+                        <PremiumCard/>
                     )}
 
-                    <View style={{height: 30}}/>
-
-                    <Button
-                        mode="outlined"
-                        onPress={handleLogout}
-                        textColor={theme.colors.error}
-                    >
-                        Afmelden
-                    </Button>
-
+                    {!user.isCreator && (
+                        <Card
+                            style={[styles.creatorCard, {backgroundColor: theme.colors.backgroundSecondary}]}
+                            mode="elevated"
+                        >
+                            <Card.Content style={styles.creatorCardContent}>
+                                <Text variant={"headlineMedium"} style={[styles.creatorTitle, {color: theme.colors.foreground}]}>
+                                    Word Creator 🎬
+                                </Text>
+                                <Text variant={"bodyLarge"} style={[styles.creatorDescription, {color: theme.colors.foregroundSecondary}]}>
+                                    Sluit je aan bij onze creator community!{"\n"}
+                                    Maak je eigen tutorials, help en inspireer anderen...{"\n"}{"\n"}
+                                    Bereik duizenden gebruikers met je content.{"\n"}
+                                    Laat zien wat je kan en maak het verschil!{"\n"}{"\n"}
+                                    Bovendien kan je van een {""}
+                                    <Text variant={"titleMedium"} style={[styles.highlight, {color: theme.colors.warning}]}>
+                                        GRATIS
+                                    </Text>
+                                    {""} premium abonnement genieten!
+                                </Text>
+                                <Button
+                                    mode="contained"
+                                    onPress={handleWordCreator}
+                                    buttonColor={theme.colors.warning}
+                                    textColor={theme.colors.foreground}
+                                    style={styles.creatorButton}
+                                >
+                                    Aanvragen
+                                </Button>
+                            </Card.Content>
+                        </Card>
+                    )}
                 </ScrollView>
             </SafeAreaView>
+            <ConfirmedDialog onDismiss={() => setConfirmedDialogVisible(false)} visible={confirmedDialogVisible} title={"Aanvraag Verstuurd! 🎉"} extraMessage={"Bedankt voor je aanvraag! We hebben alles goed ontvangen en nemen dit zo snel mogelijk onder de loep."} message={"Bedenk al in de tussen tijd waarover jij een HowTo video wil maken 😜"} buttonText={"Super!"} path={"/profile"}/>
         </ThemedView>
 
-    );
-}
-
-function Stat({label, value}: { label: string; value: string }) {
-    return (
-        <View style={styles.stat}>
-            <Text style={styles.statValue}>{value}</Text>
-            <Text style={styles.statLabel}>{label}</Text>
-        </View>
     );
 }
 
@@ -177,12 +214,6 @@ const styles = StyleSheet.create({
     header: {
         alignItems: "center",
     },
-    // avatar: {
-    //     width: 140,
-    //     height: 140,
-    //     borderRadius: 70,
-    //     marginBottom: 12,
-    // },
     name: {
         fontSize: 22,
         fontWeight: "700",
@@ -200,19 +231,6 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "space-between",
     },
-    stat: {
-        alignItems: "center",
-        flex: 1,
-    },
-    statValue: {
-        fontSize: 18,
-        fontWeight: "700",
-    },
-    statLabel: {
-        opacity: 0.6,
-        marginTop: 4,
-    },
-
     upgradeTitle: {
         fontSize: 18,
         fontWeight: "700",
@@ -226,5 +244,46 @@ const styles = StyleSheet.create({
         height: 140,
         borderRadius: 70,
         marginBottom: 12,
-    }
+    },
+    buttonRow: {
+        flexDirection: "row",
+        marginTop: 10,
+        width: "100%",
+    },
+    headerButton: {
+        borderRadius: 10,
+        height: 40,
+    },
+    fab: {
+        position: 'absolute',
+        marginRight: 16,
+        right: 0,
+        top: 0,
+        borderRadius: 40
+    },
+    creatorCard: {
+        marginTop: 10,
+        borderRadius: 16,
+        marginBottom: 200,
+    },
+    creatorCardContent: {
+        paddingVertical: 20,
+    },
+    creatorTitle: {
+        textAlign: "center",
+        fontWeight: "bold",
+        marginBottom: 16,
+    },
+    creatorDescription: {
+        marginBottom: 16,
+        lineHeight: 20,
+    },
+    highlight: {
+        fontWeight: "bold",
+        marginBottom: 16,
+    },
+    creatorButton: {
+        marginTop: 8,
+        borderRadius: 10,
+    },
 });
