@@ -5,7 +5,7 @@ import {
     Image,
     ScrollView, Pressable
 } from "react-native";
-import {Button, Text, useTheme, Divider, Icon, TextInput, FAB} from "react-native-paper";
+import {Button, Text, useTheme, Divider, TextInput, FAB} from "react-native-paper";
 import {Suspense, useContext, useState} from "react";
 import {AuthContext} from "../../../utils/authContext";
 import {keycloakService} from "../../../services/keycloak/keycloak";
@@ -74,12 +74,15 @@ export function ProfileContent() {
         <ThemedView>
             <SafeAreaView style={{flex: 1}}>
                 <ScrollView contentContainerStyle={styles.container}>
-                    <FAB
-                        icon={"movie-open-plus"}
-                        color={theme.colors.foreground}
-                        style={[styles.fab, {backgroundColor: theme.colors.warning}]}
-                        onPress={handleAddTutorial}
-                    />
+                    {user.isCreator && (
+                        <FAB
+                            icon={"movie-open-plus"}
+                            color={theme.colors.foreground}
+                            style={[styles.fab, {backgroundColor: theme.colors.warning}]}
+                            onPress={handleAddTutorial}
+                        />
+                    )}
+
                     <View style={styles.header}>
                         <Pressable onPress={handleChangePhoto} hitSlop={10}>
                             <Image
@@ -152,21 +155,26 @@ export function ProfileContent() {
                     <Divider style={{marginVertical: 20}}/>
 
 
-                    {!user.isPremium && (
+                    {!user.isPremium && !user.isCreator && (
                         <PremiumCard/>
                     )}
 
                     <View style={{height: 30}}/>
 
-                    <Button
-                        mode="outlined"
-                        onPress={() => {}}
-                        buttonColor={theme.colors.warning}
-                        textColor={theme.colors.foreground}
-                        style={{marginVertical: 10, marginHorizontal: 20}}
-                    >
-                        Word Creator
-                    </Button>
+
+                    {!user.isCreator && (
+                        <Button
+                            mode="outlined"
+                            onPress={() => {
+                            }}
+                            buttonColor={theme.colors.warning}
+                            textColor={theme.colors.foreground}
+                            style={{marginVertical: 10, marginHorizontal: 20}}
+                        >
+                            Word Creator
+                        </Button>
+                    )}
+
                 </ScrollView>
             </SafeAreaView>
         </ThemedView>
