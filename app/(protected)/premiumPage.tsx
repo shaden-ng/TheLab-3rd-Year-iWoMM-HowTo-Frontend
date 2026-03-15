@@ -4,11 +4,13 @@ import ThemedView from "../../components/glass/ThemedView";
 import {CustomTheme} from "../../constants/Colors";
 import {useState} from "react";
 import { useSendPremiumRequest } from "../../hooks/useUser";
+import ConfirmedDialog from "../../components/premium/ConfirmedDialog";
 
 export default function PremiumPage() {
     const theme = useTheme<CustomTheme>();
     const [selectedPlan, setSelectedPlan] = useState<"monthly" | "yearly" | null>(null);
     const { mutate } = useSendPremiumRequest();
+    const [confirmedDialogVisible, setConfirmedDialogVisible]= useState(false);
 
     const handleSelectPlan = (plan: "monthly" | "yearly") => {
         setSelectedPlan(plan);
@@ -16,6 +18,7 @@ export default function PremiumPage() {
 
     const handlePremiumRequest = () => {
         mutate();
+        setConfirmedDialogVisible(true);
     };
 
     return (
@@ -107,6 +110,8 @@ export default function PremiumPage() {
                     </Button>
                 </View>
             </View>
+
+            <ConfirmedDialog path={"/profile"} visible={confirmedDialogVisible} title={"Welkom bij Premium! 🎉"} message={"Je abonnement is actief! Geniet van onbeperkte video's, geen advertenties en nog veel meer. Veel plezier!"} buttonText={"Aan de slag!"}/>
         </ThemedView>
     );
 }

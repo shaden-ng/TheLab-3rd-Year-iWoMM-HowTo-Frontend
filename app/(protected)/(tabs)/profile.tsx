@@ -5,14 +5,14 @@ import {
     Image,
     ScrollView, Pressable
 } from "react-native";
-import {Button, Text, useTheme, Divider, TextInput, FAB} from "react-native-paper";
+import {Button, Text, useTheme, Divider, TextInput, FAB, Card} from "react-native-paper";
 import {Suspense, useContext, useState} from "react";
 import {AuthContext} from "../../../utils/authContext";
 import {keycloakService} from "../../../services/keycloak/keycloak";
 import ThemedView from "../../../components/glass/ThemedView";
 import {SafeAreaView} from "react-native-safe-area-context";
 import PremiumCard from "../../../components/premium/PremiumCard";
-import {useGetUser} from "../../../hooks/useUser";
+import {useGetUser, useSendCreatorRequest} from "../../../hooks/useUser";
 import {useGetPlaybackStats} from "../../../hooks/usePlayback";
 import {useVideosAmountLeft} from "../../../hooks/usePlayback";
 import {CustomTheme} from "../../../constants/Colors";
@@ -20,6 +20,7 @@ import {useUpdateProfile} from "../../../hooks/useUpdateProfile";
 import {chooseProfilePicture} from "../../../services/imageService";
 import {useRouter} from "expo-router";
 import Stat from "../../../components/Stat"
+import ConfirmedDialog from "../../../components/premium/ConfirmedDialog";
 
 export default function Profile() {
     return (
@@ -43,6 +44,8 @@ export function ProfileContent() {
     const [isEditing, setIsEditing] = useState(false);
     const [username, setUsername] = useState(user.username);
     const router = useRouter();
+    const [confirmedDialogVisible, setConfirmedDialogVisible]= useState(false);
+    const { mutate } = useSendCreatorRequest();
 
     const handleChangePhoto = async () => {
         const uri = await chooseProfilePicture();
@@ -68,6 +71,11 @@ export function ProfileContent() {
         router.push({
             pathname: "/createTutorial",
         })
+    };
+
+    const handleWordCreator = () => {
+        mutate();
+        setConfirmedDialogVisible(true)
     };
 
     return (
@@ -159,24 +167,41 @@ export function ProfileContent() {
                         <PremiumCard/>
                     )}
 
-                    <View style={{height: 30}}/>
-
-
                     {!user.isCreator && (
-                        <Button
-                            mode="outlined"
-                            onPress={() => {
-                            }}
-                            buttonColor={theme.colors.warning}
-                            textColor={theme.colors.foreground}
-                            style={{marginVertical: 10, marginHorizontal: 20}}
+                        <Card
+                            style={[styles.creatorCard, {backgroundColor: theme.colors.backgroundSecondary}]}
+                            mode="elevated"
                         >
-                            Word Creator
-                        </Button>
+                            <Card.Content style={styles.creatorCardContent}>
+                                <Text variant={"headlineMedium"} style={[styles.creatorTitle, {color: theme.colors.foreground}]}>
+                                    Word Creator 🎬
+                                </Text>
+                                <Text variant={"bodyLarge"} style={[styles.creatorDescription, {color: theme.colors.foregroundSecondary}]}>
+                                    Sluit je aan bij onze creator community!{"\n"}
+                                    Maak je eigen tutorials, help en inspireer anderen...{"\n"}{"\n"}
+                                    Bereik duizenden gebruikers met je content.{"\n"}
+                                    Laat zien wat je kan en maak het verschil!{"\n"}{"\n"}
+                                    Bovendien kan je van een {""}
+                                    <Text variant={"titleMedium"} style={[styles.highlight, {color: theme.colors.warning}]}>
+                                        GRATIS
+                                    </Text>
+                                    {""} premium abonnement genieten!
+                                </Text>
+                                <Button
+                                    mode="contained"
+                                    onPress={handleWordCreator}
+                                    buttonColor={theme.colors.warning}
+                                    textColor={theme.colors.foreground}
+                                    style={styles.creatorButton}
+                                >
+                                    Aanvragen
+                                </Button>
+                            </Card.Content>
+                        </Card>
                     )}
-
                 </ScrollView>
             </SafeAreaView>
+            <ConfirmedDialog onDismiss={() => setConfirmedDialogVisible(false)} visible={confirmedDialogVisible} title={"Aanvraag Verstuurd! 🎉"} extraMessage={"Bedankt voor je aanvraag! We hebben alles goed ontvangen en nemen dit zo snel mogelijk onder de loep."} message={"Bedenk al in de tussen tijd waarover jij een HowTo video wil maken 😜"} buttonText={"Super!"} path={"/profile"}/>
         </ThemedView>
 
     );
@@ -235,5 +260,30 @@ const styles = StyleSheet.create({
         right: 0,
         top: 0,
         borderRadius: 40
+    },
+    creatorCard: {
+        marginTop: 10,
+        borderRadius: 16,
+        marginBottom: 200,
+    },
+    creatorCardContent: {
+        paddingVertical: 20,
+    },
+    creatorTitle: {
+        textAlign: "center",
+        fontWeight: "bold",
+        marginBottom: 16,
+    },
+    creatorDescription: {
+        marginBottom: 16,
+        lineHeight: 20,
+    },
+    highlight: {
+        fontWeight: "bold",
+        marginBottom: 16,
+    },
+    creatorButton: {
+        marginTop: 8,
+        borderRadius: 10,
     },
 });
