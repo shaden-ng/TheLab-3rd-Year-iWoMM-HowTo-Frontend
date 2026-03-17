@@ -1,9 +1,6 @@
-import {useSuspenseQuery} from "@tanstack/react-query";
-import {Tutorial} from "../models/tutorial";
-import {searchTutorial} from "../services/tutorialService";
-import {getCurrentUserInf} from "../services/userService";
+import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
+import {getCurrentUserInf, sendCreatorRequest, sendPremiumRequest} from "../services/userService";
 import {User} from "../models/user";
-import {Playbackstats} from "../models/playbackstats";
 
 export function useGetUser() {
     const {data: user} = useSuspenseQuery<User>({
@@ -15,3 +12,20 @@ export function useGetUser() {
        user
     };
 }
+
+export function useSendPremiumRequest() {
+    const queryClient = useQueryClient()
+    return useMutation({
+        mutationFn: sendPremiumRequest,
+        onSuccess: () => queryClient.invalidateQueries({queryKey: ['currentUser']})
+    });
+}
+
+export function useSendCreatorRequest() {
+    const queryClient = useQueryClient()
+    return useMutation({
+        mutationFn: sendCreatorRequest,
+        onSuccess: () => queryClient.invalidateQueries({queryKey: ['currentUser']})
+    });
+}
+
