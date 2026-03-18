@@ -28,6 +28,16 @@ export type NewTutorialDto = {
     theme: string,
     materials: Material[],
 }
+export type AIResultDto = {
+    text: string,
+    timestamp: number,
+    video: string
+}
+
+export type SearchResponse= {
+    tutorials: Tutorial[]
+    aiResult: AIResultDto
+}
 
 export type SignedUrlDto = {
     signedUrl: string

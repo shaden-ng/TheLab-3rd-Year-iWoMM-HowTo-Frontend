@@ -1,9 +1,18 @@
-import {SignedUrlDto, Tutorial, VideoChapters, NewTutorialDto} from "../models/tutorial";
+import {SignedUrlDto, Tutorial, VideoChapters, NewTutorialDto, SearchResponse} from "../models/tutorial";
 import {api} from "../utils/axios";
 
-export async function searchTutorial(title: string) {
-    const {data: tutorials} = await api.get<Tutorial[]>(`/api/tutorials/search?title=${title}`);
-    return tutorials;
+
+export async function searchTutorial(query: string): Promise<SearchResponse> {
+    const { data } = await api.get<SearchResponse>(
+        `/api/tutorials/search?query=${encodeURIComponent(query)}`
+    )
+
+    console.log("API response:", data)
+
+    return {
+        tutorials: data.tutorials,
+        aiResult: data.aiResult
+    }
 }
 
 export async function getVideoChapters(id: string) {

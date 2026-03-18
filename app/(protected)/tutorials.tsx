@@ -21,12 +21,24 @@ export default function Tutorials() {
 }
 
 function TutorialList() {
-    const {title} = useLocalSearchParams<{ title: string }>();
+    const {query} = useLocalSearchParams<{ query: string }>();
     const theme = useTheme<CustomTheme>();
-    const {tutorials} = useSearchTutorial(title);
+    const {tutorials, aiResult} = useSearchTutorial(query);
     const router = useRouter();
     const {amount} = useVideosAmountLeft();
     const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
+
+    //convert ai results into video cards:
+    // const aiVideos = aiResults.map((r, i) => ({
+    //     id: `ai-${i}`,
+    //     creatorId: null,
+    //     query: r.text,
+    //     description: r.text,
+    //     videoUrl: r.video,
+    //     theme: "AI",
+    //     materials: [],
+    //     isApproved: true
+    // }))
 
     return (
         <ThemedView>
@@ -50,6 +62,44 @@ function TutorialList() {
                 )}
             </Chip>
             <View style={styles.container}>
+                {aiResult && (
+                    <>
+                        <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
+                            AI's
+                        </Text>
+
+                        <Card
+                            style={[styles.card, {backgroundColor: theme.colors.card, borderColor: theme.colors.border, borderWidth: 1}]}
+                            mode="contained"
+                        >
+                            <Card.Title
+                                title={aiResult.text}
+                                titleVariant="titleMedium"
+                                titleStyle={{fontWeight: "bold", color: theme.colors.black}}
+                            />
+
+                            <View>
+                                <Card.Cover
+                                    source={{
+                                        uri: youtubeThumbnailMaker(extractYoutubeId(aiResult.video))
+                                    }}
+                                />
+
+                                <View style={styles.overlay}>
+                                    <IconButton
+                                        icon="play-circle-outline"
+                                        size={60}
+                                        iconColor="white"
+                                    />
+                                </View>
+                            </View>
+
+                            <Card.Content>
+                                <Text>{aiResult.text}</Text>
+                            </Card.Content>
+                        </Card>
+                    </>
+                )}
                 <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
                     Relevante video's
                 </Text>
@@ -75,8 +125,7 @@ function TutorialList() {
                                     })
                                 }
                             >
-                                <Card.Title titleVariant={"titleMedium"} title={item.title}
-                                            titleStyle={{
+                                <Card.Title titleVariant={"titleMedium"} title={item.title}  titleStyle={{
                                                 fontWeight: "bold",
                                                 color: theme.colors.black
                                             }}
