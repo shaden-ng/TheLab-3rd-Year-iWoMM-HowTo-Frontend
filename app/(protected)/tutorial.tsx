@@ -1,11 +1,10 @@
-import {useState, useCallback, useRef, Suspense} from "react";
+import {useState, useCallback, useRef, Suspense, useEffect} from "react";
 import {View, ActivityIndicator, TouchableOpacity, FlatList, Animated, Dimensions, StyleSheet} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/glass/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
 import {Button, Text, useTheme, Divider} from "react-native-paper";
-import {useVoicePlayerControls} from "../../hooks/useVoicePlayerControls";
 import {useWatchVideo} from "../../hooks/usePlayback";
 import {useGetVideoChapters, useGetTutorial} from "../../hooks/useTutorial";
 import {formatTime, parseTimeString} from "../../models/tutorial";
@@ -13,6 +12,7 @@ import {CustomTheme} from "../../constants/Colors";
 import PremiumDialog from "../../components/premium/PremiumDialog";
 import EngagementBar from "../../components/video/EngagementBar";
 import {extractYoutubeId} from "../../utils/youtube"
+import { useVoice } from "../../utils/voiceContext";
 
 export default function Tutorial() {
     return (
@@ -38,6 +38,7 @@ export function TutorialContent() {
     const slideAnim = useRef(new Animated.Value(screenHeight)).current;
     const width = Dimensions.get("window").width;
     const height = (width / 16) * 9; // maintain 16:9 aspect ratio
+    const { registerHandlers } = useVoice();
 
     const onStateChange = useCallback(async (state: string) => {
         if (state === "ended") {
@@ -68,7 +69,7 @@ export function TutorialContent() {
         if (!isBlocked) return handleBlocked();
 
         setPlaying(prev => !prev);
-    }, [handleBlocked]);
+    }, [checkDailyLimit, handleBlocked]);
 
     const onSeekBy = useCallback(async (seconds: number) => {
         const isBlocked = await checkDailyLimit();
@@ -79,7 +80,7 @@ export function TutorialContent() {
         const target = Math.max(0, currentTime + seconds);
         await playerRef.current.seekTo(target, true);
         setPlaying(true);
-    }, [handleBlocked]);
+    }, [checkDailyLimit, handleBlocked]);
 
 
     const onRestart = useCallback(async () => {
@@ -89,17 +90,33 @@ export function TutorialContent() {
         if (!playerRef.current) return;
         await playerRef.current.seekTo(0, true);
         setPlaying(true);
-    }, [handleBlocked]);
+    }, [checkDailyLimit, handleBlocked]);
 
-    // BELANGRIJK LAAT DIT STAAN ANDERS WERKT VOICE CONTROL NIET!!!!!!!
-    const voice = useVoicePlayerControls({
-        play: onTogglePlay,
-        pause: () => setPlaying(false),
-        toggle: onTogglePlay,
-        restart: onRestart,
-        seekBy: onSeekBy,
 
-    });
+    useEffect(() => {
+        registerHandlers({
+            play: onTogglePlay,
+            pause: () => setPlaying(false),
+            toggle: onTogglePlay,
+            restart: onRestart,
+            seekBy: onSeekBy,
+            goToChapter: async (chapterIndex: number) => {
+                if (!videoChapters || videoChapters.length <= chapterIndex || chapterIndex < 0) return;
+
+                const allowed = await checkDailyLimit();
+                if (!allowed) return handleBlocked();
+
+                const chapter = videoChapters[chapterIndex];
+
+                if (!playerRef.current) return;
+                await playerRef.current.seekTo(parseTimeString(chapter.startTime), true);
+                setPlaying(true);
+            },
+        });
+
+        return () => registerHandlers({}); // cleanup when leaving screen
+    }, [onTogglePlay, onRestart, onSeekBy, handleBlocked, videoChapters, checkDailyLimit]);
+
 
     const handleShowChapters = () => {
         if (!chaptersVisible) {
@@ -200,9 +217,10 @@ export function TutorialContent() {
                             data={videoChapters}
                             keyExtractor={(item, index) => String(index)}
                             style={{borderRadius: 10, marginBottom: 50}}
-                            renderItem={({item}) => (
+                            renderItem={({item, index}) => (
                                 <TouchableOpacity
                                     style={{
+                                        height: 65,
                                         paddingVertical: 14,
                                         borderBottomWidth: 1,
                                         borderBottomColor: theme.colors.foreground,
@@ -226,11 +244,26 @@ export function TutorialContent() {
                                         justifyContent: "space-between",
                                         paddingHorizontal: 10
                                     }}>
-                                        <Text variant={"bodySmall"} style={{color: theme.colors.foreground}}>
-                                            {`${formatTime(parseTimeString(item.startTime))}`}
+                                        {/* Time (fixed width) */}
+                                        <Text
+                                            style={{
+                                                width: 80, // reserve space
+                                                color: theme.colors.foreground
+                                            }}
+                                        >
+                                            {`${index + 1}.   ${formatTime(parseTimeString(item.startTime))}`}
                                         </Text>
 
-                                        <Text variant={"bodySmall"} style={{color: theme.colors.foreground}}>
+                                        {/* Title (flexible) */}
+                                        <Text
+                                            style={{
+                                                textAlign: "right",
+                                                flex: 1,
+                                                color: theme.colors.foreground
+                                            }}
+                                            numberOfLines={2} // optional: prevent crazy long overflow
+                                            ellipsizeMode="tail"
+                                        >
                                             {item.chapterTitle}
                                         </Text>
                                     </View>
