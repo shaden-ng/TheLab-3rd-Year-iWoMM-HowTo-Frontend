@@ -23,7 +23,7 @@ export default function Tutorials() {
 function TutorialList() {
     const {query} = useLocalSearchParams<{ query: string }>();
     const theme = useTheme<CustomTheme>();
-    const {tutorials, aiResult} = useSearchTutorial(query);
+    const {searchResponse} = useSearchTutorial(query);
     const router = useRouter();
     const {amount} = useVideosAmountLeft();
     const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
@@ -62,18 +62,19 @@ function TutorialList() {
                 )}
             </Chip>
             <View style={styles.container}>
-                {aiResult && (
+                {searchResponse && (
                     <>
                         <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
-                            AI's
+                            AI aanbeveling
                         </Text>
 
                         <Card
                             style={[styles.card, {backgroundColor: theme.colors.card, borderColor: theme.colors.border, borderWidth: 1}]}
                             mode="contained"
+
                         >
                             <Card.Title
-                                title={aiResult.text}
+                                title={searchResponse.aiResult.text}
                                 titleVariant="titleMedium"
                                 titleStyle={{fontWeight: "bold", color: theme.colors.black}}
                             />
@@ -81,7 +82,7 @@ function TutorialList() {
                             <View>
                                 <Card.Cover
                                     source={{
-                                        uri: youtubeThumbnailMaker(extractYoutubeId(aiResult.video))
+                                        uri: youtubeThumbnailMaker(extractYoutubeId(searchResponse.aiResult.video))
                                     }}
                                 />
 
@@ -95,16 +96,16 @@ function TutorialList() {
                             </View>
 
                             <Card.Content>
-                                <Text>{aiResult.text}</Text>
+                                <Text>{searchResponse.aiResult.text}</Text>
                             </Card.Content>
                         </Card>
                     </>
                 )}
-                <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
+                <Text style={[ styles.text, {color: theme.colors.primaryForeground}]}>
                     Relevante video's
                 </Text>
                 <FlatList
-                    data={tutorials}
+                    data={searchResponse.tutorials}
                     keyExtractor={(item) => item.id}
                     contentContainerStyle={styles.listContent}
                     showsVerticalScrollIndicator={false}
@@ -148,8 +149,6 @@ function TutorialList() {
                                         </View>
                                     </View>
                                 )}
-
-
                                 <Card.Content>
                                     <Text>
                                         {item.description}
@@ -212,5 +211,5 @@ const styles = StyleSheet.create({
     },
     tempButton: {
         position: "absolute",
-    }
+    },
 });

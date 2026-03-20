@@ -1,19 +1,22 @@
-import {Button, Text} from "react-native-paper";
+import {Button, Text, useTheme} from "react-native-paper";
 import { View} from "react-native";
 import ThemedView from "../../../components/glass/ThemedView";
 import { useState} from "react";
 import ThemedSearchBar from "../../../components/ThemedSearchBar";
 import GlassCard from "../../../components/glass/GlassCard";
 import {router} from "expo-router";
+import {CustomTheme} from "../../../constants/Colors";
+import {color} from "nativewind/dist/tailwind/color";
 
 export default function Index() {
     //unused: caused warning
     //const authContext = useContext(AuthContext);
+    const theme = useTheme<CustomTheme>()
     const [search, setSearch] = useState("")
     const handleSubmit = () => {
         router.push({
             pathname: "/tutorials",
-            params: { title: search},
+            params: { query: search},
         });
     };
 
@@ -29,10 +32,12 @@ export default function Index() {
 
                     }}
                             mode={"outlined"}
-                            icon={"arrow-right"}
+                            icon="arrow-right"
                             onPress={handleSubmit}
+                            labelStyle={{ color: theme.colors.background }}
+
                     >
-                        Zoek
+                        <Text style={{ color: theme.colors.background }}>Zoek</Text>
                     </Button>
                 </GlassCard>
             </View>

@@ -4,14 +4,12 @@ import {api} from "../utils/axios";
 
 export async function searchTutorial(query: string): Promise<SearchResponse> {
     const { data } = await api.get<SearchResponse>(
-        `/api/tutorials/search?query=${encodeURIComponent(query)}`
+        `/api/tutorials/search?query=${query}`
     )
 
-    console.log("API response:", data)
-
     return {
-        tutorials: data.tutorials,
-        aiResult: data.aiResult
+        aiResult: data.aiResult,
+        tutorials: data.tutorials
     }
 }
 

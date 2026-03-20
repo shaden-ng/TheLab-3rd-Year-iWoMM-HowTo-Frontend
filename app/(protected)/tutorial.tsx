@@ -1,48 +1,47 @@
-import {useState, useCallback, useRef, Suspense} from "react";
-import {View, ActivityIndicator, TouchableOpacity, FlatList, Animated, Dimensions, StyleSheet} from "react-native";
+import { useState, useCallback, useRef, Suspense } from "react";
+import { View, ActivityIndicator, TouchableOpacity, FlatList, Animated, Dimensions, StyleSheet } from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
-import {useLocalSearchParams} from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import ThemedView from "../../components/glass/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
-import {Button, Text, useTheme, Divider} from "react-native-paper";
-import {useVoicePlayerControls} from "../../hooks/useVoicePlayerControls";
-import {useWatchVideo} from "../../hooks/usePlayback";
-import {useGetVideoChapters, useGetTutorial} from "../../hooks/useTutorial";
-import {formatTime, parseTimeString} from "../../models/tutorial";
-import {CustomTheme} from "../../constants/Colors";
+import { Button, Text, useTheme, Divider } from "react-native-paper";
+import { useVoicePlayerControls } from "../../hooks/useVoicePlayerControls";
+import { useWatchVideo } from "../../hooks/usePlayback";
+import { useGetVideoChapters, useGetTutorial } from "../../hooks/useTutorial";
+import { formatTime, parseTimeString } from "../../models/tutorial";
+import { CustomTheme } from "../../constants/Colors";
 import PremiumDialog from "../../components/premium/PremiumDialog";
 import EngagementBar from "../../components/video/EngagementBar";
-import {extractYoutubeId} from "../../utils/youtube"
+import { extractYoutubeId } from "../../utils/youtube";
 
 export default function Tutorial() {
     return (
         <ThemedView>
-            <Suspense fallback={<ActivityIndicator size="large"/>}>
-                <TutorialContent/>
+            <Suspense fallback={<ActivityIndicator size="large" />}>
+                <TutorialContent />
             </Suspense>
         </ThemedView>
-    )
+    );
 }
 
 export function TutorialContent() {
-    const {tutorialId} = useLocalSearchParams<{ tutorialId: string }>();
-    const {tutorial} = useGetTutorial(tutorialId);
+    const { tutorialId } = useLocalSearchParams<{ tutorialId: string }>();
+    const { tutorial } = useGetTutorial(tutorialId);
     const theme = useTheme<CustomTheme>();
     const [playing, setPlaying] = useState(false);
-    const {playback} = useWatchVideo();
+    const { playback } = useWatchVideo();
     const [dialogVisible, setDialogVisible] = useState(false);
     const [blocked, setBlocked] = useState(false);
-    const {videoChapters} = useGetVideoChapters(tutorialId);
+    const { videoChapters } = useGetVideoChapters(tutorialId);
     const [chaptersVisible, setChaptersVisible] = useState(false);
     const screenHeight = Dimensions.get("window").height;
     const slideAnim = useRef(new Animated.Value(screenHeight)).current;
     const width = Dimensions.get("window").width;
-    const height = (width / 16) * 9; // maintain 16:9 aspect ratio
+    const height = (width / 16) * 9;
 
     const onStateChange = useCallback(async (state: string) => {
         if (state === "ended") {
             setPlaying(false);
-            // Alert.alert("video has finished playing!")
         }
     }, []);
 
@@ -81,7 +80,6 @@ export function TutorialContent() {
         setPlaying(true);
     }, [handleBlocked]);
 
-
     const onRestart = useCallback(async () => {
         const isBlocked = await checkDailyLimit();
         if (!isBlocked) return handleBlocked();
@@ -91,14 +89,12 @@ export function TutorialContent() {
         setPlaying(true);
     }, [handleBlocked]);
 
-    // BELANGRIJK LAAT DIT STAAN ANDERS WERKT VOICE CONTROL NIET!!!!!!!
     const voice = useVoicePlayerControls({
         play: onTogglePlay,
         pause: () => setPlaying(false),
         toggle: onTogglePlay,
         restart: onRestart,
         seekBy: onSeekBy,
-
     });
 
     const handleShowChapters = () => {
@@ -120,7 +116,7 @@ export function TutorialContent() {
 
     return (
         <ThemedView>
-            {/*TODO SHOW CUSTOM UPLOADED VIDEOS*/}
+            {/* Video Player */}
             <YoutubePlayer
                 ref={playerRef}
                 height={height}
@@ -135,102 +131,85 @@ export function TutorialContent() {
                     mediaPlaybackRequiresUserAction: false,
                 }}
             />
-            <ThemedVideoMenu isPlaying={playing} onTogglePlay={onTogglePlay} onSeekBy={onSeekBy}
-                             onRestart={onRestart} tutorialId={tutorialId} style={styles.controlBar}/>
-            <Text variant={"headlineSmall"} style={styles.title}> {tutorial.title}</Text>
-            <Divider style={styles.divider}/>
-            <EngagementBar tutorialId={tutorialId}/>
-            <Text variant={"titleSmall"} style={styles.title}> {tutorial.theme}</Text>
 
-            <Text variant={"titleSmall"} style={styles.title}> {tutorial.description}</Text>
+            {/* Control Bar */}
+            <ThemedVideoMenu
+                isPlaying={playing}
+                onTogglePlay={onTogglePlay}
+                onSeekBy={onSeekBy}
+                onRestart={onRestart}
+                tutorialId={tutorialId}
+                style={styles.controlBar}
+            />
 
+            {/* Title and Description */}
+            <View style={styles.textContainer}>
+                <Text variant={"headlineSmall"} style={styles.title}>{tutorial.title}</Text>
+                <Divider style={styles.divider} />
+                <Text variant={"titleSmall"} style={styles.description}>
+                    {tutorial.theme ? `Theme: ${tutorial.theme}` : `Theme: Home`} {/* If theme is empty, fallback to 'Home' */}
+                </Text>
+                <Text variant={"titleSmall"} style={styles.description}>
+                    {tutorial.description}
+                </Text>
+            </View>
+
+            {/* Engagement Bar */}
+            <EngagementBar tutorialId={tutorialId} />
+
+            {/* Show Chapters Button */}
             {videoChapters && videoChapters.length > 0 && (
-                <Button onPress={handleShowChapters} style={{marginTop: 12}}>
+                <Button onPress={handleShowChapters} style={styles.chapterButton}>
                     Toon Chapters
                 </Button>
             )}
 
-            {/*<IconButton*/}
-            {/*    icon={voice.listening ? "microphone" : "microphone-outline"}*/}
-            {/*    onPress={async () => {*/}
-            {/*        if (!voice.listening) {*/}
-            {/*            setPlaying(false);*/}
-            {/*            await new Promise(r => setTimeout(r, 200));*/}
-            {/*        }*/}
-            {/*        await voice.toggle();*/}
-            {/*    }}*/}
-            {/*/>*/}
+            {/* Chapters Drawer */}
             {chaptersVisible && (
                 <>
                     <TouchableOpacity
                         activeOpacity={1}
                         onPress={handleShowChapters}
-                        style={{
-                            position: "absolute",
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            backgroundColor: "rgba(0,0,0,0.4)",
-                        }}
+                        style={styles.overlay}
                     />
-
-                    <Animated.View
-                        style={[styles.drawer, {
-                            position: "absolute",
-                            height: screenHeight * 0.4,
-                            backgroundColor: theme.colors.background,
-                            transform: [{translateY: slideAnim}]
-                        }]}
-                    >
-                        {/* Drag Handle */}
-                        <View
-                            style={[styles.dragHandle, {
-                                backgroundColor: theme.colors.primaryForeground,
-                                alignSelf: "center",
-                            }]}
-                        />
+                    <Animated.View style={[styles.drawer, {
+                        position: "absolute",
+                        height: screenHeight * 0.4,
+                        backgroundColor: theme.colors.background,
+                        transform: [{ translateY: slideAnim }]
+                    }]}>
+                        <View style={[styles.dragHandle, {
+                            backgroundColor: theme.colors.primaryForeground,
+                            alignSelf: "center",
+                        }]} />
                         <Text
                             variant="titleMedium"
-                            style={{marginBottom: 12, textAlign: "center", color: theme.colors.foreground}}
+                            style={{ marginBottom: 12, textAlign: "center", color: theme.colors.foreground }}
                         >
                             Chapters
                         </Text>
                         <FlatList
                             data={videoChapters}
                             keyExtractor={(item, index) => String(index)}
-                            style={{borderRadius: 10, marginBottom: 50}}
-                            renderItem={({item}) => (
+                            style={styles.chapterList}
+                            renderItem={({ item }) => (
                                 <TouchableOpacity
-                                    style={{
-                                        paddingVertical: 14,
-                                        borderBottomWidth: 1,
-                                        borderBottomColor: theme.colors.foreground,
-                                        backgroundColor: theme.colors.backgroundMuted,
-                                    }}
+                                    style={styles.chapterItem}
                                     onPress={async () => {
                                         if (!playerRef.current) return;
                                         const allowed = await checkDailyLimit();
                                         if (!allowed) return handleBlocked();
 
-                                        await playerRef.current.seekTo(
-                                            parseTimeString(item.startTime),
-                                            true
-                                        );
+                                        await playerRef.current.seekTo(parseTimeString(item.startTime), true);
                                         setPlaying(true);
                                         handleShowChapters();
                                     }}
                                 >
-                                    <View style={{
-                                        flexDirection: "row",
-                                        justifyContent: "space-between",
-                                        paddingHorizontal: 10
-                                    }}>
-                                        <Text variant={"bodySmall"} style={{color: theme.colors.foreground}}>
+                                    <View style={styles.chapterContent}>
+                                        <Text variant={"bodySmall"} style={styles.chapterText}>
                                             {`${formatTime(parseTimeString(item.startTime))}`}
                                         </Text>
-
-                                        <Text variant={"bodySmall"} style={{color: theme.colors.foreground}}>
+                                        <Text variant={"bodySmall"} style={styles.chapterText}>
                                             {item.chapterTitle}
                                         </Text>
                                     </View>
@@ -240,42 +219,83 @@ export function TutorialContent() {
                     </Animated.View>
                 </>
             )}
-            <PremiumDialog visible={dialogVisible} setVisible={setDialogVisible}
-                           extraMessage={"Jouw dagelijkse limiet werdt bereikt."}/>
+
+            <PremiumDialog visible={dialogVisible} setVisible={setDialogVisible} extraMessage={"Jouw dagelijkse limiet werdt bereikt."} />
         </ThemedView>
     );
 }
 
 const styles = StyleSheet.create({
-    drawer: {
-        bottom: 0,
+    controlBar: {
+        flexDirection: "row",
+        justifyContent: "center",
+        alignItems: "center",
+        marginBottom: 40,
+    },
+    chapterButton: {
+        marginTop: 12,
+        backgroundColor: "#6200ee",
+        paddingVertical: 10,
+        borderRadius: 8,
+    },
+    overlay: {
+        position: "absolute",
+        top: 0,
         left: 0,
         right: 0,
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
-        paddingHorizontal: 20,
-        paddingTop: 12,
-        paddingBottom: 24,
+        bottom: 0,
+        backgroundColor: "rgba(0,0,0,0.4)",
+    },
+    drawer: {
+        padding: 20,
+        borderTopLeftRadius: 16,
+        borderTopRightRadius: 16,
         elevation: 8,
         shadowColor: "#000",
-        shadowOffset: {width: 0, height: -2},
+        shadowOffset: { width: 0, height: -2 },
         shadowOpacity: 0.2,
         shadowRadius: 6,
     },
     dragHandle: {
         width: 40,
-        height: 3,
-        borderRadius: 3,
-        marginBottom: 16
+        height: 4,
+        borderRadius: 5,
+        marginBottom: 16,
     },
-    title:{
+    chapterList: {
+        borderRadius: 10,
+        marginBottom: 50,
+    },
+    chapterItem: {
+        paddingVertical: 14,
+        borderBottomWidth: 1,
+        borderBottomColor: "#ddd",
+        backgroundColor: "#f0f0f0",
+    },
+    chapterContent: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        paddingHorizontal: 10,
+    },
+    chapterText: {
+        color: "#000",
+    },
+    textContainer: {
+        paddingHorizontal: 16,
+        paddingBottom: 20,
+    },
+    title: {
         fontWeight: "bold",
-        marginVertical: 8,
+        fontSize: 24,
+        marginBottom: 10,
+        color: "#333",
     },
-    controlBar: {
-        marginVertical: 16,
+    description: {
+        fontSize: 16,
+        color: "#777",
+        marginBottom: 10,
     },
     divider: {
-        padding: 1,
-    }
-})
+        marginVertical: 16,
+    },
+});
