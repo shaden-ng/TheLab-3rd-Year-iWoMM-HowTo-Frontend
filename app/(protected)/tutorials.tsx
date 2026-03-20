@@ -33,10 +33,10 @@ function TutorialList() {
             <Chip style={[styles.vidAmount, {backgroundColor: theme.colors.backgroundSecondary}]} mode={"flat"}
                   onPress={amount !== -1 ? () => setPremiumDialogVisible(true) : undefined} // no need to show premium add if user is already premium
             >
-                <Icon source={"video-image"} size={30} color={theme.colors.foregroundSecondary}/> {/*video-check-outline, video-outline, youtube    */}
+                <Icon source={"video-image"} size={30} color={theme.colors.foregroundSecondary}/>
                 {amount === -1 ? (
                     <Icon
-                        source="infinity" // or diamond-stone, heart-plus, heart-plus-outline, heart-outline, key-outline, key-variant, lock-open-outline, star-check, trophy-variant-outline, trophy-variant
+                        source="infinity"
                         size={28}
                         color={theme.colors.foregroundSecondary}
                     />
