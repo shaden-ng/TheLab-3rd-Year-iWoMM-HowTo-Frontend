@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from "react";
+import {useRef, useState} from "react";
 import {parsePlayerCommand} from "../utils/voiceCommands";
 import {
     ExpoSpeechRecognitionModule,
