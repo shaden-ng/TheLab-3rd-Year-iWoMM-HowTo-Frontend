@@ -1,5 +1,5 @@
 import ThemedView from "../../components/glass/ThemedView";
-import {Icon, Card, Chip, IconButton, Text, useTheme, Button} from "react-native-paper";
+import {Icon, Card, Chip, IconButton, Text, useTheme} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
 import {Suspense, useState} from "react";
 import {useSearchTutorial} from "../../hooks/useTutorial";
@@ -28,27 +28,15 @@ function TutorialList() {
     const {amount} = useVideosAmountLeft();
     const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
 
-    //convert ai results into video cards:
-    // const aiVideos = aiResults.map((r, i) => ({
-    //     id: `ai-${i}`,
-    //     creatorId: null,
-    //     query: r.text,
-    //     description: r.text,
-    //     videoUrl: r.video,
-    //     theme: "AI",
-    //     materials: [],
-    //     isApproved: true
-    // }))
-
     return (
         <ThemedView>
             <Chip style={[styles.vidAmount, {backgroundColor: theme.colors.backgroundSecondary}]} mode={"flat"}
                   onPress={amount !== -1 ? () => setPremiumDialogVisible(true) : undefined} // no need to show premium add if user is already premium
             >
-                <Icon source={"video-image"} size={30} color={theme.colors.foregroundSecondary}/> {/*video-check-outline, video-outline, youtube    */}
+                <Icon source={"video-image"} size={30} color={theme.colors.foregroundSecondary}/>
                 {amount === -1 ? (
                     <Icon
-                        source="infinity" // or diamond-stone, heart-plus, heart-plus-outline, heart-outline, key-outline, key-variant, lock-open-outline, star-check, trophy-variant-outline, trophy-variant
+                        source="infinity"
                         size={28}
                         color={theme.colors.foregroundSecondary}
                     />
@@ -123,8 +111,14 @@ function TutorialList() {
 
                         return (
                             <Card
-                                style={[styles.card, {backgroundColor: theme.colors.card, borderColor: theme.colors.border, borderWidth: 1}]}
-                                mode="contained"
+                                style={[
+                                    styles.card,
+                                    {
+                                        backgroundColor: theme.colors.card,
+                                        borderColor: theme.colors.border,
+                                    },
+                                ]}
+                                mode="elevated"
                                 onPress={() =>
                                     item.videoUrl &&
                                     router.push({
@@ -133,19 +127,26 @@ function TutorialList() {
                                     })
                                 }
                             >
-                                <Card.Title titleVariant={"titleMedium"} title={item.title}  titleStyle={{
-                                                fontWeight: "bold",
-                                                color: theme.colors.black
-                                            }}
-                                />
+                                {/*<Card.Title titleVariant={"titleMedium"} title={item.title}*/}
+                                {/*            titleStyle={{*/}
+                                {/*                fontWeight: "bold",*/}
+                                {/*                color: theme.colors.black*/}
+                                {/*            }}*/}
+                                {/*/>*/}
 
                                 {videoId && (
-                                    <View>
+                                    <View style={styles.thumbnailContainer}>
                                         <Card.Cover
+                                            style={styles.thumbnail}
                                             source={{
                                                 uri: youtubeThumbnailMaker(videoId),
                                             }}
                                         />
+                                        <View style={styles.chip}>
+                                            <Chip icon="hammer-screwdriver" compact style={{backgroundColor: theme.colors.backgroundSecondary}}>
+                                                {item.materials.length}
+                                            </Chip>
+                                        </View>
 
                                         <View style={styles.overlay}>
                                             <IconButton
@@ -154,42 +155,55 @@ function TutorialList() {
                                                 iconColor="white"
                                             />
                                         </View>
+
+                                        <View style={styles.titleOverlay}>
+                                            <Text
+                                                variant="titleMedium"
+                                                style={styles.thumbnailTitle}
+                                                numberOfLines={2}
+                                            >
+                                                {item.title}
+                                            </Text>
+                                        </View>
                                     </View>
                                 )}
-                                <Card.Content>
-                                    <Text>
-                                        {item.description}
-                                    </Text>
-                                    <Text>Materials: {item.materials.length}</Text>
-                                    <Text>
-                                        Approved: {item.isApproved ? "Yes" : "No"}
-                                    </Text>
-                                </Card.Content>
                             </Card>
                         );
                     }}
                 />
             </View>
-            <Button  style={styles.tempButton} onPress={() => {router.push({pathname: "/createTutorial"})}}>
-                Add Tutorial
-            </Button>
             <PremiumDialog visible={premiumDialogVisible} setVisible={setPremiumDialogVisible} />
         </ThemedView>
     );
 }
 
 const styles = StyleSheet.create({
+    container: {
+        marginTop: 15,
+        paddingHorizontal: 16,
+    },
     card: {
         width: "100%",
-        height: 240,
-        marginBottom: 16,
-        borderRadius: 12,
+        marginBottom: 18,
+        borderRadius: 18,
         overflow: "hidden",
-        elevation: 3,
+        elevation: 4,
     },
-    container: {
-        marginTop: 30,
-        paddingHorizontal: 16,
+    thumbnailContainer: {
+        position: "relative",
+    },
+    thumbnailTitle: {
+        color: "white",
+        fontWeight: "700",
+    },
+    content: {
+        paddingTop: 10,
+    },
+    chip: {
+        position: "absolute",
+        bottom: 10,
+        left: 10,
+        zIndex: 10,
     },
     text: {
         fontSize: 30,
@@ -198,6 +212,14 @@ const styles = StyleSheet.create({
     },
     listContent: {
         paddingBottom: 200
+    },
+    titleOverlay: {
+        position: "absolute",
+        borderBottomStartRadius: 20,
+        right: 0,
+        paddingVertical: 10,
+        paddingHorizontal: 20,
+        backgroundColor: "rgba(0,0,0,0.70)",
     },
     overlay: {
         position: "absolute",
@@ -214,9 +236,11 @@ const styles = StyleSheet.create({
         right: 0,
         paddingVertical: 5,
         borderRadius: 0,
-        borderBottomStartRadius: 40
+        borderBottomStartRadius: 40,
+        zIndex: 100,
+        elevation: 10,
     },
-    tempButton: {
-        position: "absolute",
-    },
+    thumbnail: {
+        height: 270,
+    }
 });

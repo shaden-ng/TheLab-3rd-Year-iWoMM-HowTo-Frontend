@@ -1,16 +1,17 @@
-import { useRef, useState } from "react";
-import { parsePlayerCommand } from "../utils/voiceCommands";
+import {useRef, useState} from "react";
+import {parsePlayerCommand} from "../utils/voiceCommands";
 import {
     ExpoSpeechRecognitionModule,
     useSpeechRecognitionEvent,
 } from "expo-speech-recognition";
 
-type Handlers = {
+export type Handlers = {
     play: () => void;
     pause: () => void;
     toggle: () => void;
     restart: () => void;
     seekBy: (seconds: number) => void;
+    goToChapter: (chapter: number) => void;
 };
 
 export function useVoicePlayerControls(handlers: Handlers) {
@@ -19,15 +20,12 @@ export function useVoicePlayerControls(handlers: Handlers) {
     const handlersRef = useRef(handlers);
     handlersRef.current = handlers;
 
-    useSpeechRecognitionEvent("start", () => {
-        console.log("onSpeechStart");
-    });
-
     useSpeechRecognitionEvent("result", (event) => {
         const text = event.results[0]?.transcript;
-        console.log("results:", text);
+        const isFinal = event.isFinal;
+        if (!text || !isFinal) return;
 
-        if (!text) return;
+        console.log("results:", text);
 
         const now = Date.now();
         if (now - lastCommandAt.current < 700) return;
@@ -35,23 +33,61 @@ export function useVoicePlayerControls(handlers: Handlers) {
 
         const cmd = parsePlayerCommand(text);
 
-        if (cmd.type === "PLAY") handlersRef.current.play();
-        else if (cmd.type === "PAUSE") handlersRef.current.pause();
-        else if (cmd.type === "TOGGLE") handlersRef.current.toggle();
-        else if (cmd.type === "RESTART") handlersRef.current.restart();
-        else if (cmd.type === "SEEK") handlersRef.current.seekBy(cmd.seconds);
-
-        ExpoSpeechRecognitionModule.stop();
+        switch (cmd.type) {
+            case "PLAY":
+                handlersRef.current.play();
+                break;
+            case "PAUSE":
+                handlersRef.current.pause();
+                break;
+            case "TOGGLE":
+                handlersRef.current.toggle();
+                break;
+            case "RESTART":
+                handlersRef.current.restart();
+                break;
+            case "SEEK":
+                handlersRef.current.seekBy(cmd.seconds);
+                break;
+            case "GOTO_CHAPTER":
+                handlersRef.current.goToChapter?.(cmd.chapterIndex);
+                break;
+            case "NONE":
+            default:
+                break;
+        }
     });
+
 
     useSpeechRecognitionEvent("error", (event) => {
         console.log("VOICE ERROR:", event.error, event.message);
         setListening(false);
     });
 
+    const restartingRef = useRef(false);
+
     useSpeechRecognitionEvent("end", () => {
+        if (!listening || restartingRef.current) return;
+
+        restartingRef.current = true;
+
         console.log("onSpeechEnd");
         setListening(false);
+
+        // setTimeout(() => {
+        //     try {
+        //         ExpoSpeechRecognitionModule.start({
+        //             lang: "nl-BE",
+        //             interimResults: true,
+        //             continuous: true,
+        //             iosVoiceProcessingEnabled: true,
+        //         });
+        //     } catch (e) {
+        //         console.log("Restart failed", e);
+        //     } finally {
+        //         restartingRef.current = false;
+        //     }
+        // }, 400); // 300–500ms is the sweet spot
     });
 
     const start = async () => {
@@ -70,6 +106,7 @@ export function useVoicePlayerControls(handlers: Handlers) {
                 lang: "nl-BE",
                 interimResults: true,
                 continuous: false,
+                iosVoiceProcessingEnabled: true,
             });
             console.log("start OK");
         } catch (e) {
@@ -87,10 +124,15 @@ export function useVoicePlayerControls(handlers: Handlers) {
     };
 
     const toggle = async () => {
-        if (listening) await stop();
-        else await start();
-        setListening(true);
+        // if (listening) await stop();
+        // else await start();
+        // setListening(true);
+        if (listening) {
+            await stop();
+        } else {
+            await start();
+        }
     };
 
-    return { listening, start, stop, toggle };
+    return {listening, start, stop, toggle};
 }

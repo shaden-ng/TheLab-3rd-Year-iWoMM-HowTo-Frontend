@@ -6,13 +6,12 @@ import ThemedSearchBar from "../../../components/ThemedSearchBar";
 import GlassCard from "../../../components/glass/GlassCard";
 import {router} from "expo-router";
 import {CustomTheme} from "../../../constants/Colors";
-import {color} from "nativewind/dist/tailwind/color";
+
 
 export default function Index() {
-    //unused: caused warning
-    //const authContext = useContext(AuthContext);
-    const theme = useTheme<CustomTheme>()
     const [search, setSearch] = useState("")
+    const theme = useTheme<CustomTheme>();
+
     const handleSubmit = () => {
         router.push({
             pathname: "/tutorials",
@@ -28,8 +27,6 @@ export default function Index() {
                     <ThemedSearchBar style={{flex: 1, marginVertical:150, marginBottom:16, justifyContent: "flex-end", alignItems: "center"}} placeholder={"Zoekopdracht..."} onChangeText={setSearch} value={search} onSubmit={handleSubmit}></ThemedSearchBar>
                     <Button style={{
                         alignSelf: "flex-end",
-
-
                     }}
                             mode={"outlined"}
                             icon="arrow-right"

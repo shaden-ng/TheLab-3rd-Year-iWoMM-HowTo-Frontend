@@ -4,26 +4,12 @@ import {FAB, useTheme, Text} from 'react-native-paper';
 import {CustomTheme} from "../constants/Colors"
 import {useVoicePlayerControls} from "../hooks/useVoicePlayerControls";
 import { Icon } from 'react-native-paper';
+import { useVoice } from "../utils/voiceContext";
 
-
-type FloatingMicButtonProps = {
-    onPlay: () => void;
-    onPause: () => void;
-    onToggle: () => void;
-    onRestart: () => void;
-    onSeekBy: (seconds: number) => void;
-};
-
-export default function FloatingMicButton({onPlay, onPause, onToggle, onRestart, onSeekBy}:FloatingMicButtonProps){
-    const theme = useTheme<CustomTheme>();
+export default function FloatingMicButton(){
     const [menuVisible, setMenuVisible] = React.useState(false);
-    const voice = useVoicePlayerControls({
-        play: onPlay,
-        pause: onPause,
-        toggle: onToggle,
-        restart: onRestart,
-        seekBy: onSeekBy,
-    });
+    const theme = useTheme<CustomTheme>();
+    const { toggle, listening } = useVoice();
 
     return (
         <>
@@ -57,7 +43,7 @@ export default function FloatingMicButton({onPlay, onPause, onToggle, onRestart,
                 )}
 
                 <FAB
-                    icon={voice.listening ? "microphone" : "microphone-outline"}
+                    icon={listening ? "microphone" : "microphone-outline"}
                     color={theme.colors.primaryForeground}
                     style={[
                         styles.fab,
@@ -67,9 +53,7 @@ export default function FloatingMicButton({onPlay, onPause, onToggle, onRestart,
                             transform: [{ translateY: 6 }],
                         },
                     ]}
-                    onPress={async () => {
-                        await voice.toggle();
-                    }}
+                    onPress={toggle}
                     onLongPress={() => setMenuVisible(true)}
                 />
             </View>

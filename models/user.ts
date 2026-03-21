@@ -6,4 +6,6 @@ export interface User {
     lastName: string;
     profilePicture: string;
     isPremium: boolean
+    isCreator: boolean
+    isAdmin: boolean
 }

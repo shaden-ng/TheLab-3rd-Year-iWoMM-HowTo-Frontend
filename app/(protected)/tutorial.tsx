@@ -1,44 +1,46 @@
-import { useState, useCallback, useRef, Suspense } from "react";
-import { View, ActivityIndicator, TouchableOpacity, FlatList, Animated, Dimensions, StyleSheet } from "react-native";
+import {useState, useCallback, useRef, Suspense, useEffect} from "react";
+import {View, ActivityIndicator, TouchableOpacity, FlatList, Animated, Dimensions, StyleSheet} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
 import { useLocalSearchParams } from "expo-router";
 import ThemedView from "../../components/glass/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
-import { Button, Text, useTheme, Divider } from "react-native-paper";
+import {Button, Text, useTheme, Divider} from "react-native-paper";
+import {CustomTheme} from "../../constants/Colors";
 import { useVoicePlayerControls } from "../../hooks/useVoicePlayerControls";
 import { useWatchVideo } from "../../hooks/usePlayback";
 import { useGetVideoChapters, useGetTutorial } from "../../hooks/useTutorial";
 import { formatTime, parseTimeString } from "../../models/tutorial";
-import { CustomTheme } from "../../constants/Colors";
 import PremiumDialog from "../../components/premium/PremiumDialog";
 import EngagementBar from "../../components/video/EngagementBar";
-import { extractYoutubeId } from "../../utils/youtube";
+import {extractYoutubeId} from "../../utils/youtube"
+import { useVoice } from "../../utils/voiceContext";
 import TutorialHeader from "../../components/video/tutorialheader";
 
 export default function Tutorial() {
     return (
         <ThemedView>
-            <Suspense fallback={<ActivityIndicator size="large" />}>
-                <TutorialContent />
+            <Suspense fallback={<ActivityIndicator size="large"/>}>
+                <TutorialContent/>
             </Suspense>
         </ThemedView>
     );
 }
 
 export function TutorialContent() {
-    const { tutorialId } = useLocalSearchParams<{ tutorialId: string }>();
-    const { tutorial } = useGetTutorial(tutorialId);
+    const {tutorialId} = useLocalSearchParams<{ tutorialId: string }>();
+    const {tutorial} = useGetTutorial(tutorialId);
     const theme = useTheme<CustomTheme>();
     const [playing, setPlaying] = useState(false);
-    const { playback } = useWatchVideo();
+    const {playback} = useWatchVideo();
     const [dialogVisible, setDialogVisible] = useState(false);
     const [blocked, setBlocked] = useState(false);
-    const { videoChapters } = useGetVideoChapters(tutorialId);
+    const {videoChapters} = useGetVideoChapters(tutorialId);
     const [chaptersVisible, setChaptersVisible] = useState(false);
     const screenHeight = Dimensions.get("window").height;
     const slideAnim = useRef(new Animated.Value(screenHeight)).current;
     const width = Dimensions.get("window").width;
     const height = (width / 16) * 9;
+    const { registerHandlers } = useVoice();
 
     const onStateChange = useCallback(async (state: string) => {
         if (state === "ended") {
@@ -68,7 +70,7 @@ export function TutorialContent() {
         if (!isBlocked) return handleBlocked();
 
         setPlaying(prev => !prev);
-    }, [handleBlocked]);
+    }, [checkDailyLimit, handleBlocked]);
 
     const onSeekBy = useCallback(async (seconds: number) => {
         const isBlocked = await checkDailyLimit();
@@ -79,7 +81,8 @@ export function TutorialContent() {
         const target = Math.max(0, currentTime + seconds);
         await playerRef.current.seekTo(target, true);
         setPlaying(true);
-    }, [handleBlocked]);
+    }, [checkDailyLimit, handleBlocked]);
+
 
     const onRestart = useCallback(async () => {
         const isBlocked = await checkDailyLimit();
@@ -88,15 +91,33 @@ export function TutorialContent() {
         if (!playerRef.current) return;
         await playerRef.current.seekTo(0, true);
         setPlaying(true);
-    }, [handleBlocked]);
+    }, [checkDailyLimit, handleBlocked]);
 
-    const voice = useVoicePlayerControls({
-        play: onTogglePlay,
-        pause: () => setPlaying(false),
-        toggle: onTogglePlay,
-        restart: onRestart,
-        seekBy: onSeekBy,
-    });
+
+    useEffect(() => {
+        registerHandlers({
+            play: onTogglePlay,
+            pause: () => setPlaying(false),
+            toggle: onTogglePlay,
+            restart: onRestart,
+            seekBy: onSeekBy,
+            goToChapter: async (chapterIndex: number) => {
+                if (!videoChapters || videoChapters.length <= chapterIndex || chapterIndex < 0) return;
+
+                const allowed = await checkDailyLimit();
+                if (!allowed) return handleBlocked();
+
+                const chapter = videoChapters[chapterIndex];
+
+                if (!playerRef.current) return;
+                await playerRef.current.seekTo(parseTimeString(chapter.startTime), true);
+                setPlaying(true);
+            },
+        });
+
+        return () => registerHandlers({}); // cleanup when leaving screen
+    }, [onTogglePlay, onRestart, onSeekBy, handleBlocked, videoChapters, checkDailyLimit]);
+
 
     const handleShowChapters = () => {
         if (!chaptersVisible) {
@@ -117,7 +138,7 @@ export function TutorialContent() {
 
     return (
         <ThemedView>
-            {/* Video Player */}
+            {/*TODO SHOW CUSTOM UPLOADED VIDEOS*/}
             <YoutubePlayer
                 ref={playerRef}
                 height={height}
@@ -164,31 +185,50 @@ export function TutorialContent() {
                     <TouchableOpacity
                         activeOpacity={1}
                         onPress={handleShowChapters}
-                        style={styles.overlay}
+                        style={{
+                            position: "absolute",
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            backgroundColor: "rgba(0,0,0,0.4)",
+                        }}
                     />
-                    <Animated.View style={[styles.drawer, {
-                        position: "absolute",
-                        height: screenHeight * 0.4,
-                        backgroundColor: theme.colors.background,
-                        transform: [{ translateY: slideAnim }]
-                    }]}>
-                        <View style={[styles.dragHandle, {
-                            backgroundColor: theme.colors.primaryForeground,
-                            alignSelf: "center",
-                        }]} />
+
+                    <Animated.View
+                        style={[styles.drawer, {
+                            position: "absolute",
+                            height: screenHeight * 0.4,
+                            backgroundColor: theme.colors.background,
+                            transform: [{translateY: slideAnim}]
+                        }]}
+                    >
+                        {/* Drag Handle */}
+                        <View
+                            style={[styles.dragHandle, {
+                                backgroundColor: theme.colors.primaryForeground,
+                                alignSelf: "center",
+                            }]}
+                        />
                         <Text
                             variant="titleMedium"
-                            style={{ marginBottom: 12, textAlign: "center", color: theme.colors.foreground }}
+                            style={{marginBottom: 12, textAlign: "center", color: theme.colors.foreground}}
                         >
                             Chapters
                         </Text>
                         <FlatList
                             data={videoChapters}
                             keyExtractor={(item, index) => String(index)}
-                            style={styles.chapterList}
-                            renderItem={({ item }) => (
+                            style={{borderRadius: 10, marginBottom: 50}}
+                            renderItem={({item, index}) => (
                                 <TouchableOpacity
-                                    style={styles.chapterItem}
+                                    style={{
+                                        height: 65,
+                                        paddingVertical: 14,
+                                        borderBottomWidth: 1,
+                                        borderBottomColor: theme.colors.foreground,
+                                        backgroundColor: theme.colors.backgroundMuted,
+                                    }}
                                     onPress={async () => {
                                         if (!playerRef.current) return;
                                         const allowed = await checkDailyLimit();
@@ -199,11 +239,31 @@ export function TutorialContent() {
                                         handleShowChapters();
                                     }}
                                 >
-                                    <View style={styles.chapterContent}>
-                                        <Text variant={"bodySmall"} style={styles.chapterText}>
-                                            {`${formatTime(parseTimeString(item.startTime))}`}
+                                    <View style={{
+                                        flexDirection: "row",
+                                        justifyContent: "space-between",
+                                        paddingHorizontal: 10
+                                    }}>
+                                        {/* Time (fixed width) */}
+                                        <Text
+                                            style={{
+                                                width: 80, // reserve space
+                                                color: theme.colors.foreground
+                                            }}
+                                        >
+                                            {`${index + 1}.   ${formatTime(parseTimeString(item.startTime))}`}
                                         </Text>
-                                        <Text variant={"bodySmall"} style={styles.chapterText}>
+
+                                        {/* Title (flexible) */}
+                                        <Text
+                                            style={{
+                                                textAlign: "right",
+                                                flex: 1,
+                                                color: theme.colors.foreground
+                                            }}
+                                            numberOfLines={2} // optional: prevent crazy long overflow
+                                            ellipsizeMode="tail"
+                                        >
                                             {item.chapterTitle}
                                         </Text>
                                     </View>
@@ -259,12 +319,6 @@ const styles = StyleSheet.create({
     chapterList: {
         borderRadius: 10,
         marginBottom: 50,
-    },
-    chapterItem: {
-        paddingVertical: 14,
-        borderBottomWidth: 1,
-        borderBottomColor: "#ddd",
-        backgroundColor: "#f0f0f0",
     },
     chapterContent: {
         flexDirection: "row",
