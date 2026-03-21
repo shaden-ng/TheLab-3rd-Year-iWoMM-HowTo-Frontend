@@ -185,50 +185,31 @@ export function TutorialContent() {
                     <TouchableOpacity
                         activeOpacity={1}
                         onPress={handleShowChapters}
-                        style={{
-                            position: "absolute",
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            backgroundColor: "rgba(0,0,0,0.4)",
-                        }}
+                        style={styles.overlay}
                     />
-
-                    <Animated.View
-                        style={[styles.drawer, {
-                            position: "absolute",
-                            height: screenHeight * 0.4,
-                            backgroundColor: theme.colors.background,
-                            transform: [{translateY: slideAnim}]
-                        }]}
-                    >
-                        {/* Drag Handle */}
-                        <View
-                            style={[styles.dragHandle, {
-                                backgroundColor: theme.colors.primaryForeground,
-                                alignSelf: "center",
-                            }]}
-                        />
+                    <Animated.View style={[styles.drawer, {
+                        position: "absolute",
+                        height: screenHeight * 0.4,
+                        backgroundColor: theme.colors.background,
+                        transform: [{ translateY: slideAnim }]
+                    }]}>
+                        <View style={[styles.dragHandle, {
+                            backgroundColor: theme.colors.primaryForeground,
+                            alignSelf: "center",
+                        }]} />
                         <Text
                             variant="titleMedium"
-                            style={{marginBottom: 12, textAlign: "center", color: theme.colors.foreground}}
+                            style={{ marginBottom: 12, textAlign: "center", color: theme.colors.foreground }}
                         >
                             Chapters
                         </Text>
                         <FlatList
                             data={videoChapters}
                             keyExtractor={(item, index) => String(index)}
-                            style={{borderRadius: 10, marginBottom: 50}}
-                            renderItem={({item, index}) => (
+                            style={styles.chapterList}
+                            renderItem={({ item }) => (
                                 <TouchableOpacity
-                                    style={{
-                                        height: 65,
-                                        paddingVertical: 14,
-                                        borderBottomWidth: 1,
-                                        borderBottomColor: theme.colors.foreground,
-                                        backgroundColor: theme.colors.backgroundMuted,
-                                    }}
+                                    style={styles.chapterItem}
                                     onPress={async () => {
                                         if (!playerRef.current) return;
                                         const allowed = await checkDailyLimit();
@@ -239,31 +220,11 @@ export function TutorialContent() {
                                         handleShowChapters();
                                     }}
                                 >
-                                    <View style={{
-                                        flexDirection: "row",
-                                        justifyContent: "space-between",
-                                        paddingHorizontal: 10
-                                    }}>
-                                        {/* Time (fixed width) */}
-                                        <Text
-                                            style={{
-                                                width: 80, // reserve space
-                                                color: theme.colors.foreground
-                                            }}
-                                        >
-                                            {`${index + 1}.   ${formatTime(parseTimeString(item.startTime))}`}
+                                    <View style={styles.chapterContent}>
+                                        <Text variant={"bodySmall"} style={styles.chapterText}>
+                                            {`${formatTime(parseTimeString(item.startTime))}`}
                                         </Text>
-
-                                        {/* Title (flexible) */}
-                                        <Text
-                                            style={{
-                                                textAlign: "right",
-                                                flex: 1,
-                                                color: theme.colors.foreground
-                                            }}
-                                            numberOfLines={2} // optional: prevent crazy long overflow
-                                            ellipsizeMode="tail"
-                                        >
+                                        <Text variant={"bodySmall"} style={styles.chapterText}>
                                             {item.chapterTitle}
                                         </Text>
                                     </View>
@@ -345,5 +306,11 @@ const styles = StyleSheet.create({
     },
     divider: {
         marginVertical: 16,
+    },
+    chapterItem: {
+        paddingVertical: 14,
+        borderBottomWidth: 1,
+        borderBottomColor: "#ddd",
+        backgroundColor: "#f0f0f0",
     },
 });

@@ -89,10 +89,6 @@ function TutorialList() {
                                     />
                                 </View>
                             </View>
-
-                            <Card.Content>
-                                <Text>{aiResult.text}</Text>
-                            </Card.Content>
                         </Card>
                     </>
                 )}
