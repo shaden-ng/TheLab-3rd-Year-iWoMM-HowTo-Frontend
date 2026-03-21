@@ -3,12 +3,13 @@ import {getAllTutorialThemes, getSignedUrl, getVideoChapters, searchTutorial, ad
 import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
 
 export function useSearchTutorial(query: string) {
-    const { data: searchResponse } = useSuspenseQuery<SearchResponse>({
+    const { data} = useSuspenseQuery<SearchResponse>({
         queryKey: ["searchTutorial", query],
         queryFn: () => searchTutorial(query)
     })
     return {
-        searchResponse: searchResponse
+        tutorials: data.tutorials,
+        aiResult: data.aiResult
     }
 }
 

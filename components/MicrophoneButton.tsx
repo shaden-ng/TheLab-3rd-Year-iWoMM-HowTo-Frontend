@@ -14,7 +14,6 @@ type FloatingMicButtonProps = {
 
 export default function FloatingMicButton({onPlay, onPause, onToggle, onRestart, onSeekBy}:FloatingMicButtonProps){
     const theme = useTheme<CustomTheme>();
-
     const voice = useVoicePlayerControls({
         play: onPlay,
         pause: onPause,

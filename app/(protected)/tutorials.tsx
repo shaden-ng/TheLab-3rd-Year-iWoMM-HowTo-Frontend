@@ -23,7 +23,7 @@ export default function Tutorials() {
 function TutorialList() {
     const {query} = useLocalSearchParams<{ query: string }>();
     const theme = useTheme<CustomTheme>();
-    const {searchResponse} = useSearchTutorial(query);
+    const {tutorials, aiResult} = useSearchTutorial(query);
     const router = useRouter();
     const {amount} = useVideosAmountLeft();
     const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
@@ -62,7 +62,7 @@ function TutorialList() {
                 )}
             </Chip>
             <View style={styles.container}>
-                {searchResponse && (
+                {aiResult && (
                     <>
                         <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
                             AI aanbeveling
@@ -71,10 +71,17 @@ function TutorialList() {
                         <Card
                             style={[styles.card, {backgroundColor: theme.colors.card, borderColor: theme.colors.border, borderWidth: 1}]}
                             mode="contained"
-
+                            onPress={() => {
+                                if (aiResult.tutorialId) {
+                                    router.push({
+                                        pathname: "/tutorial",
+                                        params: { tutorialId: aiResult.tutorialId }
+                                    })
+                                }
+                            }}
                         >
                             <Card.Title
-                                title={searchResponse.aiResult.text}
+                                title={aiResult.text}
                                 titleVariant="titleMedium"
                                 titleStyle={{fontWeight: "bold", color: theme.colors.black}}
                             />
@@ -82,7 +89,7 @@ function TutorialList() {
                             <View>
                                 <Card.Cover
                                     source={{
-                                        uri: youtubeThumbnailMaker(extractYoutubeId(searchResponse.aiResult.video))
+                                        uri: youtubeThumbnailMaker(extractYoutubeId(aiResult.video))
                                     }}
                                 />
 
@@ -96,7 +103,7 @@ function TutorialList() {
                             </View>
 
                             <Card.Content>
-                                <Text>{searchResponse.aiResult.text}</Text>
+                                <Text>{aiResult.text}</Text>
                             </Card.Content>
                         </Card>
                     </>
@@ -105,7 +112,7 @@ function TutorialList() {
                     Relevante video's
                 </Text>
                 <FlatList
-                    data={searchResponse.tutorials}
+                    data={tutorials}
                     keyExtractor={(item) => item.id}
                     contentContainerStyle={styles.listContent}
                     showsVerticalScrollIndicator={false}

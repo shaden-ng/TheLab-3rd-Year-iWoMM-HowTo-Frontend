@@ -43,7 +43,7 @@ export default function ThemedVideoMenu({
                 <View style={[styles.bar, {backgroundColor: glassFill}]}>
                     <IconButton
                         icon="replay"
-                        iconColor={iconMuted || mainIcon}
+                        iconColor={mainIcon}
                         size={30}
                         onPress={onRestart}
                         style={styles.btn}
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
         position: "absolute",
         width: "92%",
         height: 78,
-        borderRadius: 999,
+        // borderRadius: 50,
         shadowColor: "#000",
         shadowOpacity: 0.25,
         shadowRadius: 10,
@@ -116,13 +116,13 @@ const styles = StyleSheet.create({
 
     glass: {
         width: "92%",
-        borderRadius: 999,
+        borderRadius: 30,
         borderWidth: 1,
         overflow: "hidden",
     },
 
     bar: {
-        height: 78,
+        height: 70,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
     centerPill: {
         width: 66,
         height: 66,
-        borderRadius: 999,
+        // borderRadius: 80,
         borderWidth: 1,
         overflow: "hidden",
         alignItems: "center",

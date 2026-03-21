@@ -32,7 +32,8 @@ export type NewTutorialDto = {
 export type AIResultDto = {
     text: string,
     timestamp: number,
-    video: string
+    video: string,
+    tutorialId: string
 };
 
 export type SearchResponse = {

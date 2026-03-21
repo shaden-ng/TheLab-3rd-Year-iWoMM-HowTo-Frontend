@@ -13,6 +13,7 @@ import { CustomTheme } from "../../constants/Colors";
 import PremiumDialog from "../../components/premium/PremiumDialog";
 import EngagementBar from "../../components/video/EngagementBar";
 import { extractYoutubeId } from "../../utils/youtube";
+import TutorialHeader from "../../components/video/tutorialheader";
 
 export default function Tutorial() {
     return (
@@ -142,20 +143,13 @@ export function TutorialContent() {
                 style={styles.controlBar}
             />
 
-            {/* Title and Description */}
-            <View style={styles.textContainer}>
-                <Text variant={"headlineSmall"} style={styles.title}>{tutorial.title}</Text>
-                <Divider style={styles.divider} />
-                <Text variant={"titleSmall"} style={styles.description}>
-                    {tutorial.theme ? `Theme: ${tutorial.theme}` : `Theme: Home`} {/* If theme is empty, fallback to 'Home' */}
-                </Text>
-                <Text variant={"titleSmall"} style={styles.description}>
-                    {tutorial.description}
-                </Text>
-            </View>
-
-            {/* Engagement Bar */}
-            <EngagementBar tutorialId={tutorialId} />
+            <TutorialHeader
+                title={tutorial.title}
+                theme={tutorial.theme}
+                description={tutorial.description}
+            >
+                <EngagementBar tutorialId={tutorial.id} />
+            </TutorialHeader>
 
             {/* Show Chapters Button */}
             {videoChapters && videoChapters.length > 0 && (
@@ -230,7 +224,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "center",
         alignItems: "center",
-        marginBottom: 40,
+        marginBottom: 60,
     },
     chapterButton: {
         marginTop: 12,
