@@ -34,10 +34,10 @@ export default function Index() {
                             mode={"outlined"}
                             icon="arrow-right"
                             onPress={handleSubmit}
-                            labelStyle={{ color: theme.colors.background }}
+                            labelStyle={{ color: theme.colors.border }}
 
                     >
-                        <Text style={{ color: theme.colors.background }}>Zoek</Text>
+                        <Text style={{ color: theme.colors.border }}>Zoek</Text>
                     </Button>
                 </GlassCard>
             </View>

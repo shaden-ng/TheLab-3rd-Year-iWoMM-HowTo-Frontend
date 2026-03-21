@@ -66,7 +66,7 @@ export default function TutorialHeader({title, theme, description, children}:Tut
                     }}
                 >
                     <Text style={{ fontWeight: "bold", marginBottom: 6 }}>
-                        Theme: {theme}
+                        Thema: {theme}
                     </Text>
 
                     <Text style={{ marginBottom: 10 }}>

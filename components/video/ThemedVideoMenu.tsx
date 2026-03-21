@@ -28,7 +28,7 @@ export default function ThemedVideoMenu({
 
     // glass look (works nicely on teal backgrounds)
     const border = "rgba(255,255,255,0.18)";
-    const glassFill = "rgba(255,255,255,0.88)";
+    const glassFill = theme.colors.glassBackground;
     const icon = "rgba(255,255,255,0.92)";
     const iconMuted = "rgba(255,255,255,0.7)";
     const mainIcon = theme.colors.primaryForeground ?? icon;
@@ -56,18 +56,13 @@ export default function ThemedVideoMenu({
                         onPress={() => onSeekBy(-10)}
                         style={styles.btn}
                     />
-
-                    {/* Center pill for play/pause (prettier) */}
-                    <View style={[styles.centerPill, {borderColor: border}]}>
-                        <BlurView intensity={40} tint="light" style={styles.centerBlur}>
+                    <View style={ {borderColor: border}}>
                             <IconButton
                                 icon={isPlaying ? "pause-circle" : "play-circle"}
                                 iconColor={mainIcon}
                                 size={62}
                                 onPress={onTogglePlay}
-                                style={styles.centerBtn}
                             />
-                        </BlurView>
                     </View>
 
                     <IconButton

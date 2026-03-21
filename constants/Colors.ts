@@ -30,6 +30,7 @@ export const Colors = {
         layout_tabActiveIcon: "#ffffff",
         layout_tabInactiveIcon: "rgba(255,255,255,0.45)",
         layout_tabShadow: "#000000",
+        zoek: '#002f8a',
     },
     dark: {
         background: '#2b4069',
@@ -59,6 +60,7 @@ export const Colors = {
         layout_tabActiveIcon: "#ffffff",
         layout_tabInactiveIcon: "rgba(255,255,255,0.55)",
         layout_tabShadow: "#000000",
+        zoek: "2b4069",
     }
 };
 
@@ -88,6 +90,7 @@ export interface CustomTheme extends MD3Theme {
         layout_tabActiveIcon: string;
         layout_tabInactiveIcon: string;
         layout_tabShadow: string;
+        zoek: string;
     };
     fonts: MD3Theme['fonts'] & {
         inter: typeof Fonts;

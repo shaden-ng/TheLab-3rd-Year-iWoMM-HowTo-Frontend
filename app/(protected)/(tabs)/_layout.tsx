@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     },
 
     pill: {
-        width: width * 0.86,
+        width: width * 0.60,
         height: 76,
         borderRadius: 100,
         overflow: "hidden",
