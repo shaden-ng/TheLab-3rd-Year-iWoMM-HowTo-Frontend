@@ -27,12 +27,10 @@ export default function ThemedVideoMenu({
     const {toggleLike} = useToggleLike()
 
     // glass look (works nicely on teal backgrounds)
-    const border = "rgba(255,255,255,0.22)";
-    const glassFill = "rgba(255,255,255,0.12)";
+    const border = "rgba(255,255,255,0.18)";
+    const glassFill = theme.colors.glassBackground;
     const icon = "rgba(255,255,255,0.92)";
-    const iconMuted = "rgba(255,255,255,0.78)";
-
-    // keep your theme color if you want; this makes it pretty on your background
+    const iconMuted = "rgba(255,255,255,0.7)";
     const mainIcon = theme.colors.primaryForeground ?? icon;
 
     return (
@@ -41,12 +39,12 @@ export default function ThemedVideoMenu({
             <View style={styles.shadow}/>
 
             {/* glass card */}
-            <BlurView intensity={35} tint="light" style={[styles.glass, {borderColor: border}]}>
+            <BlurView intensity={40} tint="light" style={[styles.glass, {borderColor: border}]}>
                 <View style={[styles.bar, {backgroundColor: glassFill}]}>
                     <IconButton
                         icon="replay"
-                        iconColor={iconMuted || mainIcon}
-                        size={34}
+                        iconColor={mainIcon}
+                        size={30}
                         onPress={onRestart}
                         style={styles.btn}
                     />
@@ -54,36 +52,31 @@ export default function ThemedVideoMenu({
                     <IconButton
                         icon="rewind-10"
                         iconColor={mainIcon}
-                        size={44}
+                        size={36}
                         onPress={() => onSeekBy(-10)}
                         style={styles.btn}
                     />
-
-                    {/* Center pill for play/pause (prettier) */}
-                    <View style={[styles.centerPill, {borderColor: border}]}>
-                        <BlurView intensity={40} tint="light" style={styles.centerBlur}>
+                    <View style={ {borderColor: border}}>
                             <IconButton
                                 icon={isPlaying ? "pause-circle" : "play-circle"}
                                 iconColor={mainIcon}
                                 size={62}
                                 onPress={onTogglePlay}
-                                style={styles.centerBtn}
                             />
-                        </BlurView>
                     </View>
 
                     <IconButton
                         icon="fast-forward-10"
                         iconColor={mainIcon}
-                        size={44}
-                        onPress={() => onSeekBy(+10)}
+                        size={36}
+                        onPress={() => onSeekBy(10)}
                         style={styles.btn}
                     />
 
                     <IconButton
                         icon={liked ? "heart" : "heart-outline"}
                         iconColor={mainIcon}
-                        size={34}
+                        size={30}
                         onPress={() => toggleLike(tutorialId)}
                         style={styles.btn}
                     />
@@ -99,6 +92,8 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         paddingHorizontal: 16,
+        position: "absolute",
+        bottom: 20,
     },
 
     // subtle floating shadow (iOS + Android)
@@ -106,23 +101,23 @@ const styles = StyleSheet.create({
         position: "absolute",
         width: "92%",
         height: 78,
-        borderRadius: 999,
+        // borderRadius: 50,
         shadowColor: "#000",
         shadowOpacity: 0.25,
-        shadowRadius: 18,
+        shadowRadius: 10,
         shadowOffset: {width: 0, height: 10},
         elevation: 8,
     },
 
     glass: {
         width: "92%",
-        borderRadius: 999,
+        borderRadius: 30,
         borderWidth: 1,
         overflow: "hidden",
     },
 
     bar: {
-        height: 78,
+        height: 70,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
@@ -136,7 +131,7 @@ const styles = StyleSheet.create({
     centerPill: {
         width: 66,
         height: 66,
-        borderRadius: 999,
+        // borderRadius: 80,
         borderWidth: 1,
         overflow: "hidden",
         alignItems: "center",

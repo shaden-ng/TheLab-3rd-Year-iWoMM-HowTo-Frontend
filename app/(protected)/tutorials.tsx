@@ -21,9 +21,9 @@ export default function Tutorials() {
 }
 
 function TutorialList() {
-    const {title} = useLocalSearchParams<{ title: string }>();
+    const {query} = useLocalSearchParams<{ query: string }>();
     const theme = useTheme<CustomTheme>();
-    const {tutorials} = useSearchTutorial(title);
+    const {tutorials, aiResult} = useSearchTutorial(query);
     const router = useRouter();
     const {amount} = useVideosAmountLeft();
     const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
@@ -50,7 +50,49 @@ function TutorialList() {
                 )}
             </Chip>
             <View style={styles.container}>
-                <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
+                {aiResult && (
+                    <>
+                        <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
+                            AI aanbeveling
+                        </Text>
+
+                        <Card
+                            style={[styles.card, {backgroundColor: theme.colors.card, borderColor: theme.colors.border, borderWidth: 1}]}
+                            mode="contained"
+                            onPress={() => {
+                                if (aiResult.tutorialId) {
+                                    router.push({
+                                        pathname: "/tutorial",
+                                        params: { tutorialId: aiResult.tutorialId }
+                                    })
+                                }
+                            }}
+                        >
+                            <Card.Title
+                                title={aiResult.text}
+                                titleVariant="titleMedium"
+                                titleStyle={{fontWeight: "bold", color: theme.colors.black}}
+                            />
+
+                            <View>
+                                <Card.Cover
+                                    source={{
+                                        uri: youtubeThumbnailMaker(extractYoutubeId(aiResult.video))
+                                    }}
+                                />
+
+                                <View style={styles.overlay}>
+                                    <IconButton
+                                        icon="play-circle-outline"
+                                        size={60}
+                                        iconColor="white"
+                                    />
+                                </View>
+                            </View>
+                        </Card>
+                    </>
+                )}
+                <Text style={[ styles.text, {color: theme.colors.primaryForeground}]}>
                     Relevante video's
                 </Text>
                 <FlatList
@@ -58,7 +100,7 @@ function TutorialList() {
                     keyExtractor={(item) => item.id}
                     contentContainerStyle={styles.listContent}
                     showsVerticalScrollIndicator={false}
-                    renderItem={({ item }) => {
+                    renderItem={({item}) => {
                         const videoId = item.videoUrl
                             ? extractYoutubeId(item.videoUrl)
                             : null;
@@ -77,10 +119,17 @@ function TutorialList() {
                                     item.videoUrl &&
                                     router.push({
                                         pathname: "/tutorial",
-                                        params: { tutorialId: item.id },
+                                        params: {tutorialId: item.id},
                                     })
                                 }
                             >
+                                {/*<Card.Title titleVariant={"titleMedium"} title={item.title}*/}
+                                {/*            titleStyle={{*/}
+                                {/*                fontWeight: "bold",*/}
+                                {/*                color: theme.colors.black*/}
+                                {/*            }}*/}
+                                {/*/>*/}
+
                                 {videoId && (
                                     <View style={styles.thumbnailContainer}>
                                         <Card.Cover
