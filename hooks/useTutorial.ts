@@ -1,16 +1,16 @@
-import {SignedUrlDto, Tutorial, VideoChapters, NewTutorialDto} from "../models/tutorial";
+import {SignedUrlDto, Tutorial, VideoChapters, NewTutorialDto, SearchResponse} from "../models/tutorial";
 import {getAllTutorialThemes, getSignedUrl, getVideoChapters, searchTutorial, addTutorial, getTutorial} from "../services/tutorialService";
 import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
 
-export function useSearchTutorial(title: string) {
-    const {data: tutorials} = useSuspenseQuery<Tutorial[]>({
-        queryKey: ["searchTutorial", title],
-        queryFn: () => searchTutorial(title)
+export function useSearchTutorial(query: string) {
+    const { data} = useSuspenseQuery<SearchResponse>({
+        queryKey: ["searchTutorial", query],
+        queryFn: () => searchTutorial(query)
     })
-
     return {
-        tutorials: tutorials
-    };
+        tutorials: data.tutorials,
+        aiResult: data.aiResult
+    }
 }
 
 export function useGetVideoChapters(id: string) {

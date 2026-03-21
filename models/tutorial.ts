@@ -2,13 +2,13 @@ export type Material = {
     item: string,
     url: string,
     amount: number,
-}
+};
 
 export type VideoChapters = {
     chapterTitle: string,
     startTime: string,
     endTime: string,
-}
+};
 
 export type Tutorial = {
     id: string,
@@ -19,7 +19,7 @@ export type Tutorial = {
     theme: string,
     materials: Material[],
     isApproved: boolean
-}
+};
 
 export type NewTutorialDto = {
     title: string,
@@ -27,10 +27,22 @@ export type NewTutorialDto = {
     videoUrl: string,
     theme: string,
     materials: Material[],
+};
+
+export type AIResultDto = {
+    text: string,
+    timestamp: number,
+    video: string,
+    tutorialId: string
+};
+
+export type SearchResponse = {
+    tutorials: Tutorial[],
+    aiResult: AIResultDto
 }
 
 export type SignedUrlDto = {
-    signedUrl: string
+    signedUrl: string,
     publicUrl: string
 }
 
