@@ -1,20 +1,29 @@
 import {useState, useCallback, useRef, Suspense, useEffect} from "react";
-import {View, ActivityIndicator, TouchableOpacity, FlatList, Animated, Dimensions, StyleSheet} from "react-native";
+import {
+    View,
+    ActivityIndicator,
+    TouchableOpacity,
+    FlatList,
+    Animated,
+    Dimensions,
+    StyleSheet,
+    ScrollView
+} from "react-native";
 import YoutubePlayer from "react-native-youtube-iframe";
-import { useLocalSearchParams } from "expo-router";
+import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/glass/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
-import {Button, Text, useTheme, Divider} from "react-native-paper";
+import {Button, List, Text, useTheme} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
-import { useVoicePlayerControls } from "../../hooks/useVoicePlayerControls";
-import { useWatchVideo } from "../../hooks/usePlayback";
-import { useGetVideoChapters, useGetTutorial } from "../../hooks/useTutorial";
-import { formatTime, parseTimeString } from "../../models/tutorial";
+import {useWatchVideo} from "../../hooks/usePlayback";
+import {useGetVideoChapters, useGetTutorial} from "../../hooks/useTutorial";
+import {formatTime, parseTimeString} from "../../models/tutorial";
 import PremiumDialog from "../../components/premium/PremiumDialog";
 import EngagementBar from "../../components/video/EngagementBar";
 import {extractYoutubeId} from "../../utils/youtube"
-import { useVoice } from "../../utils/voiceContext";
+import {useVoice} from "../../utils/voiceContext";
 import TutorialHeader from "../../components/video/tutorialheader";
+import {Linking} from "react-native";
 
 export default function Tutorial() {
     return (
@@ -40,7 +49,7 @@ export function TutorialContent() {
     const slideAnim = useRef(new Animated.Value(screenHeight)).current;
     const width = Dimensions.get("window").width;
     const height = (width / 16) * 9;
-    const { registerHandlers } = useVoice();
+    const {registerHandlers} = useVoice();
 
     const onStateChange = useCallback(async (state: string) => {
         if (state === "ended") {
@@ -137,8 +146,10 @@ export function TutorialContent() {
     };
 
     return (
-        <ThemedView>
+        <ThemedView style={{flex: 1}}>
             {/*TODO SHOW CUSTOM UPLOADED VIDEOS*/}
+
+
             <YoutubePlayer
                 ref={playerRef}
                 height={height}
@@ -154,6 +165,76 @@ export function TutorialContent() {
                 }}
             />
 
+            <ScrollView
+                style={{flex: 1}}
+                contentContainerStyle={{paddingBottom: 300}}
+                showsVerticalScrollIndicator={false}
+            >
+                <TutorialHeader
+                    title={tutorial.title}
+                    theme={tutorial.theme}
+                    description={tutorial.description}
+                >
+                    <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 16}}>
+                        {videoChapters && videoChapters.length > 0 && (
+                            <Button onPress={handleShowChapters}>
+                                Toon Chapters
+                            </Button>
+                        )}
+                        <EngagementBar tutorialId={tutorial.id} />
+                    </View>
+                </TutorialHeader>
+
+                <List.Accordion
+                    title="Materialen"
+                    left={props => <List.Icon {...props} icon="hammer-screwdriver"/>}
+                >
+                    {tutorial.materials.map((material, index) => {
+                        const hasUrl = material.url && material.url.trim() !== "";
+
+                        return (
+                            <View key={index}>
+                                {hasUrl ? (
+                                    <TouchableOpacity onPress={() => Linking.openURL(material.url)}>
+                                        <List.Item
+                                            title={
+                                                <Text>
+                                                    <Text
+                                                        style={{
+                                                            color: theme.colors.primary,
+                                                            textDecorationLine: "underline",
+                                                        }}
+                                                    >
+                                                        {material.item}
+                                                    </Text>
+                                                    <Text style={{color: theme.colors.foreground}}>
+                                                        {" "}{material.amount}
+                                                    </Text>
+                                                </Text>
+                                            }
+                                        />
+                                    </TouchableOpacity>
+                                ) : (
+                                    <List.Item
+                                        title={
+                                            <Text>
+                                                <Text style={{color: theme.colors.foreground}}>
+                                                    {material.item}
+                                                </Text>
+                                                <Text style={{color: theme.colors.foreground}}>
+                                                    {" "}{material.amount}
+                                                </Text>
+                                            </Text>
+                                        }
+                                    />
+                                )}
+                            </View>
+                        );
+                    })}
+                </List.Accordion>
+
+            </ScrollView>
+
             {/* Control Bar */}
             <ThemedVideoMenu
                 isPlaying={playing}
@@ -164,21 +245,6 @@ export function TutorialContent() {
                 style={styles.controlBar}
             />
 
-            <TutorialHeader
-                title={tutorial.title}
-                theme={tutorial.theme}
-                description={tutorial.description}
-            >
-                <EngagementBar tutorialId={tutorial.id} />
-            </TutorialHeader>
-
-            {/* Show Chapters Button */}
-            {videoChapters && videoChapters.length > 0 && (
-                <Button onPress={handleShowChapters} style={styles.chapterButton}>
-                    Toon Chapters
-                </Button>
-            )}
-
             {/* Chapters Drawer */}
             {chaptersVisible && (
                 <>
@@ -186,30 +252,40 @@ export function TutorialContent() {
                         activeOpacity={1}
                         onPress={handleShowChapters}
                         style={styles.overlay}
+
                     />
                     <Animated.View style={[styles.drawer, {
                         position: "absolute",
+                        bottom: 0,
                         height: screenHeight * 0.4,
                         backgroundColor: theme.colors.background,
-                        transform: [{ translateY: slideAnim }]
+                        transform: [{translateY: slideAnim}]
                     }]}>
                         <View style={[styles.dragHandle, {
                             backgroundColor: theme.colors.primaryForeground,
                             alignSelf: "center",
-                        }]} />
+                        }]}/>
                         <Text
                             variant="titleMedium"
-                            style={{ marginBottom: 12, textAlign: "center", color: theme.colors.foreground }}
+                            style={{marginBottom: 12, textAlign: "center", color: theme.colors.foreground}}
                         >
                             Chapters
                         </Text>
                         <FlatList
                             data={videoChapters}
                             keyExtractor={(item, index) => String(index)}
-                            style={styles.chapterList}
-                            renderItem={({ item }) => (
+                            style={{
+                                borderRadius: 10, marginBottom: 50
+                            }}
+                            renderItem={({item, index}) => (
                                 <TouchableOpacity
-                                    style={styles.chapterItem}
+                                    style={{
+                                        height: 65,
+                                        paddingVertical: 14,
+                                        borderBottomWidth: 1,
+                                        borderBottomColor: theme.colors.foreground,
+                                        backgroundColor: theme.colors.backgroundMuted,
+                                    }}
                                     onPress={async () => {
                                         if (!playerRef.current) return;
                                         const allowed = await checkDailyLimit();
@@ -220,11 +296,27 @@ export function TutorialContent() {
                                         handleShowChapters();
                                     }}
                                 >
-                                    <View style={styles.chapterContent}>
-                                        <Text variant={"bodySmall"} style={styles.chapterText}>
-                                            {`${formatTime(parseTimeString(item.startTime))}`}
+                                    <View style={{
+                                        flexDirection: "row",
+                                        justifyContent: "space-between",
+                                        paddingHorizontal: 10
+                                    }}>
+                                        <Text
+                                            style={{
+                                                width: 80, // reserve space
+                                                color: theme.colors.foreground
+                                            }}
+                                        >
+                                            {`${index + 1}.   ${formatTime(parseTimeString(item.startTime))}`}
                                         </Text>
-                                        <Text variant={"bodySmall"} style={styles.chapterText}>
+                                        <Text
+                                            style={{
+                                                textAlign: "right",
+                                                color: theme.colors.foreground
+                                            }}
+                                            numberOfLines={2} // optional: prevent crazy long overflow
+                                            ellipsizeMode="tail"
+                                        >
                                             {item.chapterTitle}
                                         </Text>
                                     </View>
@@ -235,7 +327,8 @@ export function TutorialContent() {
                 </>
             )}
 
-            <PremiumDialog visible={dialogVisible} setVisible={setDialogVisible} extraMessage={"Jouw dagelijkse limiet werdt bereikt."} />
+            <PremiumDialog visible={dialogVisible} setVisible={setDialogVisible}
+                           extraMessage={"Jouw dagelijkse limiet werdt bereikt."}/>
         </ThemedView>
     );
 }
@@ -246,12 +339,6 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         marginBottom: 60,
-    },
-    chapterButton: {
-        marginTop: 12,
-        backgroundColor: "#6200ee",
-        paddingVertical: 10,
-        borderRadius: 8,
     },
     overlay: {
         position: "absolute",
@@ -267,7 +354,7 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 16,
         elevation: 8,
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: -2 },
+        shadowOffset: {width: 0, height: -2},
         shadowOpacity: 0.2,
         shadowRadius: 6,
     },
@@ -276,18 +363,6 @@ const styles = StyleSheet.create({
         height: 4,
         borderRadius: 5,
         marginBottom: 16,
-    },
-    chapterList: {
-        borderRadius: 10,
-        marginBottom: 50,
-    },
-    chapterContent: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        paddingHorizontal: 10,
-    },
-    chapterText: {
-        color: "#000",
     },
     textContainer: {
         paddingHorizontal: 16,
@@ -306,11 +381,5 @@ const styles = StyleSheet.create({
     },
     divider: {
         marginVertical: 16,
-    },
-    chapterItem: {
-        paddingVertical: 14,
-        borderBottomWidth: 1,
-        borderBottomColor: "#ddd",
-        backgroundColor: "#f0f0f0",
-    },
+    }
 });

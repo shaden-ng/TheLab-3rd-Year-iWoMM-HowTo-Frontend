@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useTutorialEngagement} from "../../hooks/useEngagement";
-import {View, Text, StyleSheet} from "react-native";
+import {View, StyleSheet} from "react-native";
+import { Icon, Text } from "react-native-paper";
 
 interface EngagementBarProps {
     tutorialId: string;
@@ -11,7 +12,7 @@ export default function EngagementBar({tutorialId}: EngagementBarProps) {
 
     return (
         <View style={styles.container}>
-            <Text style={styles.text}>❤ {engagement.likes} Likes</Text>
+            <Text variant={"headlineSmall"}><Icon source={"heart-outline"} size={25}/> {engagement.likes}</Text>
         </View>
     );
 }
@@ -19,14 +20,6 @@ export default function EngagementBar({tutorialId}: EngagementBarProps) {
 const styles = StyleSheet.create({
     container: {
         flexDirection: "row",
-        justifyContent: "flex-start",
-        padding: 10,
-        marginTop: 16,
-    },
-    text: {
-        fontSize: 16,
-        color: "#fff",
-        fontWeight: "600", // Lighter weight for a sophisticated look
-        marginRight: 8,
+        justifyContent: "flex-end",
     },
 });
