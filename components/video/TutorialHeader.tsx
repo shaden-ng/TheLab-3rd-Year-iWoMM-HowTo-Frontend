@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, LayoutAnimation, Platform, UIManager } from "react-native";
+import { View, Platform, UIManager } from "react-native";
 import { Card, Text, Icon } from "react-native-paper";
 import { useTheme } from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";

@@ -13,7 +13,7 @@ import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/glass/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
-import {Button, Divider, Icon, List, Text, useTheme} from "react-native-paper";
+import {Icon, List, Text, useTheme} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
 import {useWatchVideo} from "../../hooks/usePlayback";
 import {useGetVideoChapters, useGetTutorial} from "../../hooks/useTutorial";
