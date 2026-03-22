@@ -1,14 +1,14 @@
 import ThemedView from "../../components/glass/ThemedView";
-import {Icon, Card, Chip, IconButton, Text, useTheme} from "react-native-paper";
+import {Icon, Chip, Text, useTheme} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
 import {Suspense, useState} from "react";
 import {useSearchTutorial} from "../../hooks/useTutorial";
-import {useLocalSearchParams, useRouter} from "expo-router";
+import {useLocalSearchParams} from "expo-router";
 import {FlatList} from "react-native";
 import {CustomTheme} from "../../constants/Colors";
 import {useVideosAmountLeft} from "../../hooks/usePlayback";
 import PremiumDialog from "../../components/premium/PremiumDialog";
-import {extractYoutubeId, youtubeThumbnailMaker} from "../../utils/youtube"
+import {extractYoutubeId} from "../../utils/youtube"
 import TutorialCard from "../../components/TutorialCard";
 
 export default function Tutorials() {
@@ -25,7 +25,6 @@ function TutorialList() {
     const {query} = useLocalSearchParams<{ query: string }>();
     const theme = useTheme<CustomTheme>();
     const {tutorials, aiResult} = useSearchTutorial(query);
-    const router = useRouter();
     const {amount} = useVideosAmountLeft();
     const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
 
@@ -56,52 +55,6 @@ function TutorialList() {
                         <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
                             AI aanbeveling
                         </Text>
-
-                        {/*<Card*/}
-                        {/*    style={[*/}
-                        {/*        styles.card,*/}
-                        {/*        {*/}
-                        {/*            backgroundColor: theme.colors.card,*/}
-                        {/*            borderColor: theme.colors.border,*/}
-                        {/*        },*/}
-                        {/*    ]}*/}
-                        {/*    mode="elevated"*/}
-                        {/*    onPress={() => {*/}
-                        {/*        router.push({*/}
-                        {/*            pathname: "/tutorial",*/}
-                        {/*            params: {tutorialId: aiResult.id}*/}
-                        {/*        })*/}
-                        {/*    }}*/}
-                        {/*>*/}
-                        {/*    <View style={styles.thumbnailContainer}>*/}
-                        {/*        <Card.Cover*/}
-                        {/*            style={styles.thumbnail}*/}
-                        {/*            source={{*/}
-                        {/*                uri: youtubeThumbnailMaker(extractYoutubeId(aiResult.videoUrl)),*/}
-                        {/*            }}*/}
-                        {/*        />*/}
-                        {/*        <View style={styles.chip}>*/}
-                        {/*            <Chip icon="hammer-screwdriver" compact style={{backgroundColor: theme.colors.backgroundSecondary}}>{aiResult.materials.length}</Chip>*/}
-                        {/*        </View>*/}
-                        {/*        <View style={styles.overlay}>*/}
-                        {/*            <IconButton*/}
-                        {/*                icon="play-circle-outline"*/}
-                        {/*                size={60}*/}
-                        {/*                iconColor="white"*/}
-                        {/*            />*/}
-                        {/*        </View>*/}
-
-                        {/*        <View style={styles.titleOverlay}>*/}
-                        {/*            <Text*/}
-                        {/*                variant="titleMedium"*/}
-                        {/*                style={styles.thumbnailTitle}*/}
-                        {/*                numberOfLines={2}*/}
-                        {/*            >*/}
-                        {/*                {aiResult.title}*/}
-                        {/*            </Text>*/}
-                        {/*        </View>*/}
-                        {/*    </View>*/}
-                        {/*</Card>*/}
                         <TutorialCard tutorial={aiResult} videoId={extractYoutubeId(aiResult.videoUrl)} />
                     </View>
                 )}

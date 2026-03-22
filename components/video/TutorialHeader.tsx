@@ -58,7 +58,7 @@ export default function TutorialHeader({title, theme, description, children}:Tut
             {expanded && (
                 <View
                     style={{
-                        marginTop: 10,
+                        marginTop: 10, // TODO abir maybe instead of marginTop try replacing it with margin (see if that looks better to u)
                         padding: 16,
                         borderRadius: 16,
                         backgroundColor: themeColors.colors.backgroundSecondary,

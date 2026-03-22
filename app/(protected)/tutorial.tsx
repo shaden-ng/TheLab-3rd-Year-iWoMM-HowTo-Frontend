@@ -13,7 +13,7 @@ import YoutubePlayer from "react-native-youtube-iframe";
 import {useLocalSearchParams} from "expo-router";
 import ThemedView from "../../components/glass/ThemedView";
 import ThemedVideoMenu from "../../components/video/ThemedVideoMenu";
-import {Button, List, Text, useTheme} from "react-native-paper";
+import {Button, Divider, Icon, List, Text, useTheme} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
 import {useWatchVideo} from "../../hooks/usePlayback";
 import {useGetVideoChapters, useGetTutorial} from "../../hooks/useTutorial";
@@ -149,7 +149,6 @@ export function TutorialContent() {
         <ThemedView style={{flex: 1}}>
             {/*TODO SHOW CUSTOM UPLOADED VIDEOS*/}
 
-
             <YoutubePlayer
                 ref={playerRef}
                 height={height}
@@ -175,64 +174,126 @@ export function TutorialContent() {
                     theme={tutorial.theme}
                     description={tutorial.description}
                 >
-                    <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 16}}>
+                    <View style={{flexDirection: "row", justifyContent: "space-between", marginTop: 16}}>
                         {videoChapters && videoChapters.length > 0 && (
-                            <Button onPress={handleShowChapters}>
-                                Toon Chapters
-                            </Button>
+                            <TouchableOpacity
+                                onPress={handleShowChapters}
+                                activeOpacity={0.8}
+                                style={{
+                                    flexDirection: "row",
+                                    alignItems: "center",
+                                    paddingHorizontal: 14,
+                                    paddingVertical: 8,
+                                    borderRadius: 20,
+                                    backgroundColor: theme.colors.primary + "20", // subtle tint
+                                    borderWidth: 1,
+                                    borderColor: theme.colors.primary + "40",
+                                }}
+                            >
+                                <Icon
+                                    source="format-list-bulleted"
+                                    size={18}
+                                    color={theme.colors.primary}
+                                />
+                                <Text
+                                    style={{
+                                        color: theme.colors.primary,
+                                    }}
+                                >
+                                    Toon Chapters
+                                </Text>
+                            </TouchableOpacity>
                         )}
-                        <EngagementBar tutorialId={tutorial.id} />
+                        <EngagementBar tutorialId={tutorial.id}/>
                     </View>
+
                 </TutorialHeader>
 
-                <List.Accordion
-                    title="Materialen"
-                    left={props => <List.Icon {...props} icon="hammer-screwdriver"/>}
-                >
-                    {tutorial.materials.map((material, index) => {
-                        const hasUrl = material.url && material.url.trim() !== "";
+                <View style={{marginTop: 16}}>
+                    <List.Accordion
+                        title="Materialen"
+                        left={props => <List.Icon {...props} icon="hammer-screwdriver"/>}
+                    >
+                        {tutorial.materials.map((material, index) => {
+                            const hasUrl = material.url && material.url.trim() !== "";
 
-                        return (
-                            <View key={index}>
-                                {hasUrl ? (
-                                    <TouchableOpacity onPress={() => Linking.openURL(material.url)}>
+                            return (
+                                <View key={index} style={{
+                                    backgroundColor: theme.colors.background,
+                                    borderColor: theme.colors.card,
+                                    borderWidth: 1
+                                }}>
+                                    {hasUrl ? (
+                                        <TouchableOpacity onPress={() => Linking.openURL(material.url)}>
+                                            <List.Item
+                                                contentStyle={{flex: 1}}
+                                                title={
+                                                    <View style={{
+                                                        flexDirection: "row",
+                                                        justifyContent: "space-between",
+                                                        width: "90%",
+                                                    }}>
+                                                        <Text variant={"titleMedium"}
+                                                              style={{color: theme.colors.foreground}}
+                                                        >
+                                                            {material.amount}
+                                                        </Text>
+                                                        <View
+                                                            style={{
+                                                                flexDirection: "row",
+                                                                alignItems: "center",
+                                                                gap: 6, // optional (RN 0.71+)
+                                                            }}
+                                                        >
+                                                            <Text
+                                                                variant="titleMedium"
+                                                                style={{
+                                                                    color: theme.colors.primary,
+                                                                    textDecorationLine: "underline",
+                                                                }}
+                                                            >
+                                                                {material.item}
+                                                            </Text>
+
+                                                            <Icon
+                                                                size={18}
+                                                                source={"cart-variant"} //card-search, shopping-search,shopping-search-outline, tag-search, tag-search-outline, arrow-top-right, cart-arrow-right, tag-arrow-right, cart, cart-outline
+                                                                color={theme.colors.primary}
+                                                            />
+                                                        </View>
+                                                    </View>
+                                                }
+                                            />
+                                        </TouchableOpacity>
+                                    ) : (
                                         <List.Item
+                                            contentStyle={{flex: 1}}
                                             title={
-                                                <Text>
+                                                <View style={{
+                                                    flexDirection: "row",
+                                                    justifyContent: "space-between",
+                                                    width: "90%"
+                                                }}>
                                                     <Text
-                                                        style={{
-                                                            color: theme.colors.primary,
-                                                            textDecorationLine: "underline",
-                                                        }}
-                                                    >
+                                                        variant={"titleMedium"}
+                                                        style={{color: theme.colors.foreground}}>
+                                                        {material.amount}
+                                                    </Text>
+                                                    <Text
+                                                        variant={"titleMedium"}
+                                                        style={{color: theme.colors.foreground}}>
                                                         {material.item}
                                                     </Text>
-                                                    <Text style={{color: theme.colors.foreground}}>
-                                                        {" "}{material.amount}
-                                                    </Text>
-                                                </Text>
+                                                </View>
                                             }
                                         />
-                                    </TouchableOpacity>
-                                ) : (
-                                    <List.Item
-                                        title={
-                                            <Text>
-                                                <Text style={{color: theme.colors.foreground}}>
-                                                    {material.item}
-                                                </Text>
-                                                <Text style={{color: theme.colors.foreground}}>
-                                                    {" "}{material.amount}
-                                                </Text>
-                                            </Text>
-                                        }
-                                    />
-                                )}
-                            </View>
-                        );
-                    })}
-                </List.Accordion>
 
+                                    )}
+                                </View>
+                            );
+                        })}
+                    </List.Accordion>
+                </View>
             </ScrollView>
 
             {/* Control Bar */}
