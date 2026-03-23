@@ -29,16 +29,9 @@ export type NewTutorialDto = {
     materials: Material[],
 };
 
-export type AIResultDto = {
-    text: string,
-    timestamp: number,
-    video: string,
-    tutorialId: string
-};
-
 export type SearchResponse = {
     tutorials: Tutorial[],
-    aiResult: AIResultDto
+    aiResult: Tutorial
 }
 
 export type SignedUrlDto = {
