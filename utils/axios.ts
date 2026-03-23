@@ -4,10 +4,10 @@ import {AuthStorage} from "../services/keycloak/auth-storage";
 import {Platform} from "react-native";
 
 export const api = axios.create({
-    baseURL: `${getBackendUrl(BACKEND_URL) }`,
+    baseURL: `${/*getBackendUrl*/(BACKEND_URL) }`,
 });
 
-console.log('Backend URL:', getBackendUrl(BACKEND_URL));
+console.log('Backend URL:', /*getBackendUrl(*/BACKEND_URL)/*)*/;
 
 // Attach bearer token to every request
 api.interceptors.request.use(
@@ -20,9 +20,9 @@ api.interceptors.request.use(
     (error) => Promise.reject(error)
 );
 
-function getBackendUrl(baseUrl: string): string {
-    if (Platform.OS === 'android') {
-        return baseUrl.replace('localhost', '10.0.2.2'); //todo comment for extern phone
-    }
-    return baseUrl;
-}
+// function getBackendUrl(baseUrl: string): string {
+//     if (Platform.OS === 'android') {
+//         // return baseUrl.replace('localhost', '10.0.2.2'); //todo comment for extern phone
+//     }
+//     return baseUrl;
+// }

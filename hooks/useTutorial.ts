@@ -3,7 +3,7 @@ import {
     getAllTutorialThemes, getVideoChapters, searchTutorial, addTutorial, getTutorial,
     getTutorialsByCreator
 } from "../services/tutorialService";
-import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
+import {useMutation, useQuery, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
 
 export function useSearchTutorial(query: string) {
     const { data} = useSuspenseQuery<SearchResponse>({
@@ -65,13 +65,14 @@ export function useGetTutorial(tutorialId: string) {
     };
 }
 
-export function useGetTutorialsByCreator() {
-    const {data: tutorials} = useSuspenseQuery<Tutorial[]>({
+export function useGetTutorialsByCreator(enabled: boolean) {
+    const { data: tutorials } = useQuery<Tutorial[]>({
         queryKey: ["myTutorials"],
-        queryFn: () => getTutorialsByCreator()
-    })
+        queryFn: () => getTutorialsByCreator(),
+        enabled, // 👈 THIS is the key
+    });
 
     return {
-        tutorials: tutorials,
+        tutorials,
     };
 }

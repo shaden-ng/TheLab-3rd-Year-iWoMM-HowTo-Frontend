@@ -50,7 +50,7 @@ export function ProfileContent() {
     const router = useRouter();
     const [confirmedDialogVisible, setConfirmedDialogVisible] = useState(false);
     const {mutate} = useSendCreatorRequest();
-    const {tutorials} = useGetTutorialsByCreator();
+    const {tutorials} = useGetTutorialsByCreator(user.isCreator);
 
     const handleChangePhoto = async () => {
         const uri = await chooseProfilePicture();
@@ -212,7 +212,7 @@ export function ProfileContent() {
                         </Card>
                     )}
 
-                    {user.isCreator && (
+                    {user.isCreator && tutorials && (
                         <View style={{marginBottom: 150}}>
                             {tutorials.map((tutorial) => (
                                 <TutorialCard
