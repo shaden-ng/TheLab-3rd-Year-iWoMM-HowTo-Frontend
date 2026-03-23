@@ -4,7 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 import {CustomTheme} from "../constants/Colors";
 import {useState} from "react";
-import {getSignedUrl, uploadVideoToGCS} from "../services/tutorialService";
+import {getSignedUrl, uploadVideoToGCS} from "../services/googleStorageService";
 
 interface VideoUploadModalProps {
     visible: boolean;
@@ -39,7 +39,7 @@ export default function VideoUploadModal({ visible, onDismiss, setVideo, setThum
         const asset = result.assets[0];
         const localVideoUri = asset.uri;
 
-        // generate thumbnail TODO UPLOAD TO BUCKET so we can use in tutorials page
+        // generate thumbnail TODO UPLOAD TO BUCKET so we can use in tutorials and profile page
         try {
             const { uri } = await VideoThumbnails.getThumbnailAsync(localVideoUri, {
                 time: 100000, // 100 second into the video

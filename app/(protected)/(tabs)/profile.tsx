@@ -53,7 +53,7 @@ export function ProfileContent() {
 
     const handleChangePhoto = async () => {
         const uri = await chooseProfilePicture();
-
+        //TODO upload to google cloud
         if (uri) {
             setLocalImage(String(uri));
             await updateProfile({

@@ -1,6 +1,6 @@
-import {SignedUrlDto, Tutorial, VideoChapters, NewTutorialDto, SearchResponse} from "../models/tutorial";
+import {Tutorial, VideoChapters, NewTutorialDto, SearchResponse} from "../models/tutorial";
 import {
-    getAllTutorialThemes, getSignedUrl, getVideoChapters, searchTutorial, addTutorial, getTutorial,
+    getAllTutorialThemes, getVideoChapters, searchTutorial, addTutorial, getTutorial,
     getTutorialsByCreator
 } from "../services/tutorialService";
 import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
@@ -38,16 +38,16 @@ export function useGetAllTutorialThemes() {
     };
 }
 
-export function useGetSignedUrl(filename: string) {
-    const {data: signedUrl} = useSuspenseQuery<SignedUrlDto>({
-        queryKey: ["signedUrl", filename],
-        queryFn: () => getSignedUrl(filename)
-    })
-
-    return {
-        signedUrl: signedUrl,
-    };
-}
+// export function useGetSignedUrl(filename: string) {
+//     const {data: signedUrl} = useSuspenseQuery<SignedUrlDto>({
+//         queryKey: ["signedUrl", filename],
+//         queryFn: () => getSignedUrl(filename)
+//     })
+//
+//     return {
+//         signedUrl: signedUrl,
+//     };
+// }
 
 export function useAddTutorial() {
     const queryClient = useQueryClient()
@@ -55,7 +55,7 @@ export function useAddTutorial() {
             mutationFn: (newTutorial: NewTutorialDto) => {
                 return addTutorial(newTutorial)
             },
-            onSuccess: () => queryClient.invalidateQueries({queryKey: ['searchTutorial']}),
+            onSuccess: () => queryClient.invalidateQueries({queryKey: ['searchTutorial', 'myTutorials']}),
         })
 
     return {
