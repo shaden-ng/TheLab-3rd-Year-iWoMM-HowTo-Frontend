@@ -3,7 +3,6 @@ import {CLIENT_ID, KC_REALM, KC_URL} from '@env';
 import {AuthStorage} from './auth-storage';
 import {JWTUtils} from './jwt-utils';
 import * as AuthSession from 'expo-auth-session';
-import {Platform} from "react-native";
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -26,7 +25,6 @@ export interface KeycloakConfig {
     url: string;
     realm: string;
     clientId: string;
-    // redirectUri: string;
 }
 
 export class KeycloakService {
@@ -57,7 +55,7 @@ export class KeycloakService {
             const authRequest = new AuthSession.AuthRequest({
                 clientId: this.config.clientId,
                 redirectUri,
-                scopes: ['openid', 'profile', 'email'], // Todo what does this do
+                scopes: ['openid', 'profile', 'email'],
                 usePKCE: true,
             });
             // Prompt for authentication
@@ -68,7 +66,7 @@ export class KeycloakService {
                 const code = result.params.code;
                 const error = result.params.error;
 
-                // 🔥 GET PKCE CODE VERIFIER
+                // GET PKCE CODE VERIFIER
                 const codeVerifier = authRequest.codeVerifier;
 
                 if (error) {
@@ -340,21 +338,9 @@ export class KeycloakService {
 
 }
 
-
-// function getKeycloakUrl(baseUrl: string): string {
-//     // If running on Android emulator, replace localhost with 10.0.2.2
-//     if (Platform.OS === 'android' && baseUrl.includes('localhost')) {
-//         // const url = baseUrl.replace('localhost', '10.0.2.2'); //todo comment for extern phone
-//         console.log('Android emulator detected: converting keycloak localhost to 10.0.2.2');
-//         // console.log('Keycloak URL:', url); //todo comment for extern phone
-//         // return url; //todo comment for extern phone
-//     }
-//     return baseUrl;
-// }
-
 export async function testKeycloakConnection(): Promise<boolean> {
     try {
-        const baseUrl = /*getKeycloakUrl(*/keycloakConfig.url/*)*/;
+        const baseUrl = keycloakConfig.url;
         const testUrl = `${baseUrl}/realms/${keycloakConfig.realm}/.well-known/openid-configuration`;
 
         const response = await fetch(testUrl);
@@ -373,16 +359,11 @@ export async function testKeycloakConnection(): Promise<boolean> {
 
 }
 
-
-// Get base URL from environment and apply platform conversion
-const baseKeycloakUrl = `${KC_URL}`;
-const keycloakUrl = /*getKeycloakUrl(*/baseKeycloakUrl/*)*/;
-
+const keycloakUrl = `${KC_URL}`;
 export const keycloakConfig: KeycloakConfig = {
-    url: keycloakUrl, //mss auth erachter
+    url: keycloakUrl,
     realm: `${KC_REALM}`,
     clientId: `${CLIENT_ID}`,
-    // redirectUri: 'howto-app://register'
 };
 
 

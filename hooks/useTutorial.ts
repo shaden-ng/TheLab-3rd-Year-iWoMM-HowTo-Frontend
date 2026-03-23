@@ -69,7 +69,7 @@ export function useGetTutorialsByCreator(enabled: boolean) {
     const { data: tutorials } = useQuery<Tutorial[]>({
         queryKey: ["myTutorials"],
         queryFn: () => getTutorialsByCreator(),
-        enabled, // 👈 THIS is the key
+        enabled, //so that it isn't get when user is not a creator
     });
 
     return {
