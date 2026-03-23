@@ -1,14 +1,15 @@
 import ThemedView from "../../components/glass/ThemedView";
-import {Icon, Card, Chip, IconButton, Text, useTheme} from "react-native-paper";
+import {Icon, Chip, Text, useTheme} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
 import {Suspense, useState} from "react";
 import {useSearchTutorial} from "../../hooks/useTutorial";
-import {useLocalSearchParams, useRouter} from "expo-router";
+import {useLocalSearchParams} from "expo-router";
 import {FlatList} from "react-native";
 import {CustomTheme} from "../../constants/Colors";
 import {useVideosAmountLeft} from "../../hooks/usePlayback";
 import PremiumDialog from "../../components/premium/PremiumDialog";
-import {extractYoutubeId, youtubeThumbnailMaker} from "../../utils/youtube"
+import {extractYoutubeId} from "../../utils/youtube"
+import TutorialCard from "../../components/TutorialCard";
 
 export default function Tutorials() {
     return (
@@ -24,7 +25,6 @@ function TutorialList() {
     const {query} = useLocalSearchParams<{ query: string }>();
     const theme = useTheme<CustomTheme>();
     const {tutorials, aiResult} = useSearchTutorial(query);
-    const router = useRouter();
     const {amount} = useVideosAmountLeft();
     const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
 
@@ -43,7 +43,7 @@ function TutorialList() {
                 ) : (
                     <Text
                         variant="headlineLarge"
-                        style={{ color: theme.colors.foregroundSecondary }}
+                        style={{color: theme.colors.foregroundSecondary}}
                     >
                         {amount}
                     </Text>
@@ -51,48 +51,14 @@ function TutorialList() {
             </Chip>
             <View style={styles.container}>
                 {aiResult && (
-                    <>
+                    <View>
                         <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
                             AI aanbeveling
                         </Text>
-
-                        <Card
-                            style={[styles.card, {backgroundColor: theme.colors.card, borderColor: theme.colors.border, borderWidth: 1}]}
-                            mode="contained"
-                            onPress={() => {
-                                if (aiResult.tutorialId) {
-                                    router.push({
-                                        pathname: "/tutorial",
-                                        params: { tutorialId: aiResult.tutorialId }
-                                    })
-                                }
-                            }}
-                        >
-                            <Card.Title
-                                title={aiResult.text}
-                                titleVariant="titleMedium"
-                                titleStyle={{fontWeight: "bold", color: theme.colors.black}}
-                            />
-
-                            <View>
-                                <Card.Cover
-                                    source={{
-                                        uri: youtubeThumbnailMaker(extractYoutubeId(aiResult.video))
-                                    }}
-                                />
-
-                                <View style={styles.overlay}>
-                                    <IconButton
-                                        icon="play-circle-outline"
-                                        size={60}
-                                        iconColor="white"
-                                    />
-                                </View>
-                            </View>
-                        </Card>
-                    </>
+                        <TutorialCard tutorial={aiResult} videoId={extractYoutubeId(aiResult.videoUrl)} />
+                    </View>
                 )}
-                <Text style={[ styles.text, {color: theme.colors.primaryForeground}]}>
+                <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
                     Relevante video's
                 </Text>
                 <FlatList
@@ -106,69 +72,16 @@ function TutorialList() {
                             : null;
 
                         return (
-                            <Card
-                                style={[
-                                    styles.card,
-                                    {
-                                        backgroundColor: theme.colors.card,
-                                        borderColor: theme.colors.border,
-                                    },
-                                ]}
-                                mode="elevated"
-                                onPress={() =>
-                                    item.videoUrl &&
-                                    router.push({
-                                        pathname: "/tutorial",
-                                        params: {tutorialId: item.id},
-                                    })
-                                }
-                            >
-                                {/*<Card.Title titleVariant={"titleMedium"} title={item.title}*/}
-                                {/*            titleStyle={{*/}
-                                {/*                fontWeight: "bold",*/}
-                                {/*                color: theme.colors.black*/}
-                                {/*            }}*/}
-                                {/*/>*/}
-
+                            <View>
                                 {videoId && (
-                                    <View style={styles.thumbnailContainer}>
-                                        <Card.Cover
-                                            style={styles.thumbnail}
-                                            source={{
-                                                uri: youtubeThumbnailMaker(videoId),
-                                            }}
-                                        />
-                                        <View style={styles.chip}>
-                                            <Chip icon="hammer-screwdriver" compact style={{backgroundColor: theme.colors.backgroundSecondary}}>
-                                                {item.materials.length}
-                                            </Chip>
-                                        </View>
-
-                                        <View style={styles.overlay}>
-                                            <IconButton
-                                                icon="play-circle-outline"
-                                                size={60}
-                                                iconColor="white"
-                                            />
-                                        </View>
-
-                                        <View style={styles.titleOverlay}>
-                                            <Text
-                                                variant="titleMedium"
-                                                style={styles.thumbnailTitle}
-                                                numberOfLines={2}
-                                            >
-                                                {item.title}
-                                            </Text>
-                                        </View>
-                                    </View>
+                                    <TutorialCard tutorial={item} videoId={videoId}/>
                                 )}
-                            </Card>
+                            </View>
                         );
                     }}
                 />
             </View>
-            <PremiumDialog visible={premiumDialogVisible} setVisible={setPremiumDialogVisible} />
+            <PremiumDialog visible={premiumDialogVisible} setVisible={setPremiumDialogVisible}/>
         </ThemedView>
     );
 }
@@ -207,7 +120,7 @@ const styles = StyleSheet.create({
         marginBottom: 8,
     },
     listContent: {
-        paddingBottom: 200
+        paddingBottom: 500
     },
     titleOverlay: {
         position: "absolute",
