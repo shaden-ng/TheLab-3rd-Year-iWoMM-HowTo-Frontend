@@ -21,6 +21,9 @@ import {chooseProfilePicture} from "../../../services/imageService";
 import {useRouter} from "expo-router";
 import Stat from "../../../components/Stat"
 import ConfirmedDialog from "../../../components/premium/ConfirmedDialog";
+import {useGetTutorialsByCreator} from "../../../hooks/useTutorial";
+import TutorialCard from "../../../components/TutorialCard";
+import {extractYoutubeId} from "../../../utils/youtube";
 
 export default function Profile() {
     return (
@@ -44,8 +47,9 @@ export function ProfileContent() {
     const [isEditing, setIsEditing] = useState(false);
     const [username, setUsername] = useState(user.username);
     const router = useRouter();
-    const [confirmedDialogVisible, setConfirmedDialogVisible]= useState(false);
-    const { mutate } = useSendCreatorRequest();
+    const [confirmedDialogVisible, setConfirmedDialogVisible] = useState(false);
+    const {mutate} = useSendCreatorRequest();
+    const {tutorials} = useGetTutorialsByCreator();
 
     const handleChangePhoto = async () => {
         const uri = await chooseProfilePicture();
@@ -173,16 +177,19 @@ export function ProfileContent() {
                             mode="elevated"
                         >
                             <Card.Content style={styles.creatorCardContent}>
-                                <Text variant={"headlineMedium"} style={[styles.creatorTitle, {color: theme.colors.foreground}]}>
+                                <Text variant={"headlineMedium"}
+                                      style={[styles.creatorTitle, {color: theme.colors.foreground}]}>
                                     Word Creator 🎬
                                 </Text>
-                                <Text variant={"bodyLarge"} style={[styles.creatorDescription, {color: theme.colors.foregroundSecondary}]}>
+                                <Text variant={"bodyLarge"}
+                                      style={[styles.creatorDescription, {color: theme.colors.foregroundSecondary}]}>
                                     Sluit je aan bij onze creator community!{"\n"}
                                     Maak je eigen tutorials, help en inspireer anderen...{"\n"}{"\n"}
                                     Bereik duizenden gebruikers met je content.{"\n"}
                                     Laat zien wat je kan en maak het verschil!{"\n"}{"\n"}
                                     Bovendien kan je van een {""}
-                                    <Text variant={"titleMedium"} style={[styles.highlight, {color: theme.colors.warning}]}>
+                                    <Text variant={"titleMedium"}
+                                          style={[styles.highlight, {color: theme.colors.warning}]}>
                                         GRATIS
                                     </Text>
                                     {""} premium abonnement genieten!
@@ -199,9 +206,26 @@ export function ProfileContent() {
                             </Card.Content>
                         </Card>
                     )}
+
+                    {user.isCreator && (
+                        <View style={{marginBottom: 150}}>
+                            {tutorials.map((tutorial) => (
+                                <TutorialCard
+                                    key={tutorial.id}
+                                    tutorial={tutorial}
+                                    videoId={extractYoutubeId(tutorial.videoUrl)}
+                                />
+                            ))}
+                        </View>
+                    )}
+
                 </ScrollView>
             </SafeAreaView>
-            <ConfirmedDialog onDismiss={() => setConfirmedDialogVisible(false)} visible={confirmedDialogVisible} title={"Aanvraag Verstuurd! 🎉"} extraMessage={"Bedankt voor je aanvraag! We hebben alles goed ontvangen en nemen dit zo snel mogelijk onder de loep."} message={"Bedenk al in de tussen tijd waarover jij een HowTo video wil maken 😜"} buttonText={"Super!"} path={"/profile"}/>
+            <ConfirmedDialog onDismiss={() => setConfirmedDialogVisible(false)} visible={confirmedDialogVisible}
+                             title={"Aanvraag Verstuurd! 🎉"}
+                             extraMessage={"Bedankt voor je aanvraag! We hebben alles goed ontvangen en nemen dit zo snel mogelijk onder de loep."}
+                             message={"Bedenk al in de tussen tijd waarover jij een HowTo video wil maken 😜"}
+                             buttonText={"Super!"} path={"/profile"}/>
         </ThemedView>
 
     );

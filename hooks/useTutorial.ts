@@ -1,5 +1,8 @@
 import {SignedUrlDto, Tutorial, VideoChapters, NewTutorialDto, SearchResponse} from "../models/tutorial";
-import {getAllTutorialThemes, getSignedUrl, getVideoChapters, searchTutorial, addTutorial, getTutorial} from "../services/tutorialService";
+import {
+    getAllTutorialThemes, getSignedUrl, getVideoChapters, searchTutorial, addTutorial, getTutorial,
+    getTutorialsByCreator
+} from "../services/tutorialService";
 import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
 
 export function useSearchTutorial(query: string) {
@@ -70,5 +73,16 @@ export function useGetTutorial(tutorialId: string) {
 
     return {
         tutorial: tutorial
+    };
+}
+
+export function useGetTutorialsByCreator() {
+    const {data: tutorials} = useSuspenseQuery<Tutorial[]>({
+        queryKey: ["myTutorials"],
+        queryFn: () => getTutorialsByCreator()
+    })
+
+    return {
+        tutorials: tutorials,
     };
 }

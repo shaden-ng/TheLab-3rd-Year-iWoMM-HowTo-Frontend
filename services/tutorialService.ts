@@ -68,3 +68,8 @@ export async function getTutorial(tutorialId: string) {
     const {data: tutorial} = await api.get<Tutorial>(`/api/tutorials/${tutorialId}`);
     return tutorial;
 }
+
+export async function getTutorialsByCreator() {
+    const {data: tutorial} = await api.get<Tutorial[]>(`/api/tutorials/mine`);
+    return tutorial;
+}
