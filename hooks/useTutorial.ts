@@ -38,17 +38,6 @@ export function useGetAllTutorialThemes() {
     };
 }
 
-// export function useGetSignedUrl(filename: string) {
-//     const {data: signedUrl} = useSuspenseQuery<SignedUrlDto>({
-//         queryKey: ["signedUrl", filename],
-//         queryFn: () => getSignedUrl(filename)
-//     })
-//
-//     return {
-//         signedUrl: signedUrl,
-//     };
-// }
-
 export function useAddTutorial() {
     const queryClient = useQueryClient()
     const { mutate, isPending, isError,} = useMutation({

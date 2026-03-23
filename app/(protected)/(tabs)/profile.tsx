@@ -24,6 +24,7 @@ import ConfirmedDialog from "../../../components/premium/ConfirmedDialog";
 import {useGetTutorialsByCreator} from "../../../hooks/useTutorial";
 import TutorialCard from "../../../components/TutorialCard";
 import {extractYoutubeId} from "../../../utils/youtube";
+import {getSignedUrl, uploadImageToGCS} from "../../../services/googleStorageService";
 
 export default function Profile() {
     return (
@@ -53,14 +54,18 @@ export function ProfileContent() {
 
     const handleChangePhoto = async () => {
         const uri = await chooseProfilePicture();
-        //TODO upload to google cloud
-        if (uri) {
-            setLocalImage(String(uri));
-            await updateProfile({
-                profilePicture: uri
-            });
-        }
-    };
+
+        if (!uri) return null;
+
+        const fileName = uri.split("/").pop()!;
+
+        const signedUrlDto = await getSignedUrl(fileName);
+
+        await uploadImageToGCS(uri, signedUrlDto.signedUrl);
+
+        setLocalImage(signedUrlDto.publicUrl);
+        await updateProfile({profilePicture: signedUrlDto.publicUrl});
+    }
 
     const handleLogout = async () => {
         const storedTokens = await keycloakService.getStoredTokens();
