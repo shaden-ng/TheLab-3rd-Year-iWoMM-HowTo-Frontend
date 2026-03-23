@@ -22,7 +22,7 @@ api.interceptors.request.use(
 
 function getBackendUrl(baseUrl: string): string {
     if (Platform.OS === 'android') {
-        return baseUrl.replace('localhost', '10.0.2.2');
+        return baseUrl.replace('localhost', '10.0.2.2'); //todo comment for extern phone
     }
     return baseUrl;
 }

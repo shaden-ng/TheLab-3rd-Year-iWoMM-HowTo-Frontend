@@ -344,10 +344,10 @@ export class KeycloakService {
 function getKeycloakUrl(baseUrl: string): string {
     // If running on Android emulator, replace localhost with 10.0.2.2
     if (Platform.OS === 'android' && baseUrl.includes('localhost')) {
-        const url = baseUrl.replace('localhost', '10.0.2.2');
+        const url = baseUrl.replace('localhost', '10.0.2.2'); //todo comment for extern phone
         console.log('Android emulator detected: converting keycloak localhost to 10.0.2.2');
-        console.log('Keycloak URL:', url);
-        return url;
+        console.log('Keycloak URL:', url); //todo comment for extern phone
+        return url; //todo comment for extern phone
     }
     return baseUrl;
 }
