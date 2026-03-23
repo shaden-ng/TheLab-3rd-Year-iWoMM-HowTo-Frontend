@@ -4,6 +4,7 @@ import {
     ExpoSpeechRecognitionModule,
     useSpeechRecognitionEvent,
 } from "expo-speech-recognition";
+import {useWakeWord} from "./useWakeWordService";
 
 export type Handlers = {
     play: () => void;
@@ -133,6 +134,22 @@ export function useVoicePlayerControls(handlers: Handlers) {
             await start();
         }
     };
+
+    // useWakeWord(() => {
+    //     console.log("wake word detected, starting mic");
+    //
+    //     if (!listening) {
+    //         start()
+    //     }
+    // });
+    const listeningRef = useRef(listening);
+    listeningRef.current = listening;
+
+    useWakeWord(() => {
+        if (!listeningRef.current) {
+            start();
+        }
+    });
 
     return {listening, start, stop, toggle};
 }
