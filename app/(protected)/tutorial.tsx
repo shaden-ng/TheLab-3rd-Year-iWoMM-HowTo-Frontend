@@ -24,7 +24,7 @@ import {extractYoutubeId} from "../../utils/youtube"
 import {useVoice} from "../../utils/voiceContext";
 import TutorialHeader from "../../components/video/TutorialHeader";
 import {Linking} from "react-native";
-import { useVideoPlayer, VideoView, ButtonOptions } from "expo-video";
+import { useVideoPlayer, VideoView } from "expo-video";
 
 export default function Tutorial() {
     return (
@@ -51,7 +51,6 @@ export function TutorialContent() {
     const width = Dimensions.get("window").width;
     const height = (width / 16) * 9;
     const {registerHandlers} = useVoice();
-    const [videoPlayer, setVideoPlayer] = useState<any>(null);
 
     const expoVideoPlayer = !tutorial.isYoutubeVideo
         ? useVideoPlayer(tutorial.videoUrl, p => {
