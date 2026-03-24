@@ -17,14 +17,14 @@ import {Icon, List, Text, useTheme} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
 import {useWatchVideo} from "../../hooks/usePlayback";
 import {useGetVideoChapters, useGetTutorial} from "../../hooks/useTutorial";
-import {formatTime, parseTimeString} from "../../models/tutorial";
+import {formatTime, parseTimeString} from "../../utils/videoUtils";
 import PremiumDialog from "../../components/premium/PremiumDialog";
 import EngagementBar from "../../components/video/EngagementBar";
 import {extractYoutubeId} from "../../utils/youtube"
 import {useVoice} from "../../utils/voiceContext";
-// @ts-ignore
 import TutorialHeader from "../../components/video/TutorialHeader";
 import {Linking} from "react-native";
+import { useVideoPlayer, VideoView } from "expo-video";
 
 export default function Tutorial() {
     return (
@@ -51,6 +51,13 @@ export function TutorialContent() {
     const width = Dimensions.get("window").width;
     const height = (width / 16) * 9;
     const {registerHandlers} = useVoice();
+
+    const expoVideoPlayer = !tutorial.isYoutubeVideo
+        ? useVideoPlayer(tutorial.videoUrl, p => {
+            p.loop = false;
+            if (playing && !blocked) p.play();
+        })
+        : null;
 
     const onStateChange = useCallback(async (state: string) => {
         if (state === "ended") {
@@ -145,25 +152,39 @@ export function TutorialContent() {
             }).start(() => setChaptersVisible(false));
         }
     };
-
     return (
         <ThemedView style={{flex: 1}}>
             {/*TODO SHOW CUSTOM UPLOADED VIDEOS*/}
 
-            <YoutubePlayer
-                ref={playerRef}
-                height={height}
-                play={playing && !blocked}
-                videoId={extractYoutubeId(tutorial.videoUrl)}
-                onChangeState={onStateChange}
-                initialPlayerParams={{
-                    playsInline: true,
-                }}
-                webViewProps={{
-                    allowsInlineMediaPlayback: true,
-                    mediaPlaybackRequiresUserAction: false,
-                }}
-            />
+            {tutorial.isYoutubeVideo ? (
+                <YoutubePlayer
+                    ref={playerRef}
+                    height={height}
+                    play={playing && !blocked}
+                    videoId={extractYoutubeId(tutorial.videoUrl)}
+                    onChangeState={onStateChange}
+                    initialPlayerParams={{ playsInline: true }}
+                    webViewProps={{
+                        allowsInlineMediaPlayback: true,
+                        mediaPlaybackRequiresUserAction: false,
+                    }}
+                />
+            ) : (
+                <VideoView
+                    style={{ width, height }}
+                    player={expoVideoPlayer}
+                    fullscreenOptions={{ enable: true }}
+                    allowsPictureInPicture
+                    buttonOptions={{
+                        showNext: false,
+                        showPrevious: false,
+                        // showPlayPause: false,
+                        showSeekBackward: false,
+                        showSeekForward: false,
+                    }}
+                    playsInline={true}
+                />
+            )}
 
             <ScrollView
                 style={{flex: 1}}
@@ -319,6 +340,8 @@ export function TutorialContent() {
                     <Animated.View style={[styles.drawer, {
                         position: "absolute",
                         bottom: 0,
+                        left: 0,
+                        right: 0,
                         height: screenHeight * 0.4,
                         backgroundColor: theme.colors.background,
                         transform: [{translateY: slideAnim}]
@@ -373,6 +396,7 @@ export function TutorialContent() {
                                         </Text>
                                         <Text
                                             style={{
+                                                flex: 1,
                                                 textAlign: "right",
                                                 color: theme.colors.foreground
                                             }}

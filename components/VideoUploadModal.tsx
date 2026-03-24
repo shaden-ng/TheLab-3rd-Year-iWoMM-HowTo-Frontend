@@ -1,10 +1,10 @@
 import { Modal, Button, Text, TextInput, useTheme, Portal } from 'react-native-paper';
 import { Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import * as VideoThumbnails from 'expo-video-thumbnails';
 import {CustomTheme} from "../constants/Colors";
 import {useState} from "react";
-import {getSignedUrl, uploadVideoToGCS} from "../services/tutorialService";
+import {getSignedUrl, uploadVideoToGCS} from "../services/googleStorageService";
+import { generateVideoThumbnail } from "../utils/videoUtils";
 
 interface VideoUploadModalProps {
     visible: boolean;
@@ -39,15 +39,13 @@ export default function VideoUploadModal({ visible, onDismiss, setVideo, setThum
         const asset = result.assets[0];
         const localVideoUri = asset.uri;
 
-        // generate thumbnail TODO UPLOAD TO BUCKET so we can use in tutorials page
-        try {
-            const { uri } = await VideoThumbnails.getThumbnailAsync(localVideoUri, {
-                time: 100000, // 100 second into the video
-            });
-            setThumbnail(uri);
-        } catch (e) {
-            console.warn("Failed to generate thumbnail", e);
-        }
+        // generate thumbnail TODO UPLOAD TO BUCKET so we can use in tutorials and profile page
+        // try {
+        const thumbnailUri = await generateVideoThumbnail(localVideoUri, 10000);
+        setThumbnail(thumbnailUri);
+        // } catch (e) {
+        //     console.warn("Failed to generate thumbnail", e);
+        // }
 
         // get signed URL from backend
         const localFileName = localVideoUri.split("/").pop()!;
