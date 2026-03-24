@@ -4,6 +4,8 @@ import {Card, Chip, IconButton, useTheme, Text } from "react-native-paper";
 import {youtubeThumbnailMaker} from "../utils/youtube";
 import { Tutorial } from "../models/tutorial";
 import { router } from "expo-router";
+import {useEffect, useState } from "react";
+import { generateVideoThumbnail } from "../utils/videoUtils";
 
 interface TutorialCardProps {
     tutorial: Tutorial,
@@ -12,6 +14,19 @@ interface TutorialCardProps {
 
 export default function TutorialCard({tutorial, videoId}: TutorialCardProps) {
     const theme = useTheme<CustomTheme>();
+    const [thumbnailUri, setThumbnailUri] = useState<string>();
+
+    useEffect(() => {
+        if (tutorial.isYoutubeVideo) {
+            setThumbnailUri(youtubeThumbnailMaker(videoId));
+        } else if (tutorial.videoUrl) {
+            // Generate thumbnail for custom video
+            (async () => {
+                const uri = await generateVideoThumbnail(tutorial.videoUrl, 1000);
+                setThumbnailUri(uri);
+            })();
+        }
+    }, [tutorial, videoId]);
 
     return (
         <Card
@@ -36,7 +51,7 @@ export default function TutorialCard({tutorial, videoId}: TutorialCardProps) {
                     <Card.Cover
                         style={styles.thumbnail}
                         source={{
-                            uri: youtubeThumbnailMaker(videoId),
+                            uri: thumbnailUri,
                         }}
                     />
                     <View style={styles.chip}>

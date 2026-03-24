@@ -22,7 +22,7 @@ export function parsePlayerCommand(raw: string): VideoCommand {
         words.some(word => patterns.some(pattern => new RegExp(`^${pattern}$`).test(word)));
 
     //play
-    if (hasWord(["speel", "afspelen", "start", "verder", "ga", "door"])) return { type: "PLAY" };
+    if (hasWord(["speel", "afspelen", "start", "door"])) return { type: "PLAY" };
 
     //pause
     if (hasWord(["pauze", "pause", "stop"])) return { type: "PAUSE" };
@@ -34,7 +34,7 @@ export function parsePlayerCommand(raw: string): VideoCommand {
     if (hasWord(["terug", "achteruit", "rewind"])) return { type: "SEEK", seconds: -10 };
 
     //seek: "verder 10"
-    if (hasWord(["vooruit", "skip", "doorspoel"])) return { type: "SEEK", seconds: 10 };
+    if (hasWord(["verder", "vooruit", "skip", "doorspoel"])) return { type: "SEEK", seconds: 10 };
 
     const chapterMatch = t.match(/\bchapter\s+(\d+)\b/);
     if (chapterMatch) {
