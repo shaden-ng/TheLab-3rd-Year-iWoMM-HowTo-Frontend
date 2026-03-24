@@ -1,11 +1,10 @@
 import { Modal, Button, Text, TextInput, useTheme, Portal } from 'react-native-paper';
 import { Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import * as VideoThumbnails from 'expo-video-thumbnails';
 import {CustomTheme} from "../constants/Colors";
 import {useState} from "react";
 import {getSignedUrl, uploadVideoToGCS} from "../services/googleStorageService";
-import { generateVideoThumbnail } from "../utils/video";
+import { generateVideoThumbnail } from "../utils/videoUtils";
 
 interface VideoUploadModalProps {
     visible: boolean;
