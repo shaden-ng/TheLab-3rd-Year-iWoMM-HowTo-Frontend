@@ -1,21 +1,30 @@
-import {useEffect} from "react";
-import {detectWakeWord} from "../services/wakeWordService";
+import {useEffect, useRef} from "react";
+import {detectWakeWord, resumeListening} from "../services/wakeWordService";
 
-export function useWakeWord(onWakeWord: any) {
+//todo
+// Wake word polling issues:
+// - Reduce polling frequency
+// - Handle 401 errors
+// - Add cooldown
+// - continuous listening for mic after triggering it on?
+export function useWakeWord(onWakeWord: () => void) {
+    const onWakeWordRef = useRef(onWakeWord);
+    onWakeWordRef.current = onWakeWord;
+
     useEffect(() => {
-        const interval = setInterval(async ()  => {
+        const interval = setInterval(async () => {
             try {
                 const data = await detectWakeWord();
-
                 if (data.detected) {
-                    console.log("wake word detected !!!!!")
-                    onWakeWord();
+                    console.log("wake word detected !!!!!");
+                    onWakeWordRef.current(); // stable ref, no re-renders
                 }
-            } catch (e) {
-                console.log("Wake word error: ", e)
+            } catch (e: any) {
+                if (e.response?.status === 401) return;
+                console.log("Wake word error:", e);
             }
-        }, 2000);
+        }, 1000);
 
-        return () => clearInterval(interval)
-    }, [onWakeWord]);
+        return () => clearInterval(interval);
+    }, []); // ← empty deps, interval never resets
 }

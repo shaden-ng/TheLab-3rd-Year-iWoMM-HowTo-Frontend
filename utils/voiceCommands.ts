@@ -5,6 +5,7 @@ export type VideoCommand =
     | { type: "RESTART" }
     | { type: "SEEK"; seconds: number }
     | { type: "GOTO_CHAPTER"; chapterIndex: number }
+    | {type: "SELECT" }
     | { type: "NONE" };
 
 function normalize(input: string) {

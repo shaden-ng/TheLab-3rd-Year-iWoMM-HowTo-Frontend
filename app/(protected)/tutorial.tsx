@@ -22,7 +22,8 @@ import PremiumDialog from "../../components/premium/PremiumDialog";
 import EngagementBar from "../../components/video/EngagementBar";
 import {extractYoutubeId} from "../../utils/youtube"
 import {useVoice} from "../../utils/voiceContext";
-import TutorialHeader from "../../components/video/tutorialheader";
+// @ts-ignore
+import TutorialHeader from "../../components/video/TutorialHeader";
 import {Linking} from "react-native";
 
 export default function Tutorial() {

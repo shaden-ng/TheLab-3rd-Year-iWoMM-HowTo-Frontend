@@ -5,6 +5,7 @@ import {
     useSpeechRecognitionEvent,
 } from "expo-speech-recognition";
 import {useWakeWord} from "./useWakeWordService";
+import { resumeListening } from "../services/wakeWordService";
 
 export type Handlers = {
     play: () => void;
@@ -60,36 +61,39 @@ export function useVoicePlayerControls(handlers: Handlers) {
     });
 
 
-    useSpeechRecognitionEvent("error", (event) => {
+    useSpeechRecognitionEvent("error", async (event) => {
         console.log("VOICE ERROR:", event.error, event.message);
         setListening(false);
+        await resumeListening();
     });
 
     const restartingRef = useRef(false);
 
-    useSpeechRecognitionEvent("end", () => {
-        if (!listening || restartingRef.current) return;
+    useSpeechRecognitionEvent("end", async () => {
+        console.log("🎤 Speech ended");
 
+        if (restartingRef.current) return;
         restartingRef.current = true;
 
-        console.log("onSpeechEnd");
-        setListening(false);
+        try {
+            setListening(false);
 
-        // setTimeout(() => {
-        //     try {
-        //         ExpoSpeechRecognitionModule.start({
-        //             lang: "nl-BE",
-        //             interimResults: true,
-        //             continuous: true,
-        //             iosVoiceProcessingEnabled: true,
-        //         });
-        //     } catch (e) {
-        //         console.log("Restart failed", e);
-        //     } finally {
-        //         restartingRef.current = false;
-        //     }
-        // }, 400); // 300–500ms is the sweet spot
+            // tell backend to resume wake word listening
+            await resumeListening();
+
+        } catch (e) {
+            console.log("Resume failed", e);
+        } finally {
+            restartingRef.current = false;
+        }
     });
+
+    setTimeout(() => {
+        if (listeningRef.current) {
+            console.log("Timeout → stopping STT");
+            stop();
+        }
+    }, 4000);
 
     const start = async () => {
         try {
@@ -100,16 +104,17 @@ export function useVoicePlayerControls(handlers: Handlers) {
                 return;
             }
 
+            console.log("Starting STT");
+
             setListening(true);
 
-            console.log("calling ExpoSpeechRecognitionModule.start");
             ExpoSpeechRecognitionModule.start({
                 lang: "nl-BE",
-                interimResults: true,
+                interimResults: false,
                 continuous: false,
                 iosVoiceProcessingEnabled: true,
             });
-            console.log("start OK");
+
         } catch (e) {
             console.log("start failed", e);
             setListening(false);
@@ -135,19 +140,21 @@ export function useVoicePlayerControls(handlers: Handlers) {
         }
     };
 
-    // useWakeWord(() => {
-    //     console.log("wake word detected, starting mic");
-    //
-    //     if (!listening) {
-    //         start()
-    //     }
-    // });
     const listeningRef = useRef(listening);
     listeningRef.current = listening;
 
-    useWakeWord(() => {
-        if (!listeningRef.current) {
-            start();
+    useWakeWord(async () => {
+        console.log("wake word detected");
+
+        if (listeningRef.current) return;
+
+        try {
+            // small delay to let backend pause properly
+            await new Promise((r) => setTimeout(r, 500));
+
+            await start();
+        } catch (e) {
+            console.log("Failed to start STT", e);
         }
     });
 
