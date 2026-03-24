@@ -1,138 +1,177 @@
-import {useRef, useState} from "react";
-import {parsePlayerCommand} from "../utils/voiceCommands";
+import { useRef, useState } from "react";
+import { parsePlayerCommand } from "../utils/voiceCommands";
 import {
     ExpoSpeechRecognitionModule,
     useSpeechRecognitionEvent,
 } from "expo-speech-recognition";
+import { useWakeWord } from "./useWakeWordService";
+import { pauseListening, resumeListening } from "../services/wakeWordService";
+import {useRouter} from "expo-router"
 
 export type Handlers = {
-    play: () => void;
-    pause: () => void;
-    toggle: () => void;
-    restart: () => void;
-    seekBy: (seconds: number) => void;
-    goToChapter: (chapter: number) => void;
+    play?: () => void;
+    pause?: () => void;
+    toggle?: () => void;
+    restart?: () => void;
+    seekBy?: (seconds: number) => void;
+    goToChapter?: (chapter: number) => void;
+    select?: (videoIndex: number) => void;
+    navigate?: (route: string) => void;
+    back?: () => void;
 };
 
 export function useVoicePlayerControls(handlers: Handlers) {
     const [listening, setListening] = useState(false);
-    const lastCommandAt = useRef(0);
+
     const handlersRef = useRef(handlers);
     handlersRef.current = handlers;
 
+    const listeningRef = useRef(false);
+    listeningRef.current = listening;
+
+    const lastCommandAt = useRef(0);
+    const wakeCooldownRef = useRef(false);
+    const startingRef = useRef(false);
+    const stoppingRef = useRef(false);
+    const router = useRouter()
+
     useSpeechRecognitionEvent("result", (event) => {
         const text = event.results[0]?.transcript;
-        const isFinal = event.isFinal;
-        if (!text || !isFinal) return;
-
-        console.log("results:", text);
+        if (!text || !event.isFinal) return;
 
         const now = Date.now();
-        if (now - lastCommandAt.current < 700) return;
+        if (now - lastCommandAt.current < 1200) return;
         lastCommandAt.current = now;
+
+        console.log("results:", text);
 
         const cmd = parsePlayerCommand(text);
 
         switch (cmd.type) {
             case "PLAY":
-                handlersRef.current.play();
+                handlersRef.current.play?.();
                 break;
             case "PAUSE":
-                handlersRef.current.pause();
+                handlersRef.current.pause?.();
                 break;
             case "TOGGLE":
-                handlersRef.current.toggle();
+                handlersRef.current.toggle?.();
                 break;
             case "RESTART":
-                handlersRef.current.restart();
+                handlersRef.current.restart?.();
                 break;
             case "SEEK":
-                handlersRef.current.seekBy(cmd.seconds);
+                handlersRef.current.seekBy?.(cmd.seconds);
                 break;
             case "GOTO_CHAPTER":
                 handlersRef.current.goToChapter?.(cmd.chapterIndex);
                 break;
-            case "NONE":
-            default:
+            case "SELECT":
+                handlersRef.current.select?.(cmd.videoIndex);
+                break;
+            case "NAVIGATE":
+                router.push(cmd.route);
+                break;
+            case "BACK":
+                router.back();
                 break;
         }
     });
 
-
     useSpeechRecognitionEvent("error", (event) => {
+        if (
+            event.message?.includes("Operation Stopped") ||
+            event.error === "no-speech"
+        ) {
+            return; // ignore expected errors
+        }
+
         console.log("VOICE ERROR:", event.error, event.message);
         setListening(false);
     });
 
-    const restartingRef = useRef(false);
-
-    useSpeechRecognitionEvent("end", () => {
-        if (!listening || restartingRef.current) return;
-
-        restartingRef.current = true;
-
-        console.log("onSpeechEnd");
+    useSpeechRecognitionEvent("end", async () => {
         setListening(false);
 
-        // setTimeout(() => {
-        //     try {
-        //         ExpoSpeechRecognitionModule.start({
-        //             lang: "nl-BE",
-        //             interimResults: true,
-        //             continuous: true,
-        //             iosVoiceProcessingEnabled: true,
-        //         });
-        //     } catch (e) {
-        //         console.log("Restart failed", e);
-        //     } finally {
-        //         restartingRef.current = false;
-        //     }
-        // }, 400); // 300–500ms is the sweet spot
+        try {
+            await new Promise((r) => setTimeout(r, 300));
+            await resumeListening(); // give mic back to python
+        } catch {}
     });
 
     const start = async () => {
-        try {
-            const result = await ExpoSpeechRecognitionModule.getPermissionsAsync();
+        if (listeningRef.current || startingRef.current) return;
 
-            if (!result.granted) {
-                console.warn("Mic permission not granted");
-                return;
-            }
+        startingRef.current = true;
+
+        try {
+            const result =
+                await ExpoSpeechRecognitionModule.getPermissionsAsync();
+            if (!result.granted) return;
 
             setListening(true);
 
-            console.log("calling ExpoSpeechRecognitionModule.start");
-            ExpoSpeechRecognitionModule.start({
-                lang: "nl-BE",
-                interimResults: true,
-                continuous: false,
-                iosVoiceProcessingEnabled: true,
-            });
-            console.log("start OK");
+            await Promise.resolve(
+                ExpoSpeechRecognitionModule.start({
+                    lang: "nl-BE",
+                    interimResults: false,
+                    continuous: false,
+                    iosVoiceProcessingEnabled: true,
+                })
+            ).catch(() => {});
         } catch (e) {
             console.log("start failed", e);
             setListening(false);
+        } finally {
+            startingRef.current = false;
         }
     };
 
+// stop
     const stop = async () => {
+        if (stoppingRef.current || !listeningRef.current) return;
+
+        stoppingRef.current = true;
+
         try {
-            ExpoSpeechRecognitionModule.stop();
-        } finally {
+            await ExpoSpeechRecognitionModule.stop();
+        } catch {}
+        finally {
             setListening(false);
+            stoppingRef.current = false;
         }
     };
 
     const toggle = async () => {
-        // if (listening) await stop();
-        // else await start();
-        // setListening(true);
-        if (listening) {
-            await stop();
-        } else {
-            await start();
-        }
+        if (listeningRef.current) await stop();
+        else await start();
     };
 
-    return {listening, start, stop, toggle};
+// WAKE WORD
+    useWakeWord(async () => {
+        if (wakeCooldownRef.current) return;
+
+        wakeCooldownRef.current = true;
+
+        console.log("wake word detected");
+
+        if (listeningRef.current) return;
+
+        try {
+            await pauseListening(); // stop python
+
+            await new Promise((r) => setTimeout(r, 400)); // release mic
+            await new Promise((r) => setTimeout(r, 300));
+
+            await start();
+        } catch (e) {
+            console.log("Failed to start STT", e);
+        }
+
+        setTimeout(() => {
+            wakeCooldownRef.current = false;
+        }, 2000);
+    });
+
+    return { listening, start, stop, toggle };
 }
