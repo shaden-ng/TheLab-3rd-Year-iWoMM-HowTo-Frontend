@@ -9,3 +9,8 @@ export async function resumeListening(){
     const {data} = await api.post("/api/resume")
     return {data}
 }
+
+export async function pauseListening(){
+    const {data} = await api.post("/api/pause")
+    return {data}
+}
