@@ -1,6 +1,9 @@
-import {SignedUrlDto, Tutorial, VideoChapters, NewTutorialDto, SearchResponse} from "../models/tutorial";
-import {getAllTutorialThemes, getSignedUrl, getVideoChapters, searchTutorial, addTutorial, getTutorial} from "../services/tutorialService";
-import {useMutation, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
+import {Tutorial, VideoChapters, NewTutorialDto, SearchResponse} from "../models/tutorial";
+import {
+    getAllTutorialThemes, getVideoChapters, searchTutorial, addTutorial, getTutorial,
+    getTutorialsByCreator
+} from "../services/tutorialService";
+import {useMutation, useQuery, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
 
 export function useSearchTutorial(query: string) {
     const { data} = useSuspenseQuery<SearchResponse>({
@@ -35,25 +38,17 @@ export function useGetAllTutorialThemes() {
     };
 }
 
-export function useGetSignedUrl(filename: string) {
-    const {data: signedUrl} = useSuspenseQuery<SignedUrlDto>({
-        queryKey: ["signedUrl", filename],
-        queryFn: () => getSignedUrl(filename)
-    })
-
-    return {
-        signedUrl: signedUrl,
-    };
-}
-
 export function useAddTutorial() {
     const queryClient = useQueryClient()
     const { mutate, isPending, isError,} = useMutation({
             mutationFn: (newTutorial: NewTutorialDto) => {
                 return addTutorial(newTutorial)
             },
-            onSuccess: () => queryClient.invalidateQueries({queryKey: ['searchTutorial']}),
-        })
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['searchTutorial'] });
+            queryClient.invalidateQueries({ queryKey: ['myTutorials'] });
+        }
+    })
 
     return {
         isPending,
@@ -70,5 +65,17 @@ export function useGetTutorial(tutorialId: string) {
 
     return {
         tutorial: tutorial
+    };
+}
+
+export function useGetTutorialsByCreator(enabled: boolean) {
+    const { data: tutorials } = useQuery<Tutorial[]>({
+        queryKey: ["myTutorials"],
+        queryFn: () => getTutorialsByCreator(),
+        enabled, //so that it isn't get when user is not a creator
+    });
+
+    return {
+        tutorials,
     };
 }

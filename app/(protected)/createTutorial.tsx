@@ -28,7 +28,7 @@ export default function CreateTutorial() {
     const [modalVisible, setModalVisible] = useState(false);
     const [thumbnail, setThumbnail] = useState<string | null>(null);
     const [uploadProgress, setUploadProgress] = useState<number | null>(null);
-    const { submitTutorial } = useAddTutorial();
+    const {submitTutorial} = useAddTutorial();
     const router = useRouter();
 
     const addMaterial = () => {
@@ -41,7 +41,7 @@ export default function CreateTutorial() {
 
     const handleSubmit = () => {
         if (!title || !checked || !video) return; // todo add verplichte velden indicatie
-        submitTutorial({ title, description, videoUrl: video, theme: checked, materials });
+        submitTutorial({title, description, videoUrl: video, theme: checked, materials});
         router.push({pathname: "/profile"})
     };
 
@@ -75,12 +75,12 @@ export default function CreateTutorial() {
 
                     {/* Progress indicator when uploading a video*/}
                     {uploadProgress !== null && uploadProgress < 100 && (
-                        <ProgressBar progress={uploadProgress / 100} style={{ marginVertical: 8 }} />
+                        <ProgressBar progress={uploadProgress / 100} style={{marginVertical: 8}}/>
                     )}
 
                     {thumbnail && uploadProgress === 100 && (
                         <Image
-                            source={{ uri: thumbnail }}
+                            source={{uri: thumbnail}}
                             style={{
                                 width: "100%",
                                 height: 200,
@@ -128,7 +128,8 @@ export default function CreateTutorial() {
                                 {tutorialThemes?.map((themeValue: string) => (
                                     <View key={themeValue} style={styles.radioItem}>
                                         <RadioButton value={themeValue} uncheckedColor={theme.colors.border}/>
-                                        <Text style={{color: theme.colors.black}}>{themeValue.charAt(0).toUpperCase() + themeValue.slice(1).toLowerCase()}</Text>
+                                        <Text
+                                            style={{color: theme.colors.black}}>{themeValue.charAt(0).toUpperCase() + themeValue.slice(1).toLowerCase()}</Text>
                                     </View>
                                 ))}
                             </View>
