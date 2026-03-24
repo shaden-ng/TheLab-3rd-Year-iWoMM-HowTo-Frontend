@@ -17,7 +17,7 @@ import {Icon, List, Text, useTheme} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
 import {useWatchVideo} from "../../hooks/usePlayback";
 import {useGetVideoChapters, useGetTutorial} from "../../hooks/useTutorial";
-import {formatTime, parseTimeString} from "../../models/tutorial";
+import {formatTime, parseTimeString} from "../../utils/video";
 import PremiumDialog from "../../components/premium/PremiumDialog";
 import EngagementBar from "../../components/video/EngagementBar";
 import {extractYoutubeId} from "../../utils/youtube"
@@ -318,6 +318,8 @@ export function TutorialContent() {
                     <Animated.View style={[styles.drawer, {
                         position: "absolute",
                         bottom: 0,
+                        left: 0,
+                        right: 0,
                         height: screenHeight * 0.4,
                         backgroundColor: theme.colors.background,
                         transform: [{translateY: slideAnim}]
@@ -372,6 +374,7 @@ export function TutorialContent() {
                                         </Text>
                                         <Text
                                             style={{
+                                                flex: 1,
                                                 textAlign: "right",
                                                 color: theme.colors.foreground
                                             }}

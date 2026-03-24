@@ -214,7 +214,7 @@ export function ProfileContent() {
 
                     {user.isCreator && tutorials && (
                         <View style={{marginBottom: 150}}>
-                            {tutorials.map((tutorial) => (
+                            {tutorials.reverse().map((tutorial) => (
                                 <TutorialCard
                                     key={tutorial.id}
                                     tutorial={tutorial}

@@ -44,8 +44,11 @@ export function useAddTutorial() {
             mutationFn: (newTutorial: NewTutorialDto) => {
                 return addTutorial(newTutorial)
             },
-            onSuccess: () => queryClient.invalidateQueries({queryKey: ['searchTutorial', 'myTutorials']}),
-        })
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['searchTutorial'] });
+            queryClient.invalidateQueries({ queryKey: ['myTutorials'] });
+        }
+    })
 
     return {
         isPending,
