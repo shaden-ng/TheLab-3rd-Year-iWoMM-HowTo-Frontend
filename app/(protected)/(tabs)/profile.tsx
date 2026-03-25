@@ -124,7 +124,7 @@ export function ProfileContent() {
 
                         {user.isPremium && (
                             <Text style={styles.premium}>
-                                ⭐ Premium Member
+                                ⭐ Premium Member ⭐
                             </Text>
                         )}
 
