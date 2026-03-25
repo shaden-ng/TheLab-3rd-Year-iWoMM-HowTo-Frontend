@@ -17,15 +17,22 @@ export default function TutorialCard({tutorial, videoId}: TutorialCardProps) {
     const [thumbnailUri, setThumbnailUri] = useState<string>();
 
     useEffect(() => {
+        let isMounted = true;
+
         if (tutorial.isYoutubeVideo) {
             setThumbnailUri(youtubeThumbnailMaker(videoId));
         } else if (tutorial.videoUrl) {
-            // Generate thumbnail for custom video
             (async () => {
                 const uri = await generateVideoThumbnail(tutorial.videoUrl, 1000);
-                setThumbnailUri(uri);
+                if (isMounted) {
+                    setThumbnailUri(uri);
+                }
             })();
         }
+
+        return () => {
+            isMounted = false;
+        };
     }, [tutorial, videoId]);
 
     return (

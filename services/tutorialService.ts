@@ -37,3 +37,10 @@ export async function getTutorialsByCreator() {
     const {data: tutorial} = await api.get<Tutorial[]>(`/api/tutorials/mine`);
     return tutorial;
 }
+
+export async function getTutorialsByTheme(theme: string){
+    const { data: tutorial } = await api.get<Tutorial[]>(
+        `/api/tutorials/by-theme?theme=${theme}`
+    );
+    return tutorial;
+}
