@@ -1,7 +1,7 @@
 import ThemedView from "../../components/glass/ThemedView";
 import {Icon, Chip, Text, useTheme} from "react-native-paper";
 import {ActivityIndicator, StyleSheet, View} from "react-native";
-import {Suspense, useState} from "react";
+import {Suspense, useRef, useState} from "react";
 import {useSearchTutorial} from "../../hooks/useTutorial";
 import {useLocalSearchParams} from "expo-router";
 import {FlatList} from "react-native";
@@ -10,6 +10,8 @@ import {useVideosAmountLeft} from "../../hooks/usePlayback";
 import PremiumDialog from "../../components/premium/PremiumDialog";
 import {extractYoutubeId} from "../../utils/youtube"
 import TutorialCard from "../../components/TutorialCard";
+import { useVoicePlayerControls } from "../../hooks/useVoicePlayerControls";
+import { useRouter } from "expo-router";
 
 export default function Tutorials() {
     return (
@@ -27,6 +29,40 @@ function TutorialList() {
     const {tutorials, aiResult} = useSearchTutorial(query);
     const {amount} = useVideosAmountLeft();
     const [premiumDialogVisible, setPremiumDialogVisible] = useState(false);
+    const router = useRouter();
+    const videos = [
+        ...(aiResult ? [aiResult] : []),
+        ...tutorials
+    ];
+    const videosRef = useRef(videos);
+    videosRef.current = videos;
+
+    const offset = aiResult ? 1 : 0;
+
+    useVoicePlayerControls({
+        select: (videoIndex: number) => {
+            const realIndex = videoIndex - offset;
+
+            if (videoIndex === 0 && aiResult) {
+                router.push({
+                    pathname: "/tutorial",
+                    params: { tutorialId: aiResult.id },
+                });
+                return;
+            }
+
+            const tutorial = tutorials[realIndex];
+
+            if (!tutorial) {
+                console.log("invalid index");
+                return;
+            }
+            router.push({
+                pathname: "/tutorial",
+                params: { tutorialId: tutorial.id },
+            });
+        },
+    });
 
     return (
         <ThemedView>
