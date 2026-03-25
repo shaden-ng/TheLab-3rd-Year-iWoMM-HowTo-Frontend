@@ -24,7 +24,7 @@ import {extractYoutubeId} from "../../utils/youtube"
 import {useVoice} from "../../utils/voiceContext";
 import TutorialHeader from "../../components/video/TutorialHeader";
 import {Linking} from "react-native";
-import { useVideoPlayer, VideoView } from "expo-video";
+import {useVideoPlayer, VideoView} from "expo-video";
 
 export default function Tutorial() {
     return (
@@ -154,8 +154,6 @@ export function TutorialContent() {
     };
     return (
         <ThemedView style={{flex: 1}}>
-            {/*TODO SHOW CUSTOM UPLOADED VIDEOS*/}
-
             {tutorial.isYoutubeVideo ? (
                 <YoutubePlayer
                     ref={playerRef}
@@ -163,7 +161,7 @@ export function TutorialContent() {
                     play={playing && !blocked}
                     videoId={extractYoutubeId(tutorial.videoUrl)}
                     onChangeState={onStateChange}
-                    initialPlayerParams={{ playsInline: true }}
+                    initialPlayerParams={{playsInline: true}}
                     webViewProps={{
                         allowsInlineMediaPlayback: true,
                         mediaPlaybackRequiresUserAction: false,
@@ -171,9 +169,9 @@ export function TutorialContent() {
                 />
             ) : (
                 <VideoView
-                    style={{ width, height }}
+                    style={{width, height}}
                     player={expoVideoPlayer}
-                    fullscreenOptions={{ enable: true }}
+                    fullscreenOptions={{enable: true}}
                     allowsPictureInPicture
                     buttonOptions={{
                         showNext: false,

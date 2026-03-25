@@ -22,7 +22,7 @@ export default function TutorialCard({tutorial, videoId}: TutorialCardProps) {
         } else if (tutorial.videoUrl) {
             // Generate thumbnail for custom video
             (async () => {
-                const uri = await generateVideoThumbnail(tutorial.videoUrl, 1000);
+                const uri = await generateVideoThumbnail(tutorial.videoUrl, 10000);
                 setThumbnailUri(uri);
             })();
         }
