@@ -24,8 +24,9 @@ export default function TutorialHeader({title, theme, description, children}:Tut
     };
 
     return (
-        <View style={{ marginTop: -2 }}>
+        <View >
             <Card
+                mode={"contained"}
                 onPress={toggle}
                 style={{
                     borderRadius: 16,
@@ -61,7 +62,6 @@ export default function TutorialHeader({title, theme, description, children}:Tut
                         padding: 16,
                         borderRadius: 16,
                         backgroundColor: themeColors.colors.backgroundSecondary,
-                        elevation: 3
                     }}
                 >
                     <Text style={{ fontWeight: "bold", marginBottom: 6 }}>
