@@ -82,10 +82,9 @@ export function useGetTutorialsByCreator(enabled: boolean) {
 }
 
 export function useGetTutorialsByTheme(theme: string) {
-    const { data: tutorials, isLoading, isError } = useSuspenseQuery<Tutorial[]>({
+    const { data: tutorials, isLoading, isError } = useQuery<Tutorial[]>({
         queryKey: ["tutorialsByTheme", theme],
         queryFn: () => getTutorialsByTheme(theme),
-        // enabled: !!theme, // only runs if theme exists
     });
 
     return {

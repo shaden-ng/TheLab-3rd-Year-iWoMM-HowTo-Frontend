@@ -8,9 +8,7 @@ import {useGetAllTutorialThemes} from "../../../hooks/useTutorial";
 export default function SearchByTheme() {
     return (
         <ThemedView>
-           <Suspense fallback={<ActivityIndicator size="large"/>}>
-               <ThemesList />
-           </Suspense>
+            <ThemesList />
         </ThemedView>
     )
 }

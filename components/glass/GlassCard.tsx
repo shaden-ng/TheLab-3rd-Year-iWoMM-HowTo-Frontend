@@ -1,6 +1,8 @@
 import {View, StyleSheet, StyleProp, ViewStyle} from "react-native";
 import {BlurView} from "expo-blur";
 import {ReactNode} from "react";
+import {useTheme} from "react-native-paper";
+import {CustomTheme} from "../../constants/Colors";
 
 type Props = {
     children: ReactNode;
@@ -10,17 +12,24 @@ type Props = {
 export default function GlassCard({children, style}: Props) {
     const border = "rgba(255,255,255,0.22)";
     const fill = "rgba(255,255,255,0.12)";
+    const theme = useTheme<CustomTheme>()
 
     return (
         <View style={[styles.wrap, style]}>
             <View pointerEvents="none" style={styles.shadow}/>
-            <BlurView intensity={99} tint="light" style={[styles.glass, {borderColor: border}]}>
+            <BlurView intensity={130} tint="light" style={[
+                styles.glass,
+                {
+                    backgroundColor: theme.colors.layout_tabBackground,
+                    borderColor: theme.colors.layout_tabBorder,
+                    shadowColor: theme.colors.layout_tabShadow,
+                }
+            ]}>
                 <View style={[styles.inner, {backgroundColor: fill}]}>
                     <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
                         <View style={styles.neutralize}/>
                         <View style={styles.bottomShade}/>
                     </View>
-
                     {children}
                 </View>
             </BlurView>

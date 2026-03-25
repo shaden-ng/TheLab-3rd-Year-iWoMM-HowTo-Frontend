@@ -89,7 +89,7 @@ function TutorialList() {
                 {aiResult && (
                     <View>
                         <Text style={[styles.text, {color: theme.colors.primaryForeground}]}>
-                            Aanbevolen voor jou
+                            Aanbevolen
                         </Text>
                         <TutorialCard tutorial={aiResult} videoId={extractYoutubeId(aiResult.videoUrl)} />
                     </View>
