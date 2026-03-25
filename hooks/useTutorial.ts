@@ -4,7 +4,6 @@ import {
     getTutorialsByCreator, getTutorialsByTheme
 } from "../services/tutorialService";
 import {useMutation, useQuery, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
-import {api} from "../utils/axios";
 
 export function useSearchTutorial(query: string) {
     const { data} = useSuspenseQuery<SearchResponse>({

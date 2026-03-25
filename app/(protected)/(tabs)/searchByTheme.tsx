@@ -1,4 +1,4 @@
-import {View, Text, ActivityIndicator, FlatList} from "react-native";
+import { ActivityIndicator, FlatList} from "react-native";
 import {ThemeRow} from "../../../components/ThemeRow"
 import ThemedView from "../../../components/glass/ThemedView";
 import {Suspense} from "react";

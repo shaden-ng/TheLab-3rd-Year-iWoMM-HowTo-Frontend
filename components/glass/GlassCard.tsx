@@ -10,7 +10,7 @@ type Props = {
 };
 
 export default function GlassCard({children, style}: Props) {
-    const border = "rgba(255,255,255,0.22)";
+    //const border = "rgba(255,255,255,0.22)";
     const fill = "rgba(255,255,255,0.12)";
     const theme = useTheme<CustomTheme>()
 
