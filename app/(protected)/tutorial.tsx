@@ -51,6 +51,8 @@ export function TutorialContent() {
     const width = Dimensions.get("window").width;
     const height = (width / 16) * 9;
     const {registerHandlers} = useVoice();
+    const [expanded, setExpanded] = useState(true);
+    const handlePress = () => setExpanded(!expanded);
 
     const expoVideoPlayer = !tutorial.isYoutubeVideo
         ? useVideoPlayer(tutorial.videoUrl, p => {
@@ -232,11 +234,12 @@ export function TutorialContent() {
                 <View style={{marginTop: 16}}>
                     <List.Accordion
                         title="Materialen"
+                        expanded={expanded}
+                        onPress={handlePress}
                         left={props => <List.Icon {...props} icon="hammer-screwdriver"/>}
                     >
                         {tutorial.materials.map((material, index) => {
                             const hasUrl = material.url && material.url.trim() !== "";
-
                             return (
                                 <View key={index} style={{
                                     backgroundColor: theme.colors.background,
