@@ -148,6 +148,7 @@ export function useVoicePlayerControls(handlers: Handlers) {
     };
 
 // WAKE WORD
+    // WAKE WORD
     useWakeWord(async () => {
         if (wakeCooldownRef.current) return;
 
@@ -155,13 +156,15 @@ export function useVoicePlayerControls(handlers: Handlers) {
 
         console.log("wake word detected");
 
-        if (listeningRef.current) return;
-
         try {
-            await pauseListening(); // stop python
+            await pauseListening();
 
-            await new Promise((r) => setTimeout(r, 400)); // release mic
             await new Promise((r) => setTimeout(r, 300));
+
+            // 🔥 FIX: restart even if already listening
+            if (listeningRef.current) {
+                await stop();
+            }
 
             await start();
         } catch (e) {
