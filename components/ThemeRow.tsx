@@ -26,8 +26,8 @@ export function ThemeRow({ theme }: { theme: string }) {
                 keyExtractor={(item) => item.id}
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={{ paddingHorizontal: 16 }}
-                initialNumToRender={2}
-                windowSize={3}
+                // initialNumToRender={2}
+                // windowSize={3}
                 renderItem={({ item }) => {
                     const videoId = extractYoutubeId(item.videoUrl);
 
