@@ -1,30 +1,29 @@
-import {useEffect, useRef} from "react";
-import {detectWakeWord, resumeListening} from "../services/wakeWordService";
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { detectWakeWord } from "../services/wakeWordService";
 
-//todo
-// Wake word polling issues:
-// - Reduce polling frequency
-// - Handle 401 errors
-// - Add cooldown
-// - continuous listening for mic after triggering it on?
 export function useWakeWord(onWakeWord: () => void) {
-    const onWakeWordRef = useRef(onWakeWord);
-    onWakeWordRef.current = onWakeWord;
+    const query = useQuery({
+        queryKey: ["wakeWord"],
+        queryFn: detectWakeWord,
+        refetchInterval: 2000,
+        retry: false,
+        refetchOnWindowFocus: false,
+    });
+
 
     useEffect(() => {
-        const interval = setInterval(async () => {
-            try {
-                const data = await detectWakeWord();
-                if (data.detected) {
-                    console.log("wake word detected !!!!!");
-                    onWakeWordRef.current(); // stable ref, no re-renders
-                }
-            } catch (e: any) {
-                if (e.response?.status === 401) return;
-                console.log("Wake word error:", e);
-            }
-        }, 1000);
+        if (query.data?.detected) {
+            console.log("wake word detected !!!!!");
+            onWakeWord();
+        }
+    }, [query.data, onWakeWord]);
 
-        return () => clearInterval(interval);
-    }, []); // ← empty deps, interval never resets
+    useEffect(() => {
+        if (query.error && (query.error as any)?.response?.status !== 401) {
+            console.log("Wake word error:", query.error);
+        }
+    }, [query.error]);
+
+    return query;
 }
