@@ -1,4 +1,4 @@
-import {ReactNode, useRef } from "react";
+import {ReactNode, useCallback, useRef} from "react";
 import { Handlers, useVoicePlayerControls } from "../hooks/useVoicePlayerControls";
 import { VoiceContext } from "./voiceContext";
 
@@ -9,9 +9,9 @@ type VoiceContextProviderProps = {
 export function VoiceContextProvider({ children }: VoiceContextProviderProps) {
     const handlersRef = useRef<Partial<Handlers>>({});
 
-    const registerHandlers = (handlers: Partial<Handlers>) => {
+    const registerHandlers = useCallback((handlers: Partial<Handlers>) => {
         handlersRef.current = handlers;
-    };
+    }, []);
 
     const voiceControls = useVoicePlayerControls({
         play: () => handlersRef.current.play?.(),
@@ -19,7 +19,10 @@ export function VoiceContextProvider({ children }: VoiceContextProviderProps) {
         toggle: () => handlersRef.current.toggle?.(),
         restart: () => handlersRef.current.restart?.(),
         seekBy: (s) => handlersRef.current.seekBy?.(s),
-        goToChapter: (chapterIndex) => handlersRef.current.goToChapter?.(chapterIndex)});
+        goToChapter: (chapterIndex) => handlersRef.current.goToChapter?.(chapterIndex),
+        select: (i) => handlersRef.current.select?.(i),
+        navigate: (r) => handlersRef.current.navigate?.(r),
+        back: () => handlersRef.current.back?.()});
 
     return (
         <VoiceContext.Provider value={{
