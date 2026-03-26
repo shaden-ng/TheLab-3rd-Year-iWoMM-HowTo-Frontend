@@ -1,7 +1,7 @@
 import {Tutorial, VideoChapters, NewTutorialDto, SearchResponse} from "../models/tutorial";
 import {
     getAllTutorialThemes, getVideoChapters, searchTutorial, addTutorial, getTutorial,
-    getTutorialsByCreator
+    getTutorialsByCreator, getTutorialsByTheme
 } from "../services/tutorialService";
 import {useMutation, useQuery, useQueryClient, useSuspenseQuery} from "@tanstack/react-query";
 
@@ -77,5 +77,18 @@ export function useGetTutorialsByCreator(enabled: boolean) {
 
     return {
         tutorials,
+    };
+}
+
+export function useGetTutorialsByTheme(theme: string) {
+    const { data: tutorials, isLoading, isError } = useQuery<Tutorial[]>({
+        queryKey: ["tutorialsByTheme", theme],
+        queryFn: () => getTutorialsByTheme(theme),
+    });
+
+    return {
+        tutorials,
+        isLoading,
+        isError,
     };
 }

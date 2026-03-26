@@ -24,14 +24,14 @@ export default function TutorialHeader({title, theme, description, children}:Tut
     };
 
     return (
-        <View style={{ marginTop: -2 }}>
+        <View >
             <Card
+                mode={"contained"}
                 onPress={toggle}
                 style={{
                     borderRadius: 16,
                     padding: 10,
                     backgroundColor: themeColors.colors.layout_tabBackground,
-                    elevation: 6,
                 }}
             >
                 <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
@@ -54,15 +54,14 @@ export default function TutorialHeader({title, theme, description, children}:Tut
                 </View>
             </Card>
 
-            {/* ✨ Expandable content */}
+            {/*  Expandable content */}
             {expanded && (
                 <View
                     style={{
-                        marginTop: 10, // TODO abir maybe instead of marginTop try replacing it with margin (see if that looks better to u)
+                        marginTop: 10, // TODO abir maybe instead of marginTop try replacing it with margin (see if that looks better to u) //TODO geen difference vr mij
                         padding: 16,
                         borderRadius: 16,
                         backgroundColor: themeColors.colors.backgroundSecondary,
-                        elevation: 3
                     }}
                 >
                     <Text style={{ fontWeight: "bold", marginBottom: 6 }}>
