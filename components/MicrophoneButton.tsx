@@ -10,6 +10,7 @@ export default function FloatingMicButton(){
     const [menuVisible, setMenuVisible] = React.useState(false);
     const theme = useTheme<CustomTheme>();
     const { toggle, listening } = useVoice();
+    const fill = "rgba(255,255,255,0.12)";
 
     return (
         <>
@@ -43,12 +44,13 @@ export default function FloatingMicButton(){
                 )}
 
                 <FAB
+                    mode={"flat"}
                     icon={listening ? "microphone" : "microphone-outline"}
                     color={theme.colors.primaryForeground}
                     style={[
                         styles.fab,
                         {
-                            backgroundColor: theme.colors.glassBackground,
+                            backgroundColor: fill,
                             borderColor: theme.colors.glassBorder,
                             transform: [{ translateY: 6 }],
                         },
@@ -66,10 +68,9 @@ const styles = StyleSheet.create({
         position: 'absolute',
         margin: 5,
         right: 0,
-        bottom: -18,
+        bottom: 10,
         borderRadius: 100,
-        borderWidth: 2,
-        elevation: 6
+        borderWidth: 2
     },
     popup: {
         position: "relative",

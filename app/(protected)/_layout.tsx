@@ -1,7 +1,7 @@
 import {Redirect, Stack} from "expo-router";
 import {useContext} from "react";
 import {AuthContext} from "../../utils/authContext";
-import {useTheme} from "react-native-paper";
+import {FAB, useTheme} from "react-native-paper";
 import {CustomTheme} from "../../constants/Colors";
 import FloatingMicButton from "../../components/MicrophoneButton";
 import {View, StyleSheet} from "react-native";
@@ -63,14 +63,22 @@ export default function ProtectedLayout() {
 
 
                 </Stack>
-                <FloatingMicButton/>
+                <View style={styles.FAB}>
+                 <FloatingMicButton/>
+                </View>
             </View>
         </VoiceContextProvider>
 
     );
 }
+
 const styles = StyleSheet.create({
     container: {
         flex: 1,
     },
+    FAB: {
+        shadowOpacity: 10,
+        elevation: 10,
+        shadowColor: "rgba(255,255,255,0.14)"
+    }
 })

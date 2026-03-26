@@ -19,12 +19,12 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
 
     return (
         <View style={styles.wrapper}>
-            <BlurView intensity={130} tint="light" style={[
+            <BlurView intensity={145} tint="light" style={[
                 styles.pill,
                 {
                     backgroundColor: theme.colors.layout_tabBackground,
                     borderColor: theme.colors.layout_tabBorder,
-                    shadowColor: theme.colors.layout_tabShadow,
+                    // shadowColor: theme.colors.layout_tabShadow,
                 }
             ]}>
                 <View style={styles.row}>
@@ -85,9 +85,8 @@ const styles = StyleSheet.create({
         borderWidth: 1,
 
         shadowOffset: { width: 0, height: 16 },
-        shadowOpacity: 0.25,
-        shadowRadius: 30,
-        elevation: 25,
+        shadowRadius: 15,
+        elevation: 30,
     },
 
     row: {
